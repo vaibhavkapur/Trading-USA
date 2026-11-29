@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "source": "fixture://synthetic-aapl-usd-v1",
+  "symbol": "AAPL",
+  "entitlement": "Project-authored synthetic observations, redistributable",
+  "bars": [
+    {
+      "session": "2024-11-01",
+      "open_at": "2024-11-01T13:30:00Z",
+      "close_at": "2024-11-01T20:00:00Z",
+      "open_cents": 9900,
+      "close_cents": 10000
+    },
+    {
+      "session": "2024-11-04",
+      "open_at": "2024-11-04T14:30:00Z",
+      "close_at": "2024-11-04T21:00:00Z",
+      "open_cents": 10100,
+      "close_cents": 10250
+    },
+    {
+      "session": "2024-11-05",
+      "open_at": "2024-11-05T14:30:00Z",
+      "close_at": "2024-11-05T21:00:00Z",
+      "open_cents": 10230,
+      "close_cents": 10300
+    },
+    {
+      "session": "2024-11-06",
+      "open_at": "2024-11-06T14:30:00Z",
+      "close_at": "2024-11-06T21:00:00Z",
+      "open_cents": 10350,
+      "close_cents": 10180
+    },
+    {
+      "session": "2024-11-07",
+      "open_at": "2024-11-07T14:30:00Z",
+      "close_at": "2024-11-07T21:00:00Z",
+      "open_cents": 10200,
+      "close_cents": 10400
+    },
+    {
+      "session": "2024-11-08",
+      "open_at": "2024-11-08T14:30:00Z",
+      "close_at": "2024-11-08T21:00:00Z",
+      "open_cents": 10420,
+      "close_cents": 10380
+    },
+    {
+      "session": "2024-11-11",
+      "open_at": "2024-11-11T14:30:00Z",
+      "close_at": "2024-11-11T21:00:00Z",
+      "open_cents": 10400,
+      "close_cents": 10510
+    },
+    {
+      "session": "2024-11-12",
+      "open_at": "2024-11-12T14:30:00Z",
+      "close_at": "2024-11-12T21:00:00Z",
+      "open_cents": 10500,
+      "close_cents": 10450
+    },
+    {
+      "session": "2024-11-13",
+      "open_at": "2024-11-13T14:30:00Z",
+      "close_at": "2024-11-13T21:00:00Z",
+      "open_cents": 10460,
+      "close_cents": 10620
+    },
+    {
+      "session": "2024-11-14",
+      "open_at": "2024-11-14T14:30:00Z",
+      "close_at": "2024-11-14T21:00:00Z",
+      "open_cents": 10600,
+      "close_cents": 10690
+    },
+    {
+      "session": "2024-11-15",
+      "open_at": "2024-11-15T14:30:00Z",
+      "close_at": "2024-11-15T21:00:00Z",
+      "open_cents": 10680,
+      "close_cents": 10750
+    }
+  ]
+}
