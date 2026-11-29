@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "statuses": ["cost_exceeds_edge", "filled", "filled", "partial", "edge_lost", "stale_quote", "timestamp_skew"],
+  "episode_pnl_usd": [null, "23.7517900", "25.7552920", "-18.7367660", null, null, null],
+  "summary": {
+    "episodes": 7,
+    "executed": 3,
+    "converted_units": 2,
+    "marked_pnl_usd": "30.7703160",
+    "settled_pnl_usd": "49.5070820",
+    "open_trade_marked_pnl_usd": "-18.7367660",
+    "status_counts": {"cost_exceeds_edge": 1, "filled": 2, "partial": 1, "edge_lost": 1, "stale_quote": 1, "timestamp_skew": 1}
+  },
+  "sensitivity_pnl_usd": ["30.7703160", "118.0095920", "0", "-1.4046840", "22.219071", "0"]
+}

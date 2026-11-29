@@ -42,12 +42,14 @@ def symbol(value):
 
 
 def instant(value):
-    if not isinstance(value, str) or not value.endswith("Z"):
+    if not isinstance(value, str) or not re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3}(?:\d{3})?)?Z", value
+    ):
         raise InputError("timestamps must use UTC with a Z suffix")
     return datetime.fromisoformat(value[:-1] + "+00:00").astimezone(timezone.utc)
 
 
-def load_json(path: Path):
+def parse_json(payload: bytes):
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -56,7 +58,7 @@ def load_json(path: Path):
             result[key] = value
         return result
 
-    data = json.loads(path.read_text(), object_pairs_hook=unique)
+    data = json.loads(payload, object_pairs_hook=unique)
     if (
         not isinstance(data, dict)
         or type(data.get("schema_version")) is not int
@@ -160,8 +162,11 @@ def parse_episode(raw, seed_basket):
     return Episode(name, decision, close, tuple(frames))
 
 
-def load_feed(path):
-    data = load_json(path)
+def load_feed(path: Path):
+    return parse_feed(parse_json(path.read_bytes()))
+
+
+def parse_feed(data):
     try:
         meta = data["provenance"]
         if (
@@ -192,4 +197,4 @@ def load_feed(path):
             raise InputError("episodes must exist and have distinct names")
         return meta, episodes
     except (AttributeError, KeyError, TypeError, ValueError) as exc:
-        raise InputError(f"invalid feed {path}: {exc}") from exc
+        raise InputError(f"invalid feed: {exc}") from exc

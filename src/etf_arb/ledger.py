@@ -15,6 +15,7 @@ class InventoryExposure:
     marked_value: Decimal
     mismatch_shares: dict[str, Decimal]
     gross_tracking_exposure: Decimal
+    hedge_tracking_pnl: Decimal
 
 
 @dataclass(frozen=True)
@@ -75,8 +76,9 @@ def settle(case: Episode, attempt: Attempt, cfg: Settings):
     positions = {leg.symbol: leg.filled for leg in legs}
     # Feed v1 changes only by forward splits. Carry shares through each effective factor.
     original = {h.symbol: h.shares_per_unit for h in entry.basket.holdings}
-    for h in basket.holdings:
-        positions[h.symbol] *= h.shares_per_unit // original[h.symbol]
+    factors = {h.symbol: h.shares_per_unit // original[h.symbol] for h in basket.holdings}
+    for name, factor in factors.items():
+        positions[name] *= factor
     pre_conversion = positions.copy()
     market_move = sum(
         positions[leg.symbol] * marks[leg.symbol] - leg.filled * leg.mid for leg in legs
@@ -105,7 +107,14 @@ def settle(case: Episode, attempt: Attempt, cfg: Settings):
         for h in basket.holdings
     }
     exposure = InventoryExposure(
-        positions, marked, residual, sum(abs(q) * marks[name] for name, q in residual.items())
+        positions,
+        marked,
+        residual,
+        sum(abs(q) * marks[name] for name, q in residual.items()),
+        sum(
+            q * (marks[name] - entry.quotes[name].mid / factors[name])
+            for name, q in residual.items()
+        ),
     )
     attribution = Attribution(
         market_move,

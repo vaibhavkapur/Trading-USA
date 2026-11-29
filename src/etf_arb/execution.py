@@ -103,15 +103,10 @@ def carry(fills, horizon, cfg):
 
 def estimate(frame, valuation, direction, horizon, cfg):
     basket = frame.basket
-    etf = frame.quotes[basket.etf]
-    if direction == "create":
-        gap = etf.mid - valuation.mid
-        crossed = etf.bid - valuation.ask
-    else:
-        gap = valuation.mid - etf.mid
-        crossed = valuation.bid - etf.ask
-    crossed *= basket.unit_shares
     legs = price_legs(frame, valuation.at, direction, cfg, limit_depth=False)
+    cash_exchange = -basket.cash_usd if direction == "create" else basket.cash_usd
+    gap = cash_exchange - sum(leg.requested * leg.mid for leg in legs)
+    crossed = cash_exchange - sum(leg.requested * leg.touch for leg in legs)
     hedge = sum(abs(leg.principal) for leg in legs if leg.symbol != basket.etf)
     fees = sum(leg.fee for leg in legs)
     slip = sum(leg.filled * (leg.price - leg.touch) for leg in legs)
@@ -119,7 +114,7 @@ def estimate(frame, valuation, direction, horizon, cfg):
     net = crossed - fees - slip - borrow - funding - cfg.conversion_fee_usd
     return ArbitrageSignal(
         direction,
-        gap * basket.unit_shares,
+        gap,
         crossed,
         hedge,
         fees,

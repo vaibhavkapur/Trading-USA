@@ -35,6 +35,7 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(ledger.converted_units, 0)
         self.assertEqual(ledger.attribution.conversion_fee, 0)
         self.assertEqual(ledger.inventory.mismatch_shares, {"ALP": 0, "BET": -35})
+        self.assertEqual(ledger.inventory.hedge_tracking_pnl, D("-52.5"))
         self.assertEqual(ledger.inventory.gross_tracking_exposure, D("2782.5"))
         self.assertEqual(ledger.entry_cash, -sum(f.principal + f.fee for f in result.attempt.fills))
         self.assertEqual(

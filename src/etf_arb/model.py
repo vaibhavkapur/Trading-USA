@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from decimal import Decimal
 
-from .feed import D, InputError, Snapshot, integer, load_json, number
+from .feed import D, InputError, Snapshot, integer, number, parse_json, symbol
 
 
 @dataclass(frozen=True)
@@ -19,10 +19,12 @@ class Settings:
 
     @classmethod
     def load(cls, path):
-        raw = load_json(path)
-        try:
-            from .feed import symbol
+        return cls.from_dict(parse_json(path.read_bytes()))
 
+    @classmethod
+    def from_dict(cls, data):
+        raw = data.copy()
+        try:
             allowed = raw.pop("borrowable")
             if not isinstance(allowed, list):
                 raise InputError("borrowable must be a symbol list")
@@ -39,7 +41,7 @@ class Settings:
                 raise InputError("slippage must be below 10000 bps")
             return result
         except (TypeError, KeyError, ValueError) as exc:
-            raise InputError(f"invalid settings {path}: {exc}") from exc
+            raise InputError(f"invalid settings: {exc}") from exc
 
 
 class BookError(ValueError):

@@ -1,5 +1,9 @@
 [build-system]
-requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+requires = [
+    "setuptools==75.8.0; python_version < '3.10'",
+    "setuptools==84.2.1; python_version >= '3.10'",
+    "wheel==0.48.0",
+]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -14,6 +18,9 @@ etf-replay = "etf_arb.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.data-files]
+"share/etf-arbitrage-simulator" = ["fixtures/session.json", "config/base.json"]
 
 [tool.ruff]
 target-version = "py39"
