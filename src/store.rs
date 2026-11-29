@@ -211,6 +211,7 @@ impl Store {
         {
             let e = event(&tx, id)?;
             project(&tx, &e)?;
+            crate::gateway::route(&tx, &e)?;
         }
         tx.commit()?;
         Ok(next.map(|(offset, _)| offset))

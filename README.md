@@ -7,3 +7,5 @@ Submit, cancel and quantity replacement request a mock gateway decision. An unkn
 Run the transition tests with `cargo test --locked`. A Rust toolchain and the locked crates are required for the build.
 
 The SQLite journal, outbox and client receipt share a write transaction. Publication and acknowledgement are separate durable steps. A consumer transaction applies an event and records its ID together. Retry the original command after a lost response. A key reused with a changed payload returns a conflict.
+
+Run `cargo run --locked -- sample.sqlite command < request.json` and then `cargo run --locked -- sample.sqlite worker` to route and project pending events. A request can script the gateway outcome as `accept`, `reject`, or `unknown`. The mock broker supplies fills explicitly with an execution ID, shares, price and fee. Reusing an execution ID with changed economics is a conflict.
