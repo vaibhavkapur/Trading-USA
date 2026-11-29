@@ -39,7 +39,7 @@ def utc(value):
     return datetime.fromisoformat(value[:-1] + "+00:00")
 
 
-def parse(config, market):
+def parse(config, market, require_profile=True):
     fields(
         config,
         "schema_version parent_id symbol start_utc side shares duration_slots limit_mills "
@@ -78,13 +78,14 @@ def parse(config, market):
     if config["limit_mills"] is not None:
         integer(config["limit_mills"], "limit_mills", 1, 10**9)
     start = utc(config["start_utc"])
-    if utc(config["profile_asof_utc"]) >= start:
-        raise ValueError("historical profile must predate arrival")
     weights = config["profile_weights"]
-    if not isinstance(weights, list) or len(weights) != config["duration_slots"]:
-        raise ValueError("profile requires one weight per mandate slot")
-    if not sum(integer(w, "weight", 0, 10**6) for w in weights):
-        raise ValueError("historical profile sums to zero")
+    if weights is not None or config["profile_asof_utc"] is not None or require_profile:
+        if not isinstance(weights, list) or len(weights) != config["duration_slots"]:
+            raise ValueError("VWAP profile requires one weight per mandate slot")
+        if utc(config["profile_asof_utc"]) >= start:
+            raise ValueError("historical profile must predate arrival")
+        if not sum(integer(w, "weight", 0, 10**6) for w in weights):
+            raise ValueError("historical profile sums to zero")
 
     width = integer(market["bucket_seconds"], "bucket_seconds", 1, 86400)
 
@@ -129,6 +130,7 @@ def parse(config, market):
 
 
 def simulate(core, config, strategy, horizon, rows):
+    weights = config["profile_weights"] or []
     header = [
         "EMS1",
         config["side"],
@@ -149,8 +151,8 @@ def simulate(core, config, strategy, horizon, rows):
             )
         ),
         config["limit_mills"] or 0,
-        len(config["profile_weights"]),
-        *config["profile_weights"],
+        len(weights),
+        *weights,
     ]
     lines = [" ".join(map(str, header))]
     for i, row in rows.items():

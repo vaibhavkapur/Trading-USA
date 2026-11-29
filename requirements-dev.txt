@@ -1,0 +1,8 @@
+# CI tooling (Python 3.12). The replay and CTest suite use the standard library.
+clang-format==21.1.8
+ruff==0.17.6
+pytest==8.4.2
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0

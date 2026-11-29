@@ -8,23 +8,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from replay_io import load_file, parse, simulate  # noqa: E402
+from tca import Benchmark, summarize  # noqa: E402
 
 
 def run(args):
     config, config_hash = load_file(args.config)
     market, market_hash = load_file(args.market)
-    horizon, rows = parse(config, market)
+    horizon, rows = parse(config, market, require_profile=args.strategy in ("all", "vwap"))
     strategies = ("twap", "vwap", "pov") if args.strategy == "all" else (args.strategy,)
+    benchmarks = Benchmark.from_market(rows, config["max_quote_age_s"])
     results = []
     for strategy in strategies:
         events = simulate(args.core, config, strategy, horizon, rows)
-        last = events[-1]
-        result = dict(
-            strategy=strategy,
-            status=last["status"],
-            filled=last["filled"],
-            unfilled=last["available"],
-        )
+        result = {"strategy": strategy, **summarize(config, events, benchmarks)}
         if args.trace:
             result["events"] = [dict(e, utc=rows[e["slot"]]["utc"]) for e in events]
         results.append(result)
@@ -59,9 +55,17 @@ def main():
     if args.json or args.trace:
         print(json.dumps(report, indent=2))
     else:
+        print(
+            f"{report['mandate']['parent_id']}  {report['mandate']['side']} {report['mandate']['shares']} "
+            f"{report['mandate']['symbol']}  {report['mandate']['start_utc']} to {report['end_utc']}"
+        )
+        print("Algo   Filled Complete %  Arrival bp   VWAP bp   Impact $   Shortfall $  Status")
         for row in report["results"]:
             print(
-                f"{row['strategy'].upper():4}  {row['filled']}/{report['mandate']['shares']} shares  {row['status']}"
+                f"{row['strategy'].upper():4} {row['filled']:8} {row['completion_pct']:>9} "
+                f"{row['arrival_slippage_bps'] or 'n/a':>11} {row['vwap_slippage_bps'] or 'n/a':>9} "
+                f"{row['modeled_impact_mills'] / 1000:10.3f} "
+                f"{row['implementation_shortfall_usd'] or 'n/a':>13}  {row['status']}"
             )
     return 0
 

@@ -14,7 +14,8 @@ void validate(const MarketVolumeBucket &b, Int horizon) {
       b.ask_mills < b.bid_mills || b.ask_mills > 1000000000 ||
       b.traded_mills < 0 || b.traded_mills > 1000000000 || b.volume < 0 ||
       b.volume > 1000000000 || (b.volume > 0) != (b.traded_mills > 0) ||
-      ((b.halted || b.slot == 0) && b.volume) || b.quote_age_s < 0)
+      ((b.halted || b.slot == 0) && b.volume) || b.quote_age_s < 0 ||
+      b.quote_age_s > 1000000000)
     throw std::invalid_argument(
         "invalid bucket clock, quote, tape price or volume");
 }
@@ -24,8 +25,9 @@ Replay::Replay(ExecutionMandate config, Int end, std::ostream &output)
       horizon(end) {
   if (end < 1 || end > mandate.slots || mandate.ttl_slots < 1 ||
       mandate.ttl_slots > 10000 || mandate.max_quote_age_s < 0 ||
-      mandate.impact_mills < 0 || mandate.impact_mills > 1000000 ||
-      mandate.fee_mills < 0 || mandate.fee_mills > 1000000 ||
+      mandate.max_quote_age_s > 86400 || mandate.impact_mills < 0 ||
+      mandate.impact_mills > 1000000 || mandate.fee_mills < 0 ||
+      mandate.fee_mills > 1000000 ||
       (mandate.limit_mills &&
        (*mandate.limit_mills < 1 || *mandate.limit_mills > 1000000000)))
     throw std::invalid_argument(

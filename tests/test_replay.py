@@ -167,3 +167,14 @@ class ReplayTests(unittest.TestCase):
             run = subprocess.run([CORE], input=wire, capture_output=True, text=True)
             self.assertEqual(run.returncode, 2)
             self.assertIn("error", json.loads(run.stderr))
+
+    def test_profile_availability_and_vintage(self):
+        self.config.update(profile_asof_utc=None, profile_weights=None)
+        horizon, rows = parse(self.config, self.market, require_profile=False)
+        for strategy in ("twap", "pov"):
+            self.assertEqual(simulate(CORE, self.config, strategy, horizon, rows)[-1]["pending"], 0)
+        with self.assertRaisesRegex(ValueError, "VWAP profile"):
+            parse(self.config, self.market)
+        self.config.update(profile_asof_utc=self.config["start_utc"], profile_weights=[1] * 8)
+        with self.assertRaisesRegex(ValueError, "predate arrival"):
+            parse(self.config, self.market)
