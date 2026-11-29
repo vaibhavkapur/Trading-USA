@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "status": "awaiting_human_review",
+    "net_pnl_cents": 15099,
+    "peak_concentration_bps": 2541,
+    "max_drawdown_bps": 41,
+    "total_fees_cents": 501
+  },
+  "concentrated": {
+    "status": "rejected",
+    "net_pnl_cents": 46556,
+    "peak_concentration_bps": 7596,
+    "max_drawdown_bps": 124,
+    "total_fees_cents": 1544
+  }
+}

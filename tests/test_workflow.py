@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from test_evidence import ticket
+
 from research.domain import Hypothesis, ResearchError, RunManifest
 from research.reviews import risk_review
 from research.store import Store
@@ -31,7 +32,9 @@ class WorkflowTests(unittest.TestCase):
             decide(self.store, key, "accepted", "", "")
         result = decide(self.store, key, "accepted", "Test reviewer", "Verified the ledger.")
         self.assertEqual(status(result), "accepted")
-        self.assertEqual(result, decide(self.store, key, "accepted", "Test reviewer", "Verified the ledger."))
+        self.assertEqual(
+            result, decide(self.store, key, "accepted", "Test reviewer", "Verified the ledger.")
+        )
         self.assertEqual(self.start(self.ticket), result)
         for cite in result["hypothesis"]["citations"]:
             self.assertIn(cite, result["evidence"])
@@ -64,8 +67,10 @@ class WorkflowTests(unittest.TestCase):
         run = RunManifest(**state["run"])
         h = Hypothesis(**state["hypothesis"])
         evidence = state["evidence"]
+
         def review(r):
             return risk_review(self.ticket, evidence, h, r).checks
+
         self.assertFalse(review(replace(run, seed=9))["reproducible_inputs"])
         self.assertFalse(review(replace(run, ledger=run.ledger[:-1]))["ledger"])
         rows = [dict(r, fees_cents=0) for r in run.ledger]
@@ -73,3 +78,20 @@ class WorkflowTests(unittest.TestCase):
         evidence[h.citations[0]]["available_at"] = "2025-01-01T00:00:00Z"
         self.assertFalse(review(run)["temporal_order"])
         self.assertFalse(review(run)["citations"])
+
+    def test_missing_session_and_drawdown_are_independently_checked(self):
+        from research.evidence import replay_dataset
+
+        state = self.start(self.ticket)
+        dataset, bars = replay_dataset(self.ticket)
+        damaged = [dict(b) for b in bars[1:]]
+        damaged[1]["close_cents"] = 100
+        with patch("research.reviews.replay_dataset", return_value=(dataset, damaged)):
+            review = risk_review(
+                self.ticket,
+                state["evidence"],
+                Hypothesis(**state["hypothesis"]),
+                RunManifest(**state["run"]),
+            )
+        self.assertFalse(review.checks["data_quality"])
+        self.assertFalse(review.checks["drawdown"])

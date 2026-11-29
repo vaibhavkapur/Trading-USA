@@ -9,7 +9,13 @@ from research.evidence import asset, propose, replay_dataset, retrieve, validate
 
 
 def ticket():
-    return ResearchTicket("research-01", "Test a post-filing hold", "2024-11-01T20:00:00Z", "2024-11-15T21:00:00Z", ExperimentSpec())
+    return ResearchTicket(
+        "research-01",
+        "Test a post-filing hold",
+        "2024-11-01T20:00:00Z",
+        "2024-11-15T21:00:00Z",
+        ExperimentSpec(),
+    )
 
 
 class EvidenceTests(unittest.TestCase):
@@ -18,7 +24,9 @@ class EvidenceTests(unittest.TestCase):
         evidence = retrieve(request)
         self.assertTrue(all(e["available_at"] <= request.as_of for e in evidence.values()))
         _, bars = replay_dataset(request)
-        self.assertTrue(all(request.as_of < b["open_at"] < b["close_at"] <= request.evaluate_through for b in bars))
+        self.assertTrue(
+            all(request.as_of < b["open_at"] < b["close_at"] <= request.evaluate_through for b in bars)
+        )
         with self.assertRaisesRegex(ResearchError, "no filing"):
             retrieve(replace(request, as_of="2024-11-01T10:01:35Z"))
 

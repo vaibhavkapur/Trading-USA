@@ -1,4 +1,5 @@
 """Standalone trusted template executed by the isolated Python interpreter."""
+
 import json
 import resource
 import sys
@@ -28,8 +29,17 @@ def simulate(spec, eligible, bars):
         fees = fee(purchase, rate) + fee(sale, rate)
         cash += sale - purchase - fees
         shares = position - sold
-        ledger.append(dict(session=bar["session"], bought=bought, sold=sold, shares=shares, cash_cents=cash,
-                           fees_cents=fees, equity_cents=cash + shares * bar["close_cents"]))
+        ledger.append(
+            {
+                "session": bar["session"],
+                "bought": bought,
+                "sold": sold,
+                "shares": shares,
+                "cash_cents": cash,
+                "fees_cents": fees,
+                "equity_cents": cash + shares * bar["close_cents"],
+            }
+        )
     return ledger
 
 
@@ -43,10 +53,14 @@ def main():
     if len(raw) > 65536:
         raise ValueError("oversized request")
     request = json.loads(raw)
-    if request["schema_version"] != 1 or request["spec"]["template"] != "sales-growth-hold-v1" or not 1 <= len(request["bars"]) <= 252:
+    if (
+        request["schema_version"] != 1
+        or request["spec"]["template"] != "sales-growth-hold-v1"
+        or not 1 <= len(request["bars"]) <= 252
+    ):
         raise ValueError("invalid worker request")
     result = simulate(request["spec"], request["eligible"], request["bars"])
-    print(json.dumps(dict(schema_version=1, ledger=result)))
+    print(json.dumps({"schema_version": 1, "ledger": result}))
 
 
 if __name__ == "__main__":

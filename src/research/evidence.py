@@ -1,11 +1,21 @@
 """Read-only, pinned sources and deterministic agents. Free text has no tool access."""
+
 import json
 from dataclasses import asdict
 from hashlib import sha256
 from importlib import resources
 from typing import Protocol
 
-from .domain import DatasetManifest, EvidenceArtifact, Hypothesis, ResearchError, ResearchTicket, digest, require, utc
+from .domain import (
+    DatasetManifest,
+    EvidenceArtifact,
+    Hypothesis,
+    ResearchError,
+    ResearchTicket,
+    digest,
+    require,
+    utc,
+)
 
 PINS = {
     "filings.json": "7fdfd4419511162eefe3a6ffb81d2b88f4fac24fc22272aa638a1144705ddca2",
@@ -16,7 +26,10 @@ PINS = {
 
 def asset(name):
     require(name in PINS, "source outside fixture catalog")
-    data = resources.read_binary("research.assets", name)
+    try:
+        data = resources.files("research.assets").joinpath(name).read_bytes()
+    except OSError as exc:
+        raise ResearchError("fixture unavailable: " + name) from exc
     require(sha256(data).hexdigest() == PINS[name], "fixture integrity check failed")
     value = json.loads(data)
     require(value["schema_version"] == 1, "unsupported fixture version")
@@ -29,8 +42,11 @@ class EvidenceAgent(Protocol):
 
 class FilingAgent:
     def retrieve(self, ticket: ResearchTicket) -> EvidenceArtifact:
-        records = [EvidenceArtifact(**r) for r in asset("filings.json")["records"]
-                   if r["facts"]["symbol"] == "AAPL" and utc(r["available_at"]) <= utc(ticket.as_of)]
+        records = [
+            EvidenceArtifact(**r)
+            for r in asset("filings.json")["records"]
+            if r["facts"]["symbol"] == "AAPL" and utc(r["available_at"]) <= utc(ticket.as_of)
+        ]
         require(bool(records), "no filing available at research cutoff")
         return max(records, key=lambda e: e.available_at)
 
@@ -41,8 +57,14 @@ class MarketAgent:
         eligible = [b for b in source["bars"] if utc(b["close_at"]) <= utc(ticket.as_of)]
         require(bool(eligible), "no closed price observation at research cutoff")
         bar = max(eligible, key=lambda b: b["close_at"])
-        return EvidenceArtifact(source["source"], bar["session"], bar["close_at"], source["entitlement"],
-                                "reference-close", dict(symbol=source["symbol"], close_cents=bar["close_cents"]))
+        return EvidenceArtifact(
+            source["source"],
+            bar["session"],
+            bar["close_at"],
+            source["entitlement"],
+            "reference-close",
+            {"symbol": source["symbol"], "close_cents": bar["close_cents"]},
+        )
 
 
 AGENTS: tuple[EvidenceAgent, ...] = (FilingAgent(), MarketAgent())
@@ -58,8 +80,11 @@ def propose(evidence):
     filing_id, filing = by_kind["annual-sales"]
     market_id, _ = by_kind["reference-close"]
     facts = filing["facts"]
-    return Hypothesis("A long AAPL position after reported year-over-year sales growth will earn positive net P&L over the specified replay.",
-                      [filing_id, market_id], facts["sales_usd_millions"] > facts["prior_sales_usd_millions"])
+    return Hypothesis(
+        "A long AAPL position after reported year-over-year sales growth will earn positive net P&L over the specified replay.",
+        [filing_id, market_id],
+        facts["sales_usd_millions"] > facts["prior_sales_usd_millions"],
+    )
 
 
 def validate_citations(ticket, evidence, hypothesis):
@@ -70,11 +95,19 @@ def validate_citations(ticket, evidence, hypothesis):
 def replay_dataset(ticket):
     source = asset("prices.json")
     policy = asset("policy.json")
-    require(ticket.evaluate_through <= source["bars"][-1]["close_at"], "evaluation exceeds fixture coverage")
-    bars = [b for b in source["bars"] if ticket.as_of < b["open_at"] and b["close_at"] <= ticket.evaluate_through]
+    require(
+        ticket.evaluate_through <= source["bars"][-1]["close_at"], "evaluation exceeds fixture coverage"
+    )
+    bars = [
+        b
+        for b in source["bars"]
+        if ticket.as_of < b["open_at"] and b["close_at"] <= ticket.evaluate_through
+    ]
     if not bars:
         raise ResearchError("no complete post-cutoff sessions")
     selected = {b["session"] for b in bars}
     sessions = [s for s in policy["sessions"] if s in selected]
-    manifest = DatasetManifest(source["source"], "synthetic-aapl-usd-v1", source["entitlement"], digest(bars), sessions)
+    manifest = DatasetManifest(
+        source["source"], "synthetic-aapl-usd-v1", source["entitlement"], digest(bars), sessions
+    )
     return manifest, bars

@@ -1,4 +1,5 @@
 """Append-only SQLite event journal with atomic stages and optimistic concurrency."""
+
 import json
 import sqlite3
 from dataclasses import asdict
@@ -30,14 +31,23 @@ class Store:
 
     def history(self, ticket):
         identifier(ticket)
-        rows = self.db.execute("SELECT seq,stage,body,hash FROM events WHERE ticket=? ORDER BY seq", (ticket,))
+        rows = self.db.execute(
+            "SELECT seq,stage,body,hash FROM events WHERE ticket=? ORDER BY seq", (ticket,)
+        )
         events = []
         for seq, stage, raw, checksum in rows:
             event = json.loads(raw)
             prior = events[-1]["hash"] if events else None
-            require(event["schema_version"] == SCHEMA and seq == len(events) + 1 and event["seq"] == seq
-                    and event["ticket"] == ticket and event["previous"] == prior and event["stage"] == stage
-                    and digest(event) == checksum, "audit integrity check failed")
+            require(
+                event["schema_version"] == SCHEMA
+                and seq == len(events) + 1
+                and event["seq"] == seq
+                and event["ticket"] == ticket
+                and event["previous"] == prior
+                and event["stage"] == stage
+                and digest(event) == checksum,
+                "audit integrity check failed",
+            )
             events.append(dict(event, hash=checksum))
         return events
 
@@ -52,11 +62,21 @@ class Store:
                 return existing
             require([e["hash"] for e in current] == [e["hash"] for e in history], "journal advanced; retry")
             previous = current[-1]["hash"] if current else None
-            event = dict(schema_version=SCHEMA, ticket=ticket, seq=len(current) + 1, stage=stage,
-                         recorded_at=datetime.now(timezone.utc).isoformat(), previous=previous, payload=payload,
-                         trace=asdict(AgentTrace(actor, stage, [previous] if previous else [], digest(payload))))
+            event = {
+                "schema_version": SCHEMA,
+                "ticket": ticket,
+                "seq": len(current) + 1,
+                "stage": stage,
+                "recorded_at": datetime.now(timezone.utc).isoformat(),
+                "previous": previous,
+                "payload": payload,
+                "trace": asdict(AgentTrace(actor, stage, [previous] if previous else [], digest(payload))),
+            }
             checksum = digest(event)
-            self.db.execute("INSERT INTO events VALUES (?,?,?,?,?)", (ticket, event["seq"], stage, canonical(event), checksum))
+            self.db.execute(
+                "INSERT INTO events VALUES (?,?,?,?,?)",
+                (ticket, event["seq"], stage, canonical(event), checksum),
+            )
             return dict(event, hash=checksum)
 
     def register(self, ticket):

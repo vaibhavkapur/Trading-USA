@@ -1,4 +1,5 @@
 """Version 1 research contracts. Money and weights are integers in named units."""
+
 import hashlib
 import json
 import re
@@ -26,7 +27,10 @@ def digest(value):
 
 
 def utc(value):
-    require(isinstance(value, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value), "expected a UTC timestamp")
+    require(
+        isinstance(value, str) and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value),
+        "expected a UTC timestamp",
+    )
     try:
         return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     except ValueError as exc:
@@ -34,7 +38,10 @@ def utc(value):
 
 
 def identifier(value):
-    require(isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", value), "invalid ticket ID")
+    require(
+        isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", value),
+        "invalid ticket ID",
+    )
     return value
 
 
@@ -47,7 +54,11 @@ class ExperimentSpec:
 
     def __post_init__(self):
         require(self.template == "sales-growth-hold-v1", "unknown strategy template")
-        for value, low, high in [(self.allocation_bps, 1, 9900), (self.fee_bps, 0, 100), (self.capital_cents, 1, 10000000000)]:
+        for value, low, high in [
+            (self.allocation_bps, 1, 9900),
+            (self.fee_bps, 0, 100),
+            (self.capital_cents, 1, 10000000000),
+        ]:
             require(type(value) is int and low <= value <= high, "invalid experiment parameter")
 
 
@@ -61,7 +72,10 @@ class ResearchTicket:
 
     def __post_init__(self):
         identifier(self.ticket_id)
-        require(isinstance(self.brief, str) and 0 < len(self.brief.strip()) <= 1000, "brief must be 1–1000 characters")
+        require(
+            isinstance(self.brief, str) and 0 < len(self.brief.strip()) <= 1000,
+            "brief must be 1–1000 characters",
+        )
         require(utc(self.as_of) < utc(self.evaluate_through), "evaluation must follow research cutoff")
 
 

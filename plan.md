@@ -1,6 +1,6 @@
 # AI Hedge Fund Research Platform — Implementation Plan
 
-**Project 20 of 20 · trading-usa · Status: planned**
+**Project 20 of 20 · trading-usa · Status: offline MVP implemented**
 
 ## 1. Objective
 
@@ -52,41 +52,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Create research ticket workflow, typed agent interfaces, evidence store and dataset/run manifests; use deterministic fixtures.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Create research ticket workflow, typed agent interfaces, evidence store and dataset/run manifests; use deterministic fixtures.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Build financial data and filing agents with provenance, as-of filtering and read-only tools; isolate untrusted retrieved text.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build financial data and filing agents with provenance, as-of filtering and read-only tools; isolate untrusted retrieved text.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Implement experiment runner with allowlisted strategy templates or sandboxed code, resource/network limits and reproducible backtests.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement experiment runner with allowlisted strategy templates or sandboxed code, resource/network limits and reproducible backtests.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Implement independent validation for leakage, data quality, costs, concentration and drawdown; require human review before marking research accepted.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement independent validation for leakage, data quality, costs, concentration and drawdown; require human review before marking research accepted.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Add research dashboard, agent trace/evaluation, experiment comparison and audit export; optional approved paper integration only as later extension.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add research dashboard, agent trace/evaluation, experiment comparison and audit export; optional approved paper integration only as later extension.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Test injection, fabricated citations, invalid experiments, attempts to access secrets, future data leakage, contradictory agent reviews and workflow recovery; verify every accepted research artifact has evidence and reproducible run metadata.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Test injection, fabricated citations, invalid experiments, attempts to access secrets, future data leakage, contradictory agent reviews and workflow recovery; verify every accepted research artifact has evidence and reproducible run metadata.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -113,8 +113,8 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.

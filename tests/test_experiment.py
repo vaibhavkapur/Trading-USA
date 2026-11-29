@@ -6,6 +6,7 @@ from dataclasses import replace
 from unittest.mock import patch
 
 from test_evidence import ticket
+
 from research.domain import ResearchError
 from research.evidence import propose, retrieve
 from research.experiment import run_experiment, worker_source
@@ -32,14 +33,18 @@ class ExperimentTests(unittest.TestCase):
                 self.assertEqual(result.ledger[-1]["shares"], 0)
 
     def test_worker_timeout_is_observable(self):
-        with patch("research.experiment.subprocess.run", side_effect=subprocess.TimeoutExpired("worker", 4)):
+        with patch(
+            "research.experiment.subprocess.run", side_effect=subprocess.TimeoutExpired("worker", 4)
+        ):
             with self.assertRaisesRegex(ResearchError, "TimeoutExpired"):
                 self.run_case(self.ticket)
 
     def test_worker_capabilities(self):
         # Exercise the actual hook after the same trusted imports as worker startup.
         for expression in ["open('/etc/passwd')", "socket.socket()", "os.system('true')"]:
-            program = "import os, socket\n" + worker_source().decode().split('if __name__ == "__main__":')[0]
+            program = (
+                "import os, socket\n" + worker_source().decode().split('if __name__ == "__main__":')[0]
+            )
             program += "\nsys.addaudithook(restrict)\n" + expression
             proc = subprocess.run([sys.executable, "-I", "-S", "-c", program], capture_output=True, env={})
             self.assertNotEqual(proc.returncode, 0)
@@ -47,6 +52,9 @@ class ExperimentTests(unittest.TestCase):
 
     def test_parent_secrets_are_omitted(self):
         real_run = subprocess.run
-        with patch.dict(os.environ, {"RESEARCH_TEST_SECRET": "sentinel"}), patch("research.experiment.subprocess.run", wraps=real_run) as launch:
+        with (
+            patch.dict(os.environ, {"RESEARCH_TEST_SECRET": "sentinel"}),
+            patch("research.experiment.subprocess.run", wraps=real_run) as launch,
+        ):
             self.run_case(self.ticket)
             self.assertEqual(launch.call_args.kwargs["env"], {})
