@@ -7,8 +7,9 @@ Research a US equity in plain language, inspect the cited evidence and review a 
 From this project directory, use Python 3.12 and uv. The lockfile pins the environment. The first installation requires a package cache or internet access.
 
 ```sh
-uv sync --locked
-uv run paper-desk demo
+uv sync --locked --no-editable
+. .venv/bin/activate
+paper-desk demo
 ```
 
 The demo starts a new temporary account, requests AAPL research, proposes a two-share limit buy, explicitly approves it as the scripted operator, submits it and reconciles the fill. It then requests 51 shares. Selected values from the checked-in output follow.
@@ -24,8 +25,8 @@ Buy 51         blocked: share_limit, order_notional, symbol_exposure
 Each run is compared against the full response in the integration test. To preserve a run and inspect its 15 conversation and execution events in the browser, choose an unused database filename.
 
 ```sh
-uv run paper-desk demo --save .state/demo.sqlite
-uv run paper-desk --db .state/demo.sqlite serve
+paper-desk demo --save .state/demo.sqlite
+paper-desk --db .state/demo.sqlite serve
 ```
 
 Open [the local trace viewer](http://127.0.0.1:8000/?conversation=demo). Expand an event to see its UTC timestamp, input, evidence, decision or receipt. The JSON history is also available through the CLI and HTTP API. [Full example output](src/trading/fixtures/expected-demo-v1.json)
@@ -33,17 +34,17 @@ Open [the local trace viewer](http://127.0.0.1:8000/?conversation=demo). Expand 
 ## Work an order manually
 
 ```sh
-uv run paper-desk research desk1 'Research AAPL'
-uv run paper-desk propose desk1 'Buy 2 shares of AAPL at 100.00' --request-id order-001
+paper-desk research desk1 'Research AAPL'
+paper-desk propose desk1 'Buy 2 shares of AAPL at 100.00' --request-id order-001
 ```
 
 Review the quantity, limit, expiry, evidence and risk decision. Substitute the returned 64-character digest for `PROPOSAL_HASH` in the following commands.
 
 ```sh
-uv run paper-desk approve desk1 PROPOSAL_HASH
-uv run paper-desk submit desk1 PROPOSAL_HASH
-uv run paper-desk reconcile desk1 PROPOSAL_HASH
-uv run paper-desk history desk1
+paper-desk approve desk1 PROPOSAL_HASH
+paper-desk submit desk1 PROPOSAL_HASH
+paper-desk reconcile desk1 PROPOSAL_HASH
+paper-desk history desk1
 ```
 
 All commands share `.state/desk.sqlite` by default. Use the global `--db PATH` option before the subcommand to select another account. Running `paper-desk switch disable` stops new submissions for that database across processes. Use `switch enable` to resume. The HTTP service binds to loopback and exposes research, proposal creation, history and the viewer. Approval, submission and the switch are local CLI operations.
@@ -76,8 +77,8 @@ The deterministic parser supports `Research AAPL`, `Look up MSFT`, `Give me a qu
 Install the extra, export paper-account keys in the shell using the names in `.env.example`, then issue a read. The template is not loaded automatically.
 
 ```sh
-uv sync --locked --extra alpaca
-uv run --no-sync paper-desk research paper-review 'Research AAPL' --source alpaca
+uv sync --locked --no-editable --extra alpaca
+paper-desk research paper-review 'Research AAPL' --source alpaca
 ```
 
 The client launches official server 2.4.1 over stdio, forces paper trading and the IEX feed, and permits three discovered tools to supply quotes, positions and account cash. Provider quote times and local retrieval times are labeled in the data model by tool. Provider errors or schema mismatches produce unavailable or invalid evidence. The proposal and execution workflow always uses the synthetic account. Account-specific connectivity and entitlement require the operator's paper credentials. Check current account access, regional eligibility and applicable feed terms with Alpaca before enabling the optional read. [Official MCP server](https://github.com/alpacahq/alpaca-mcp-server) · [Alpaca paper accounts and data access](https://docs.alpaca.markets/us/docs/paper-trading)
