@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "half_spread_ticks": 2,
+  "skew_ticks_at_limit": 4,
+  "order_lots": 3,
+  "inventory_cap_lots": 6,
+  "cancel_ms": 40,
+  "stale_ms": 2000,
+  "markout_ms": 200,
+  "maker_fee_bps": "0.5"
+}
