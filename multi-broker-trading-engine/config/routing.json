@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "priority": ["alpaca", "tradier", "ibkr"],
+  "max_quantity": 100,
+  "max_limit_value_usd": "25000",
+  "brokers": {
+    "alpaca": {"assets":["equity","etf"],"order_types":["market","limit"],"extended_limits":true,"calls_per_minute":60},
+    "tradier": {"assets":["equity"],"order_types":["market","limit"],"extended_limits":false,"calls_per_minute":40},
+    "ibkr": {"assets":["equity","etf"],"order_types":["limit"],"extended_limits":true,"calls_per_minute":30}
+  }
+}

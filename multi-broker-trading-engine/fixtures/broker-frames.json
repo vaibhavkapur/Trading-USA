@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "provenance": "Synthetic order-status examples for a four-share DAY order. Hand-authored, no broker account data.",
+  "frames": {
+    "alpaca": {
+      "open": {
+        "id": "fixture-101",
+        "status": "new",
+        "filled_qty": "0",
+        "filled_avg_price": "0"
+      },
+      "partially_filled": {
+        "id": "fixture-101",
+        "status": "partially_filled",
+        "filled_qty": "2",
+        "filled_avg_price": "50.50"
+      },
+      "filled": {
+        "id": "fixture-101",
+        "status": "filled",
+        "filled_qty": "4",
+        "filled_avg_price": "50.50"
+      },
+      "rejected": {
+        "id": "fixture-101",
+        "status": "rejected",
+        "filled_qty": "0",
+        "filled_avg_price": "0"
+      },
+      "canceled": {
+        "id": "fixture-101",
+        "status": "canceled",
+        "filled_qty": "2",
+        "filled_avg_price": "50.50"
+      }
+    },
+    "tradier": {
+      "open": {
+        "order": {
+          "id": 301,
+          "status": "open",
+          "exec_quantity": 0,
+          "avg_fill_price": "0"
+        }
+      },
+      "partially_filled": {
+        "order": {
+          "id": 301,
+          "status": "partially_filled",
+          "exec_quantity": 2,
+          "avg_fill_price": "50.50"
+        }
+      },
+      "filled": {
+        "order": {
+          "id": 301,
+          "status": "filled",
+          "exec_quantity": 4,
+          "avg_fill_price": "50.50"
+        }
+      },
+      "rejected": {
+        "order": {
+          "id": 301,
+          "status": "rejected",
+          "exec_quantity": 0,
+          "avg_fill_price": "0"
+        }
+      },
+      "canceled": {
+        "order": {
+          "id": 301,
+          "status": "canceled",
+          "exec_quantity": 2,
+          "avg_fill_price": "50.50"
+        }
+      }
+    },
+    "ibkr": {
+      "open": {
+        "orderId": 201,
+        "status": "Submitted",
+        "filled": 0,
+        "avgFillPrice": "0"
+      },
+      "partially_filled": {
+        "orderId": 201,
+        "status": "Submitted",
+        "filled": 2,
+        "avgFillPrice": "50.50"
+      },
+      "filled": {
+        "orderId": 201,
+        "status": "Filled",
+        "filled": 4,
+        "avgFillPrice": "50.50"
+      },
+      "rejected": {
+        "orderId": 201,
+        "status": "Inactive",
+        "filled": 0,
+        "avgFillPrice": "0"
+      },
+      "canceled": {
+        "orderId": 201,
+        "status": "Cancelled",
+        "filled": 2,
+        "avgFillPrice": "50.50"
+      }
+    }
+  }
+}
