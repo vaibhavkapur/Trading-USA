@@ -19,3 +19,5 @@ python3 -m quantbt reproduce RUN_ID
 ```
 
 Each run publishes input snapshots, a versioned manifest, fills, equity, benchmark, metrics and a Markdown report in `runs/RUN_ID/`. Reproduction executes the archived configuration and checks the artifact hashes.
+
+`python3 -m quantbt walk-forward` ranks three lookbacks on expanding training windows, breaks tied net returns by smallest lookback and evaluates each winner on the following four sessions. The default budget permits nine training runs across three folds. Each test account starts flat and can warm indicators from earlier closes. Training archives physically end at the selection cutoff.
