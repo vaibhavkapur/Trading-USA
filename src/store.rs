@@ -165,7 +165,6 @@ impl Store {
         let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let mut ledger = read(&tx)?;
         let (answer, entry) = f(&tx, &mut ledger)?;
-        ledger.last_ms = ledger.last_ms.max(now);
         entry.append(&tx, now, ledger.policy.version)?;
         tx.execute(
             "UPDATE ledger SET document=? WHERE id=1",
@@ -176,31 +175,55 @@ impl Store {
     }
 
     pub fn submit(&self, now: u64, order: &OrderIntent) -> Result<RiskDecision> {
-        self.transact(now,|tx,l|{
-            let duplicate:bool=tx.query_row("SELECT EXISTS(SELECT 1 FROM audit WHERE kind='order' AND object_id=?)",[&order.id],|r|r.get(0))?;
-            // Half-open time window (now-window, now], including timestamps at Unix epoch.
-            let oldest=now.saturating_sub(l.policy.rate_window_ms-1);
-            let attempts=tx.query_row("SELECT count(*) FROM audit WHERE kind='order' AND account=? AND at_ms BETWEEN ? AND ?",params![order.account,oldest as i64,now as i64],|r|r.get::<_,i64>(0))?;
-            let d=evaluate(l,order,now,duplicate,attempts as u64);
-            if d.allowed {l.reservations.insert(order.id.clone(),Reservation{order:order.clone(),remaining:order.quantity});}
-            let entry=Entry{kind:"order".into(),actor:"order_gateway".into(),object_id:order.id.clone(),account:order.account.clone(),input:serde_json::to_value(order)?,result:serde_json::to_value(&d)?};
-            Ok((d,entry))
+        self.transact(now, |tx, ledger| {
+            let duplicate = tx.query_row(
+                "SELECT EXISTS(SELECT 1 FROM audit WHERE kind='order' AND object_id=?)",
+                [&order.id], |r| r.get(0),
+            )?;
+            // (now - window, now], including a timestamp of zero near Unix epoch.
+            let oldest = now.saturating_sub(ledger.policy.rate_window_ms - 1);
+            let attempts: i64 = tx.query_row(
+                "SELECT count(*) FROM audit WHERE kind='order' AND account=? AND at_ms BETWEEN ? AND ?",
+                params![order.account, oldest as i64, now as i64], |r| r.get(0),
+            )?;
+            let decision = evaluate(ledger, order, now, duplicate, attempts as u64);
+            ledger.last_ms = ledger.last_ms.max(now);
+            if decision.allowed {
+                ledger.reservations.insert(order.id.clone(), Reservation {
+                    order: order.clone(), remaining: order.quantity
+                });
+            }
+            let entry = Entry {
+                kind: "order".into(), actor: "order_gateway".into(), object_id: order.id.clone(),
+                account: order.account.clone(), input: serde_json::to_value(order)?,
+                result: serde_json::to_value(&decision)?,
+            };
+            Ok((decision, entry))
         })
     }
 
     pub fn confirm(&self, now: u64, event: &ExecutionEvent) -> Result<EventStatus> {
-        self.transact(now,|tx,l|{
-            let input=serde_json::to_value(event)?;
-            let previous:Option<(String,String)>=tx.query_row("SELECT input,result FROM audit WHERE kind='execution' AND object_id=? ORDER BY seq LIMIT 1",[&event.id],|r|Ok((r.get(0)?,r.get(1)?))).optional()?;
-            let status=if let Some((raw,outcome))=previous {
-                if serde_json::from_str::<Value>(&raw)?==input && serde_json::from_str::<EventStatus>(&outcome)?==EventStatus::Applied {EventStatus::Duplicate}
-                else {EventStatus::Inconsistent}
-            } else if now<l.last_ms || !valid_id(&event.id) || !apply_execution(l,event) {
+        self.transact(now, |tx, ledger| {
+            let input = serde_json::to_value(event)?;
+            let previous: Option<(String, String)> = tx.query_row(
+                "SELECT input,result FROM audit WHERE kind='execution' AND object_id=? ORDER BY seq LIMIT 1",
+                [&event.id], |r| Ok((r.get(0)?, r.get(1)?)),
+            ).optional()?;
+            let status = if let Some((raw, outcome)) = previous {
+                let matches = serde_json::from_str::<Value>(&raw)? == input;
+                if matches && serde_json::from_str::<EventStatus>(&outcome)? == EventStatus::Applied {
+                    EventStatus::Duplicate
+                } else { EventStatus::Inconsistent }
+            } else if now < ledger.last_ms || !valid_id(&event.id) || !apply_execution(ledger, event) {
                 EventStatus::Inconsistent
-            } else {EventStatus::Applied};
-            if status==EventStatus::Inconsistent {l.inconsistent=true;}
-            let entry=Entry{kind:"execution".into(),actor:"execution_feed".into(),object_id:event.id.clone(),account:String::new(),input,result:serde_json::to_value(&status)?};
-            Ok((status,entry))
+            } else { EventStatus::Applied };
+            if status == EventStatus::Inconsistent { ledger.inconsistent = true; }
+            if status == EventStatus::Applied { ledger.last_ms = now; }
+            let entry = Entry {
+                kind: "execution".into(), actor: "execution_feed".into(), object_id: event.id.clone(),
+                account: String::new(), input, result: serde_json::to_value(&status)?,
+            };
+            Ok((status, entry))
         })
     }
 
