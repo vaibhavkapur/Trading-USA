@@ -1,11 +1,11 @@
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from decimal import Decimal, localcontext
 
 from .domain import ChildFill, ParentOrder
 from .ingest import Replay
-from .market import Market, MarketBenchmark
+from .market import Market, MarketBenchmark, QualityFlag
 
 ZERO = Decimal(0)
 
@@ -51,10 +51,36 @@ class Observation:
     benchmark: MarketBenchmark
 
 
+@dataclass(frozen=True)
+class FillCost:
+    order_id: str
+    fill_id: str
+    venue: str
+    ts: datetime
+    quantity: Decimal
+    price: Decimal
+    fees_usd: Decimal
+    arrival_cost_usd: Decimal | None
+    midpoint: Decimal | None
+    effective_spread_bps: Decimal | None
+
+
+@dataclass(frozen=True)
+class Markout:
+    order_id: str
+    fill_id: str
+    target: datetime
+    observed_at: datetime | None
+    future_mid: Decimal | None
+    markout_bps: Decimal | None
+
+
 @dataclass
 class Analysis:
     orders: list[ExecutionCost]
     observations: list[Observation]
+    fills: list[FillCost]
+    markouts: list[Markout]
 
 
 def order_cost(
@@ -130,4 +156,56 @@ def analyze(replay: Replay) -> Analysis:
             children[fill.order_id].append(fill)
         observations = []
         orders = [order_cost(o, children[o.order_id], market, observations) for o in replay.orders]
-        return Analysis(orders, observations)
+        result = Analysis(orders, observations, [], [])
+        for order, cost in zip(replay.orders, orders, strict=True):
+            for fill in children[order.order_id]:
+                add_fill(
+                    result, order, fill, cost.arrival_mid, market, replay.settings.markout_seconds
+                )
+        return result
+
+
+def add_fill(
+    result: Analysis,
+    order: ParentOrder,
+    fill: ChildFill,
+    arrival: Decimal | None,
+    market: Market,
+    markout_seconds: int,
+) -> None:
+    sign = order.side.sign
+    mid = market.midpoint(order.symbol, fill.ts)
+    result.observations.append(Observation(order.order_id, fill.fill_id, "fill_mid", fill.ts, mid))
+    spread = None if mid.value is None else 2 * sign * (fill.price - mid.value)
+    arrival_cost = None if arrival is None else sign * fill.quantity * (fill.price - arrival)
+    result.fills.append(
+        FillCost(
+            order.order_id,
+            fill.fill_id,
+            fill.venue,
+            fill.ts,
+            fill.quantity,
+            fill.price,
+            fill.fee,
+            arrival_cost,
+            mid.value,
+            bps(spread, mid.value),
+        )
+    )
+
+    target = fill.ts + timedelta(seconds=markout_seconds)
+    future = market.midpoint(order.symbol, target)
+    if future.value is not None and future.observed_at <= fill.ts:
+        future = MarketBenchmark(None, future.observed_at, QualityFlag.NO_FUTURE)
+    result.observations.append(Observation(order.order_id, fill.fill_id, "markout", target, future))
+    move = None if future.value is None else sign * (future.value - fill.price)
+    result.markouts.append(
+        Markout(
+            order.order_id,
+            fill.fill_id,
+            target,
+            future.observed_at,
+            future.value,
+            bps(move, fill.price),
+        )
+    )
