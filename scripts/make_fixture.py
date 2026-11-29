@@ -21,8 +21,11 @@ def episode(
 
     def frame(ms, prices, *, closing=False):
         a = ("29.99", "30.01") if closing and split else ("59.98", "60.02")
+        bet = ("79.48", "79.52") if closing and short_depth else ("77.98", "78.02")
+        if closing and short_depth:
+            prices = ("100.74", "100.76")
         quotes = {}
-        for instrument, (bid, ask) in zip(("SYN", "ALP", "BET"), (prices, a, ("77.98", "78.02"))):
+        for instrument, (bid, ask) in zip(("SYN", "ALP", "BET"), (prices, a, bet)):
             age = 1200 if stale else 180 if skew else 0
             timestamp = stamp(ms - age if ms == 0 and instrument == "BET" else ms)
             quotes[instrument] = dict(at=timestamp, bid=bid, ask=ask, bid_size=400, ask_size=400)
