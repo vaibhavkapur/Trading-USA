@@ -47,6 +47,8 @@ class DayResult:
     turnover_cents: int
     gross_exposure_cents: int
     net_exposure_cents: int
+    cash_cents: int
+    equity_cents: int
 
     @property
     def net_pnl_cents(self):
@@ -107,6 +109,7 @@ def replay(
         raise ResearchError("model formation timestamp mismatch")
     if (strategy == "ridge" and model and gate is None) or (strategy == "baseline" and gate):
         raise ResearchError("strategy and prediction gate disagree")
+    cash = cfg.capital_cents
     pos, prior, age = FLAT, train[-1], 0
     history = [model.spread(d) for d in train[:-1]] if model else []
     active = model is not None
@@ -116,7 +119,11 @@ def replay(
         if day.close <= prior.close:
             raise ResearchError("non-increasing replay timestamps")
         if not active:
-            days.append(DayResult(day.close, day.regime, FLAT, None, "cash", 0, 0, 0, 0, 0, 0, 0))
+            days.append(
+                DayResult(
+                    day.close, day.regime, FLAT, None, "cash", 0, 0, 0, 0, 0, 0, 0, cash, cash
+                )
+            )
             prior = day
             continue
         a, b = (day.quotes[s] for s in model.pair)
@@ -151,6 +158,7 @@ def replay(
         turnover = abs(da) * a.cents + abs(db) * b.cents
         fees = charge(turnover, cfg.fee_bps * multiplier)
         slippage = charge(turnover, cfg.slippage_bps * multiplier)
+        cash -= da * a.cents + db * b.cents + fees + slippage + borrow
         pos = target
         exposure = abs(pos.a) * a.cents + abs(pos.b) * b.cents
         days.append(
@@ -167,6 +175,8 @@ def replay(
                 turnover,
                 exposure,
                 pos.value(a.cents, b.cents),
+                cash,
+                cash + pos.value(a.cents, b.cents),
             )
         )
         age = age + 1 if carried != FLAT and pos != FLAT else 0

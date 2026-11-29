@@ -78,3 +78,27 @@ def test_reject_overlap():
     cfg, train, test, model = example()
     with pytest.raises(ResearchError, match="disjoint"):
         replay(train, train[-1:] + test, model, cfg)
+
+
+@pytest.mark.parametrize("cost", [0, 1, 3, 7])
+def test_daily_equity_conservation(cost):
+    cfg, train, test, model = example()
+    run = replay(train, test, model, cfg, multiplier=cost)
+    equity = cfg.capital_cents
+    for day in run.days:
+        equity += day.net_pnl_cents
+        assert equity == day.equity_cents == day.cash_cents + day.net_exposure_cents
+    assert run.days[-1].position == FLAT
+
+
+def test_rejected_exit_retries_both_legs():
+    cfg, train, test, model = example()
+    cfg = replace(cfg, max_hold=1)
+    blocked = replace(
+        test[1], quotes={**test[1].quotes, "A": replace(test[1].quotes["A"], volume=0)}
+    )
+    run = replay(train, [test[0], blocked, *test[2:]], model, cfg)
+    assert run.days[1].signal.reason == "max_hold"
+    assert run.days[1].event == "liquidity_reject"
+    assert run.days[1].position == Position(6, -12)
+    assert run.days[2].event == "exit_retry" and run.days[2].position == FLAT
