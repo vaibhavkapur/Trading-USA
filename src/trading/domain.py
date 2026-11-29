@@ -96,3 +96,39 @@ def digest(value: Contract):
         value.model_dump(mode="json"), sort_keys=True, separators=(",", ":")
     )
     return sha256(canonical.encode()).hexdigest()
+
+
+class ProposalRequest(ResearchRequest):
+    request_id: Key
+
+
+class TradeProposal(Contract):
+    conversation: Key
+    request_id: Key
+    symbol: Symbol
+    side: Literal["buy", "sell"]
+    qty: Annotated[int, Field(strict=True, gt=0, le=10**9)]
+    limit: Price
+    expiry: Instant
+    rationale: str
+    evidence_hashes: tuple[str, ...]
+
+
+class RiskDecision(Contract):
+    allowed: bool
+    reasons: tuple[str, ...]
+    policy_hash: str
+    order_usd: Decimal
+    projected_symbol_usd: Decimal
+
+
+class Approval(Contract):
+    proposal_hash: str
+    expiry: Instant
+
+
+class ExecutionEvent(Contract):
+    client_order_id: str
+    status: Literal["filled", "cancelled", "unknown"]
+    filled_qty: Shares
+    fill_price: Price | None
