@@ -11,3 +11,5 @@ ctest --test-dir build --output-on-failure
 Time advances on replay events. Quantities are integer shares. Prices and per-share costs are in thousandths of a US dollar (mills). Market orders cross the spread and pay fixed adverse impact. Limit orders can execute only at a modeled price within the parent limit. The venue shares one rounded-down participation allowance among children in each bucket.
 
 TWAP uses the cumulative equal-time target for the next bucket. An urgency of 0 uses the base curve. An urgency of 10,000 basis points releases the full order immediately. The scheduler subtracts filled and pending shares before releasing a child. A child reaching its configured age becomes eligible for cancellation.
+
+VWAP follows a frozen historical profile with one nonnegative weight per slot. POV targets its configured fraction of cumulative observed tape volume, starting at zero. New children first become eligible in the following bucket. Both strategies retain the same per-bucket execution cap as TWAP.

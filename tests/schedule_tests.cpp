@@ -20,4 +20,15 @@ int main() {
   child.cancel_pending = true;
   if (cancel_due(child, 4, 2))
     return 1;
+  m.strategy = Strategy::vwap;
+  m.profile = {1, 0, 5, 4};
+  Scheduler vwap(m);
+  if (vwap.next(1, 9000).target != 10 || vwap.next(2, 0).target != 61 ||
+      vwap.next(3, 0).target != 103)
+    return 1;
+  m.strategy = Strategy::pov;
+  Scheduler pov(m);
+  if (pov.next(0, 0).target != 0 || pov.next(2, 415).target != 20 ||
+      pov.next(3, 50000).target != 103)
+    return 1;
 }
