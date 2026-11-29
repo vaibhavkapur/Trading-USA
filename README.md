@@ -1,0 +1,5 @@
+# Nasdaq order book reconstruction
+
+Offline replay of Nasdaq TotalView-ITCH 5.0 in BinaryFILE 1.00 framing. The fixture contains invented symbols and synthetic messages. Run the independent reference from this directory with `python3 scripts/oracle.py fixtures/session.bin`. Check fixture reproducibility with `python3 tests/foundation.py`.
+
+The wire layout follows the [September 2026 ITCH 5.0 specification](https://assets.ctfassets.net/mx0rke14e5yt/5Uz6MGJxbo4wRPou8KveFs/0c3143e52b4e9e586db7d9194c444326/9-14-26_TVITCH_5.0.pdf) and [BinaryFILE 1.00](https://www.nasdaqtrader.com/content/technicalsupport/specifications/dataproducts/binaryfile.pdf).
