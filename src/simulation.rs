@@ -86,7 +86,14 @@ impl<W: Write> Replay<'_, W> {
             return Ok(());
         }
         let ts = self.tape.epoch + now;
-        for d in allocate(&self.venues, parent, self.strategy, free) {
+        for d in allocate(
+            &self.venues,
+            parent,
+            self.strategy,
+            free,
+            now,
+            self.cfg.max_age,
+        ) {
             emit!(self.out, ts, "decision", "venue"=>d.venue, "reason"=>d.reason, "score"=>d.score,
                 "touch"=>d.price, "quantity"=>d.quantity)?;
             if d.quantity == 0 {
@@ -128,36 +135,30 @@ impl<W: Write> Replay<'_, W> {
     }
     fn arrive(&mut self, now: Millis, name: &str) -> io::Result<()> {
         let side = self.tape.parent.side;
+        let guard = QuoteGuard::new(&self.venues, side, now, self.cfg.max_age);
         let venue = self.venues.get_mut(name).unwrap();
         let child = venue.child.take().unwrap();
         let ts = self.tape.epoch + now;
-        let reason = if !venue.online {
-            "venue_down"
-        } else if let Some(q) = venue.quote.as_mut() {
-            let (price, size) = q.touch(side);
-            if size == 0 {
-                "empty"
-            } else if !side.within(price, child.limit) {
-                "child_limit"
-            } else {
-                let fill = Fill {
-                    child: child.id,
-                    quantity: q.take(side, child.quantity),
-                    price,
-                    fee_per_share: venue.policy.fee,
-                };
-                self.metrics.record(&fill);
-                emit!(self.out, ts, "fill", "venue"=>name, "child"=>fill.child, "quantity"=>fill.quantity,
-                    "price"=>fill.price, "fee_per_share"=>fill.fee_per_share, "cancel_pending"=>child.cancel_pending)?;
-                if fill.quantity < child.quantity {
-                    emit!(self.out, ts, "ioc_cancel", "venue"=>name,"child"=>child.id,"quantity"=>child.quantity - fill.quantity)?;
-                }
-                return Ok(());
+        let price = match guard.execution_price(venue, child.limit) {
+            Ok(price) => price,
+            Err(reason) => {
+                return emit!(self.out, ts, "reject", "venue"=>name, "child"=>child.id,
+                "quantity"=>child.quantity, "reason"=>reason);
             }
-        } else {
-            "no_quote"
         };
-        emit!(self.out, ts, "reject", "venue"=>name,"child"=>child.id,"quantity"=>child.quantity,"reason"=>reason)
+        let fill = Fill {
+            child: child.id,
+            quantity: venue.quote.as_mut().unwrap().take(side, child.quantity),
+            price,
+            fee_per_share: venue.policy.fee,
+        };
+        self.metrics.record(&fill);
+        emit!(self.out, ts, "fill", "venue"=>name, "child"=>fill.child, "quantity"=>fill.quantity,
+            "price"=>fill.price, "fee_per_share"=>fill.fee_per_share, "cancel_pending"=>child.cancel_pending)?;
+        if fill.quantity < child.quantity {
+            emit!(self.out, ts, "ioc_cancel", "venue"=>name, "child"=>child.id, "quantity"=>child.quantity - fill.quantity)?;
+        }
+        Ok(())
     }
     fn event(&mut self, now: Millis, event: Event) -> io::Result<()> {
         let ts = self.tape.epoch + now;
@@ -167,13 +168,16 @@ impl<W: Write> Replay<'_, W> {
                 let v = self.venues.get_mut(&e.venue).unwrap();
                 match e.update {
                     Update::Quote(q) => {
-                        v.quote = Some(q);
+                        v.quote = v.online.then_some(q);
                         emit!(self.out, ts, "quote", "venue"=>e.venue,"bid"=>q.bid,"bid_size"=>q.bid_size,
-                            "ask"=>q.ask,"ask_size"=>q.ask_size)?;
+                            "ask"=>q.ask,"ask_size"=>q.ask_size, "applied"=>v.online)?;
+                        self.schedule(now + self.cfg.max_age + 1, Event::Wake);
                     }
                     Update::Online(up) => {
+                        if v.online != up {
+                            v.quote = None;
+                        }
                         v.online = up;
-                        v.quote = None;
                         emit!(self.out, ts, "status","venue"=>e.venue,"online"=>up)?;
                     }
                 }

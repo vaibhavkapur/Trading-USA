@@ -37,7 +37,7 @@ pub fn config(source: &str) -> Parsed<Config> {
     let mut controls = None;
     let mut venues = BTreeMap::new();
     for (n, fields) in lines {
-        let parse = || -> Parsed<()> {
+        let mut parse = || -> Parsed<()> {
             match fields.as_slice() {
                 ["controls", age, timeout] if controls.is_none() => {
                     controls = Some((number(age, 0, 60000)?, number(timeout, 1, 60000)?));
@@ -58,7 +58,6 @@ pub fn config(source: &str) -> Parsed<Config> {
             }
             Ok(())
         };
-        let mut parse = parse;
         parse().map_err(|e| format!("line {n}: {e}"))?;
     }
     let (max_age, timeout) = controls.ok_or("missing controls")?;

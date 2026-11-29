@@ -5,3 +5,5 @@ Offline US equity execution simulator. Build and check the three synthetic venue
 Price-first ranks executable quotes by raw price. Cost-aware ranks side-adjusted price plus the signed taker fee. Both break ties by venue identifier and cap each allocation at remaining unreserved quantity, executable displayed size and the venue clip. A single-venue reference policy uses the same constraints.
 
 The event queue rechecks marketable IOC children at venue arrival. A timeout or parent deadline starts a delayed cancel. Reconciliation releases reserved shares exactly once, on fill plus IOC expiry, rejection, or cancel acknowledgment. Routing stops at the deadline and drains outstanding children.
+
+Quotes are fresh through the configured maximum age, inclusive. At dispatch and execution, a fresh, online protected quote with displayed size blocks a worse raw price, even on the single-venue baseline. A venue transition invalidates its snapshot. Recovery requires a new quote. These are simulation constraints inspired by trade-through protection. Regulatory certification is outside the project scope.

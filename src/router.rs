@@ -63,48 +63,101 @@ pub struct RouteDecision {
     pub reason: &'static str,
 }
 
+pub struct QuoteGuard {
+    side: Side,
+    now: Millis,
+    max_age: Millis,
+    best_protected: Option<Money>,
+}
+impl QuoteGuard {
+    pub fn new(book: &Book, side: Side, now: Millis, max_age: Millis) -> Self {
+        let best_protected = book
+            .values()
+            .filter(|v| v.online && v.policy.protected)
+            .filter_map(|v| v.quote)
+            .filter(|q| now - q.at <= max_age)
+            .map(|q| q.touch(side))
+            .filter(|(_, size)| *size > 0)
+            .map(|(price, _)| price)
+            .min_by_key(|price| side.sign() * price);
+        Self {
+            side,
+            now,
+            max_age,
+            best_protected,
+        }
+    }
+
+    fn check(
+        &self,
+        v: &Venue,
+        limit: Money,
+        limit_reason: &'static str,
+    ) -> Result<(Money, Shares), &'static str> {
+        if !v.online {
+            return Err("venue_down");
+        }
+        let quote = v.quote.ok_or("no_quote")?;
+        if self.now - quote.at > self.max_age {
+            return Err("stale_quote");
+        }
+        let (price, size) = quote.touch(self.side);
+        if size == 0 {
+            return Err("empty");
+        }
+        if !self.side.within(price, limit) {
+            return Err(limit_reason);
+        }
+        if self
+            .best_protected
+            .is_some_and(|best| !self.side.within(price, best))
+        {
+            return Err("better_protected_quote");
+        }
+        Ok((price, size))
+    }
+
+    pub fn execution_price(&self, v: &Venue, limit: Money) -> Result<Money, &'static str> {
+        self.check(v, limit, "child_limit").map(|(price, _)| price)
+    }
+}
+
 pub fn allocate(
     book: &Book,
     parent: &ParentOrder,
     strategy: &Strategy,
     available: Shares,
+    now: Millis,
+    max_age: Millis,
 ) -> Vec<RouteDecision> {
+    let guard = QuoteGuard::new(book, parent.side, now, max_age);
     let mut decisions = Vec::new();
     let mut candidates = Vec::new();
     for (name, venue) in book {
-        let touch = venue.quote.map(|q| q.touch(parent.side));
-        let skip = if matches!(strategy, Strategy::Single(target) if target != name) {
-            Some("single_venue")
-        } else if !venue.online {
-            Some("venue_down")
+        let eligible = if matches!(strategy, Strategy::Single(target) if target != name) {
+            Err("single_venue")
         } else if venue.child.is_some() {
-            Some("outstanding_child")
+            Err("outstanding_child")
         } else {
-            match touch {
-                None => Some("no_quote"),
-                Some((_, 0)) => Some("empty"),
-                Some((price, _)) if !parent.side.within(price, parent.limit) => {
-                    Some("parent_limit")
-                }
-                _ => None,
-            }
+            guard.check(venue, parent.limit, "parent_limit")
         };
-        if let Some(reason) = skip {
-            decisions.push(RouteDecision {
+        match eligible {
+            Err(reason) => decisions.push(RouteDecision {
                 venue: name.clone(),
                 quantity: 0,
-                price: touch.map(|x| x.0),
+                price: venue.quote.map(|q| q.touch(parent.side).0),
                 score: None,
                 reason,
-            });
-        } else if let Some((price, size)) = touch {
-            let score = parent.side.sign() * price
-                + if *strategy == Strategy::Cost {
-                    venue.policy.fee
-                } else {
-                    0
-                };
-            candidates.push((score, name, price, size.min(venue.policy.clip)));
+            }),
+            Ok((price, size)) => {
+                let score = parent.side.sign() * price
+                    + if *strategy == Strategy::Cost {
+                        venue.policy.fee
+                    } else {
+                        0
+                    };
+                candidates.push((score, name, price, size.min(venue.policy.clip)));
+            }
         }
     }
     candidates.sort_unstable();

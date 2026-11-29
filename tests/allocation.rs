@@ -22,14 +22,14 @@ fn rankings_sizes_and_limits_work_on_both_sides() {
                 if side == Side::Buy { 400 } else { 450 },
             ),
         ] {
-            let decisions = allocate(&b, &s.parent, &policy, 1000);
+            let decisions = allocate(&b, &s.parent, &policy, 1000, 0, cfg.max_age);
             let selected: Vec<_> = decisions.iter().filter(|d| d.quantity > 0).collect();
             assert_eq!(selected[0].venue, first);
             assert_eq!(selected.iter().map(|d| d.quantity).sum::<i64>(), total);
         }
         s.parent.limit -= side.sign();
         assert!(
-            allocate(&b, &s.parent, &Strategy::Cost, 1000)
+            allocate(&b, &s.parent, &Strategy::Cost, 1000, 0, cfg.max_age)
                 .iter()
                 .all(|d| d.reason == "parent_limit")
         );
