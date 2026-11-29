@@ -10,7 +10,10 @@ std::string fingerprint(const FIX::Message &m) {
 void snapshot(SessionJournal &db, const ExecutionReport &r) {
     if (r.type == "0" || r.type == "5" || r.type == "4" || r.type == "8")
         db.query("INSERT INTO aliases VALUES(?,?)", {r.client.id, r.order_id});
-    db.query("INSERT OR REPLACE INTO orders VALUES(?,?)", {r.order_id, r.encode().toString()});
+    if (r.type == "0" || r.type == "8")
+        db.query("INSERT INTO orders VALUES(?,?)", {r.order_id, r.encode().toString()});
+    else
+        db.query("UPDATE orders SET wire=? WHERE root=?", {r.encode().toString(), r.order_id});
 }
 } // namespace
 std::optional<ExecutionReport> lookup(SessionJournal &db, const std::string &id) {
@@ -61,6 +64,8 @@ void Market::apply(const Request &request) {
                 updated.exec_id = cmd.client.id + "-ACK";
                 updated.last_shares = updated.last_cents = 0;
                 if constexpr (std::is_same_v<T, CancelRequest>) {
+                    if (cmd.quantity != prev->quantity)
+                        throw std::invalid_argument("cancel quantity must equal current OrderQty");
                     updated.type = updated.status = "4";
                     updated.leaves = 0;
                 } else {
@@ -171,7 +176,10 @@ bool project(SessionJournal &db, const ExecutionReport &r) {
         tx.commit();
         return false;
     }
-    auto prev = lookup(db, r.original.empty() ? r.client.id : r.original);
+    if ((r.type != "F" && (r.last_shares || r.last_cents)) ||
+        (r.cumulative == 0 && r.average_cents))
+        throw std::runtime_error("unexpected fill economics: " + r.exec_id);
+    auto prev = lookup(db, r.type == "4" || r.type == "5" ? r.original : r.client.id);
     bool valid = false;
     if (r.type == "0" || r.type == "8") {
         valid = !prev && r.cumulative == 0 && r.type == r.status &&
@@ -180,12 +188,15 @@ bool project(SessionJournal &db, const ExecutionReport &r) {
                prev->client.side == r.client.side && prev->client.symbol == r.client.symbol) {
         if (r.type == "F")
             valid = prev->client.id == r.client.id && r.last_shares > 0 && r.last_cents > 0 &&
+                    r.average_cents == r.last_cents &&
+                    (!prev->cumulative || prev->average_cents == r.average_cents) &&
                     r.quantity == prev->quantity &&
                     r.cumulative == prev->cumulative + r.last_shares &&
                     r.leaves == r.quantity - r.cumulative && r.status == (r.leaves ? "1" : "2");
         if (r.type == "4" || r.type == "5")
             valid =
                 prev->client.id == r.original && r.cumulative == prev->cumulative &&
+                r.average_cents == prev->average_cents &&
                 (r.type == "4" ? r.status == "4" && r.leaves == 0 && r.quantity == prev->quantity
                                : r.status == prev->status && r.leaves > 0 &&
                                      r.leaves == r.quantity - r.cumulative);

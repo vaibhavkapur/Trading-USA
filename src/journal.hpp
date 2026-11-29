@@ -8,6 +8,7 @@ using Row = std::vector<std::string>;
 using Rows = std::vector<Row>;
 class SessionJournal {
     sqlite3 *db = nullptr;
+    friend class Transaction;
 
   public:
     explicit SessionJournal(const std::string &path);
@@ -24,7 +25,7 @@ class Transaction {
     explicit Transaction(SessionJournal &j) : journal(j) { journal.query("BEGIN IMMEDIATE"); }
     ~Transaction() {
         if (active)
-            journal.query("ROLLBACK");
+            sqlite3_exec(journal.db, "ROLLBACK", nullptr, nullptr, nullptr);
     }
     void commit() {
         journal.query("COMMIT");

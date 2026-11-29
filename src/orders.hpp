@@ -18,6 +18,7 @@ struct NewOrderSingle {
 struct CancelRequest {
     Identity client;
     std::string original;
+    int quantity;
 };
 struct ReplaceRequest {
     Identity client;

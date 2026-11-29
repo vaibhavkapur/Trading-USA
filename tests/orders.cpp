@@ -3,7 +3,7 @@
 using namespace gateway;
 TEST_CASE("canonical requests round-trip through FIX 4.4") {
     for (auto line : {"v1 NEW A XYZ BUY 100 123.45", "v1 REPLACE B A XYZ BUY 110 122.00",
-                      "v1 CANCEL C B XYZ BUY"}) {
+                      "v1 CANCEL C B XYZ BUY 110"}) {
         auto wire = translate(parse_command(line));
         auto replay = translate(decode_request(wire));
         for (int tag : {11, 41, 55, 54, 38, 44, 40})

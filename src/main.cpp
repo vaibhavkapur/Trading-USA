@@ -23,8 +23,12 @@ class StoreLock {
   public:
     explicit StoreLock(const fs::path &dir)
         : fd(open((dir / "session.lock").c_str(), O_CREAT | O_RDWR, 0600)) {
-        if (fd < 0 || flock(fd, LOCK_EX | LOCK_NB) != 0)
+        if (fd < 0)
+            throw std::runtime_error("cannot open session lock");
+        if (flock(fd, LOCK_EX | LOCK_NB) != 0) {
+            close(fd);
             throw std::runtime_error("cannot lock session state directory: " + dir.string());
+        }
     }
     ~StoreLock() { close(fd); }
 };
@@ -191,6 +195,14 @@ int run(int argc, char **argv) {
     const auto dir = fs::absolute(argv[2]) / role;
     fs::create_directories(dir);
     StoreLock lock(dir);
+    const std::string prefix = broker ? "FIX.4.4-SIM-OMS." : "FIX.4.4-OMS-SIM.";
+    int present = fs::exists(dir / "business.sqlite");
+    for (auto suffix : {"body", "header", "seqnums", "session"})
+        present += fs::exists(dir / (prefix + suffix));
+    if (present != 0 && present != 5)
+        throw std::runtime_error("incomplete session store: restore the full role directory");
+    if (present && fs::file_size(dir / "business.sqlite") == 0)
+        throw std::runtime_error("empty business journal");
     std::ifstream base(fs::path(RESOURCE_DIR) / "session.cfg");
     if (!base)
         throw std::runtime_error("missing session.cfg");

@@ -1,4 +1,5 @@
 """Run independent FIX peers and wait for their JSON events with bounded timeouts."""
+
 import json
 import queue
 import socket
@@ -16,8 +17,12 @@ def local_port():
 class Peer:
     def __init__(self, binary, role, state, port):
         self.proc = subprocess.Popen(
-            [binary, role, str(state), str(port)], stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE, text=True, bufsize=1)
+            [binary, role, str(state), str(port)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            text=True,
+            bufsize=1,
+        )
         self.events = queue.Queue()
         self.history = []
         self.reader = threading.Thread(target=self._read, daemon=True)
@@ -44,11 +49,15 @@ class Peer:
             if item is None:
                 break
             self.history.append(item)
-            if item["event"] == name and all(item.get(k) == v for k, v in fields.items()):
+            if item["event"] == name and all(
+                item.get(k) == v for k, v in fields.items()
+            ):
                 return item
             if item["event"] == "fatal":
                 break
-        raise AssertionError(f"expected {name} {fields}, recent events {self.history[-8:]}")
+        raise AssertionError(
+            f"expected {name} {fields}, recent events {self.history[-8:]}"
+        )
 
     def __enter__(self):
         return self
