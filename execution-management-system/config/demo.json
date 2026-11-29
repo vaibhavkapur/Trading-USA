@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "parent_id": "DEMO-001",
+  "symbol": "SYNX",
+  "start_utc": "2025-02-03T14:30:00Z",
+  "side": "buy",
+  "shares": 400,
+  "duration_slots": 8,
+  "limit_mills": 100180,
+  "cap_bps": 1800,
+  "pov_bps": 1300,
+  "urgency_bps": 0,
+  "ttl_slots": 2,
+  "max_quote_age_s": 15,
+  "impact_mills": 2,
+  "fee_mills": 1,
+  "profile_asof_utc": "2025-01-31T21:00:00Z",
+  "profile_weights": [25, 8, 5, 10, 12, 8, 12, 20]
+}
