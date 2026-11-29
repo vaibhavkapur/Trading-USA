@@ -7,10 +7,10 @@ name = "prediction-market-analytics"
 version = "0.1.0"
 description = "Reproducible binary event market analytics"
 requires-python = ">=3.12,<3.13"
-dependencies = ["duckdb==1.5.6", "fastapi==0.165.0", "pydantic==2.14.4", "uvicorn==0.54.0", "plotly==6.3.0"]
+dependencies = ["duckdb==1.5.6", "fastapi==0.165.0", "pydantic==2.14.4", "uvicorn==0.54.0", "plotly==6.3.0", "httpx==0.28.1"]
 
 [dependency-groups]
-dev = ["ruff==0.17.6", "httpx==0.28.1", "hatchling==1.33.0"]
+dev = ["ruff==0.17.6", "hatchling==1.33.0"]
 
 [project.scripts]
 market-lab = "prediction_market.cli:main"
