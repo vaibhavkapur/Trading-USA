@@ -130,5 +130,5 @@ class Approval(Contract):
 class ExecutionEvent(Contract):
     client_order_id: str
     status: Literal["filled", "cancelled", "unknown"]
-    filled_qty: Shares
+    filled_qty: Shares | None
     fill_price: Price | None

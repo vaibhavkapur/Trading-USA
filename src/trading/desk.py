@@ -1,10 +1,18 @@
 from datetime import datetime, timedelta
 
-from .domain import POLICY, Approval, RiskDecision, TradeProposal, digest
+from .domain import (
+    POLICY,
+    Approval,
+    ExecutionEvent,
+    RiskDecision,
+    TradeProposal,
+    digest,
+)
+from .paper import apply_fills, match, observed, receipt
 from .policy import build, evaluate, intent
 from .research import snapshot, ticker
 from .store import Store, record
-from .tools import Refusal, Registry, ReplayServer
+from .tools import QUOTE, Refusal, Registry, ReplayServer
 
 
 class Desk:
@@ -16,7 +24,9 @@ class Desk:
         )
 
     def evidence(self, db, symbol, now):
-        return snapshot(self.reads, symbol, now, self.server.tape["source"])
+        return apply_fills(
+            db, snapshot(self.reads, symbol, now, self.server.tape["source"])
+        )
 
     def research(self, request):
         conv = request.conversation
@@ -139,3 +149,62 @@ class Desk:
             )
             record(db, conv, now, "approved", approval.model_dump(mode="json"))
             return approval
+
+    def submit(self, conv, key, *, lose_ack=False):
+        with self.store.action(conv, "submit", {"proposal_hash": key}) as (db, now):
+            row = self.lookup(db, conv, key)
+            existing = receipt(db, key)
+            if existing:
+                return observed(existing)
+            if not self.enabled(db):
+                raise Refusal("execution_disabled")
+            if row["approval"] is None:
+                raise Refusal("approval_required")
+            approval = Approval.model_validate_json(row["approval"])
+            if approval.proposal_hash != key:
+                raise Refusal("approval_mismatch")
+            if now >= approval.expiry:
+                raise Refusal("approval_expired")
+            proposal, facts = self.check(db, row, now)
+            record(
+                db,
+                conv,
+                now,
+                "pretrade_check",
+                {
+                    "proposal_hash": key,
+                    "risk": evaluate(proposal, facts, now).model_dump(mode="json"),
+                    "evidence": [e.model_dump(mode="json") for e in facts],
+                },
+            )
+            quote = next(e.data for e in facts if e.tool == QUOTE)
+            event = match(db, key, proposal, quote, lose_ack)
+            record(db, conv, now, "submission", event.model_dump(mode="json"))
+            return event
+
+    def reconcile(self, conv, key):
+        with self.store.action(conv, "reconcile", {"proposal_hash": key}) as (db, now):
+            self.lookup(db, conv, key)
+            row = receipt(db, key)
+            if not row:
+                raise Refusal("order_not_found")
+            event = ExecutionEvent.model_validate_json(row["receipt"])
+            db.execute("UPDATE orders SET acknowledged=1 WHERE id=?", (key,))
+            record(db, conv, now, "reconciled", event.model_dump(mode="json"))
+            return event
+
+    @staticmethod
+    def enabled(db):
+        return (
+            db.execute("SELECT value FROM meta WHERE key='enabled'").fetchone()[0]
+            == "1"
+        )
+
+    def switch(self, enabled):
+        with self.store.action("_operator", "switch") as (db, now):
+            db.execute(
+                "UPDATE meta SET value=? WHERE key='enabled'", (str(int(enabled)),)
+            )
+            result = {"version": 1, "execution_enabled": enabled}
+            record(db, "_operator", now, "switch", result)
+            return result
