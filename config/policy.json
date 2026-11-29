@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "benchmark": "equal_weight",
+  "assets": {
+    "EQTY": {"cap": "0.55", "lot": "1", "risk_budget": "0.40"},
+    "BOND": {"cap": "0.45", "lot": "0.001", "risk_budget": "0.30"},
+    "REAL": {"cap": "0.45", "lot": "0.001", "risk_budget": "0.30"}
+  },
+  "cash_target": "0.06",
+  "cash_floor": "0.05",
+  "max_turnover": "0.25",
+  "drift_threshold": "0.035",
+  "shrinkage": "0.30",
+  "cost_bps": "10",
+  "approval_ttl_seconds": 900
+}
