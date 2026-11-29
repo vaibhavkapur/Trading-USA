@@ -1,0 +1,533 @@
+{
+  "selected_strategy": "baseline",
+  "validation_net_cents": {
+    "baseline": 14263,
+    "ridge": 14263
+  },
+  "folds": [
+    {
+      "role": "validation",
+      "pair": [
+        "ALFA",
+        "BRAV"
+      ],
+      "trials": [
+        {
+          "borrow_cents": 1206,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": 4920,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 10004920,
+          "events": {
+            "entry": 8,
+            "exit_retry": 1,
+            "fold_close": 1,
+            "hold": 42,
+            "liquidity_reject": 1,
+            "max_hold": 2,
+            "mean_exit": 5
+          },
+          "fees_cents": 921,
+          "gross_pnl_cents": 10719,
+          "max_drawdown_cents": 4198,
+          "net_pnl_cents": 4920,
+          "net_pnl_interval95_cents": [
+            -6495,
+            16510
+          ],
+          "peak_absolute_net_exposure_cents": 39972,
+          "peak_gross_exposure_cents": 684341,
+          "slippage_cents": 3672,
+          "turnover_cents": 9182439
+        },
+        {
+          "borrow_cents": 3612,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": -6668,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 9993332,
+          "events": {
+            "entry": 8,
+            "exit_retry": 1,
+            "fold_close": 1,
+            "hold": 42,
+            "liquidity_reject": 1,
+            "max_hold": 2,
+            "mean_exit": 5
+          },
+          "fees_cents": 2757,
+          "gross_pnl_cents": 10719,
+          "max_drawdown_cents": 9991,
+          "net_pnl_cents": -6668,
+          "net_pnl_interval95_cents": [
+            -18002,
+            4376
+          ],
+          "peak_absolute_net_exposure_cents": 39972,
+          "peak_gross_exposure_cents": 684341,
+          "slippage_cents": 11018,
+          "turnover_cents": 9182439
+        },
+        {
+          "borrow_cents": 1206,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": 4920,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 10004920,
+          "events": {
+            "entry": 8,
+            "exit_retry": 1,
+            "fold_close": 1,
+            "hold": 42,
+            "liquidity_reject": 1,
+            "max_hold": 2,
+            "mean_exit": 5
+          },
+          "fees_cents": 921,
+          "gross_pnl_cents": 10719,
+          "max_drawdown_cents": 4198,
+          "net_pnl_cents": 4920,
+          "net_pnl_interval95_cents": [
+            -6495,
+            16510
+          ],
+          "peak_absolute_net_exposure_cents": 39972,
+          "peak_gross_exposure_cents": 684341,
+          "slippage_cents": 3672,
+          "turnover_cents": 9182439
+        },
+        {
+          "borrow_cents": 3612,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": -6668,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 9993332,
+          "events": {
+            "entry": 8,
+            "exit_retry": 1,
+            "fold_close": 1,
+            "hold": 42,
+            "liquidity_reject": 1,
+            "max_hold": 2,
+            "mean_exit": 5
+          },
+          "fees_cents": 2757,
+          "gross_pnl_cents": 10719,
+          "max_drawdown_cents": 9991,
+          "net_pnl_cents": -6668,
+          "net_pnl_interval95_cents": [
+            -18002,
+            4376
+          ],
+          "peak_absolute_net_exposure_cents": 39972,
+          "peak_gross_exposure_cents": 684341,
+          "slippage_cents": 11018,
+          "turnover_cents": 9182439
+        }
+      ]
+    },
+    {
+      "role": "validation",
+      "pair": [
+        "ALFA",
+        "BRAV"
+      ],
+      "trials": [
+        {
+          "borrow_cents": 1055,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": -2114,
+              "sessions": 25
+            },
+            "persistent": {
+              "net_pnl_cents": 1357,
+              "sessions": 35
+            }
+          },
+          "closing_equity_cents": 9999243,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 43,
+            "max_hold": 2,
+            "mean_exit": 6
+          },
+          "fees_cents": 942,
+          "gross_pnl_cents": 5008,
+          "max_drawdown_cents": 6450,
+          "net_pnl_cents": -757,
+          "net_pnl_interval95_cents": [
+            -9313,
+            6913
+          ],
+          "peak_absolute_net_exposure_cents": 32383,
+          "peak_gross_exposure_cents": 694377,
+          "slippage_cents": 3768,
+          "turnover_cents": 9417884
+        },
+        {
+          "borrow_cents": 3165,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": -7080,
+              "sessions": 25
+            },
+            "persistent": {
+              "net_pnl_cents": -5205,
+              "sessions": 35
+            }
+          },
+          "closing_equity_cents": 9987715,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 43,
+            "max_hold": 2,
+            "mean_exit": 6
+          },
+          "fees_cents": 2826,
+          "gross_pnl_cents": 5008,
+          "max_drawdown_cents": 13334,
+          "net_pnl_cents": -12285,
+          "net_pnl_interval95_cents": [
+            -22518,
+            -3156
+          ],
+          "peak_absolute_net_exposure_cents": 32383,
+          "peak_gross_exposure_cents": 694377,
+          "slippage_cents": 11302,
+          "turnover_cents": 9417884
+        },
+        {
+          "borrow_cents": 1055,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": -2114,
+              "sessions": 25
+            },
+            "persistent": {
+              "net_pnl_cents": 1357,
+              "sessions": 35
+            }
+          },
+          "closing_equity_cents": 9999243,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 43,
+            "max_hold": 2,
+            "mean_exit": 6
+          },
+          "fees_cents": 942,
+          "gross_pnl_cents": 5008,
+          "max_drawdown_cents": 6450,
+          "net_pnl_cents": -757,
+          "net_pnl_interval95_cents": [
+            -9313,
+            6913
+          ],
+          "peak_absolute_net_exposure_cents": 32383,
+          "peak_gross_exposure_cents": 694377,
+          "slippage_cents": 3768,
+          "turnover_cents": 9417884
+        },
+        {
+          "borrow_cents": 3165,
+          "by_regime": {
+            "fast": {
+              "net_pnl_cents": -7080,
+              "sessions": 25
+            },
+            "persistent": {
+              "net_pnl_cents": -5205,
+              "sessions": 35
+            }
+          },
+          "closing_equity_cents": 9987715,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 43,
+            "max_hold": 2,
+            "mean_exit": 6
+          },
+          "fees_cents": 2826,
+          "gross_pnl_cents": 5008,
+          "max_drawdown_cents": 13334,
+          "net_pnl_cents": -12285,
+          "net_pnl_interval95_cents": [
+            -22518,
+            -3156
+          ],
+          "peak_absolute_net_exposure_cents": 32383,
+          "peak_gross_exposure_cents": 694377,
+          "slippage_cents": 11302,
+          "turnover_cents": 9417884
+        }
+      ]
+    },
+    {
+      "role": "validation",
+      "pair": [
+        "ALFA",
+        "BRAV"
+      ],
+      "trials": [
+        {
+          "borrow_cents": 956,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": 10100,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 10010100,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 44,
+            "max_hold": 1,
+            "mean_exit": 6
+          },
+          "fees_cents": 904,
+          "gross_pnl_cents": 15573,
+          "max_drawdown_cents": 3166,
+          "net_pnl_cents": 10100,
+          "net_pnl_interval95_cents": [
+            -2632,
+            23284
+          ],
+          "peak_absolute_net_exposure_cents": 26647,
+          "peak_gross_exposure_cents": 619198,
+          "slippage_cents": 3613,
+          "turnover_cents": 9030773
+        },
+        {
+          "borrow_cents": 2871,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": -845,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 9999155,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 44,
+            "max_hold": 1,
+            "mean_exit": 6
+          },
+          "fees_cents": 2710,
+          "gross_pnl_cents": 15573,
+          "max_drawdown_cents": 5658,
+          "net_pnl_cents": -845,
+          "net_pnl_interval95_cents": [
+            -13802,
+            11313
+          ],
+          "peak_absolute_net_exposure_cents": 26647,
+          "peak_gross_exposure_cents": 619198,
+          "slippage_cents": 10837,
+          "turnover_cents": 9030773
+        },
+        {
+          "borrow_cents": 956,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": 10100,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 10010100,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 44,
+            "max_hold": 1,
+            "mean_exit": 6
+          },
+          "fees_cents": 904,
+          "gross_pnl_cents": 15573,
+          "max_drawdown_cents": 3166,
+          "net_pnl_cents": 10100,
+          "net_pnl_interval95_cents": [
+            -2632,
+            23284
+          ],
+          "peak_absolute_net_exposure_cents": 26647,
+          "peak_gross_exposure_cents": 619198,
+          "slippage_cents": 3613,
+          "turnover_cents": 9030773
+        },
+        {
+          "borrow_cents": 2871,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": -845,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 9999155,
+          "events": {
+            "entry": 8,
+            "fold_close": 1,
+            "hold": 44,
+            "max_hold": 1,
+            "mean_exit": 6
+          },
+          "fees_cents": 2710,
+          "gross_pnl_cents": 15573,
+          "max_drawdown_cents": 5658,
+          "net_pnl_cents": -845,
+          "net_pnl_interval95_cents": [
+            -13802,
+            11313
+          ],
+          "peak_absolute_net_exposure_cents": 26647,
+          "peak_gross_exposure_cents": 619198,
+          "slippage_cents": 10837,
+          "turnover_cents": 9030773
+        }
+      ]
+    },
+    {
+      "role": "holdout",
+      "pair": [
+        "ALFA",
+        "BRAV"
+      ],
+      "trials": [
+        {
+          "borrow_cents": 938,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": 8819,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 10008819,
+          "events": {
+            "entry": 9,
+            "fold_close": 1,
+            "hold": 42,
+            "max_hold": 1,
+            "mean_exit": 7
+          },
+          "fees_cents": 868,
+          "gross_pnl_cents": 14087,
+          "max_drawdown_cents": 3801,
+          "net_pnl_cents": 8819,
+          "net_pnl_interval95_cents": [
+            -1610,
+            19160
+          ],
+          "peak_absolute_net_exposure_cents": 7478,
+          "peak_gross_exposure_cents": 525788,
+          "slippage_cents": 3462,
+          "turnover_cents": 8655763
+        },
+        {
+          "borrow_cents": 2815,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": -1711,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 9998289,
+          "events": {
+            "entry": 9,
+            "fold_close": 1,
+            "hold": 42,
+            "max_hold": 1,
+            "mean_exit": 7
+          },
+          "fees_cents": 2597,
+          "gross_pnl_cents": 14087,
+          "max_drawdown_cents": 6153,
+          "net_pnl_cents": -1711,
+          "net_pnl_interval95_cents": [
+            -12769,
+            8809
+          ],
+          "peak_absolute_net_exposure_cents": 7478,
+          "peak_gross_exposure_cents": 525788,
+          "slippage_cents": 10386,
+          "turnover_cents": 8655763
+        },
+        {
+          "borrow_cents": 938,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": 8819,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 10008819,
+          "events": {
+            "entry": 9,
+            "fold_close": 1,
+            "hold": 42,
+            "max_hold": 1,
+            "mean_exit": 7
+          },
+          "fees_cents": 868,
+          "gross_pnl_cents": 14087,
+          "max_drawdown_cents": 3801,
+          "net_pnl_cents": 8819,
+          "net_pnl_interval95_cents": [
+            -1610,
+            19160
+          ],
+          "peak_absolute_net_exposure_cents": 7478,
+          "peak_gross_exposure_cents": 525788,
+          "slippage_cents": 3462,
+          "turnover_cents": 8655763
+        },
+        {
+          "borrow_cents": 2815,
+          "by_regime": {
+            "persistent": {
+              "net_pnl_cents": -1711,
+              "sessions": 60
+            }
+          },
+          "closing_equity_cents": 9998289,
+          "events": {
+            "entry": 9,
+            "fold_close": 1,
+            "hold": 42,
+            "max_hold": 1,
+            "mean_exit": 7
+          },
+          "fees_cents": 2597,
+          "gross_pnl_cents": 14087,
+          "max_drawdown_cents": 6153,
+          "net_pnl_cents": -1711,
+          "net_pnl_interval95_cents": [
+            -12769,
+            8809
+          ],
+          "peak_absolute_net_exposure_cents": 7478,
+          "peak_gross_exposure_cents": 525788,
+          "slippage_cents": 10386,
+          "turnover_cents": 8655763
+        }
+      ]
+    }
+  ]
+}
