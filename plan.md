@@ -1,6 +1,6 @@
 # FIX Protocol Trading Gateway — Implementation Plan
 
-**Project 09 of 20 · trading-usa · Status: planned**
+**Project 09 of 20 · trading-usa · Status: implemented and locally verified**
 
 ## 1. Objective
 
@@ -50,41 +50,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Configure local initiator/acceptor, logon/logout, heartbeat, sequence numbers and persistent message store.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Configure local initiator/acceptor, logon/logout, heartbeat, sequence numbers and persistent message store.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Implement NewOrderSingle, cancel and execution reports; validate required fields and supported order types.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement NewOrderSingle, cancel and execution reports; validate required fields and supported order types.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Add partial fills, replace (if supported), reject, duplicate report handling and order lifecycle mapping.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add partial fills, replace (if supported), reject, duplicate report handling and order lifecycle mapping.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Test resend requests, gap fills, reconnects, sequence recovery and duplicate application messages; distinguish session from business rejects.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Test resend requests, gap fills, reconnects, sequence recovery and duplicate application messages; distinguish session from business rejects.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Add structured logs, metrics, reproducible packet/session fixtures and integration demo; isolate credentials for any future certified venue.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add structured logs, metrics, reproducible packet/session fixtures and integration demo; isolate credentials for any future certified venue.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Verify sequence continuity across restart, idempotent execution reports, cancel/replace chains, malformed messages and unexpected disconnects; no external FIX venue access assumed.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Verify sequence continuity across restart, idempotent execution reports, cancel/replace chains, malformed messages and unexpected disconnects; no external FIX venue access assumed.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -110,8 +110,12 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+
+## Verification record
+
+The standalone project builds from its bundled QuickFIX/C++ release archive. CTest exercises the domain tests, cold restart, packet-level recovery and end-to-end demo. The README records the local benchmark and the operator guide covers error handling. GitHub Actions is configured for pushes and pull requests. Verification for this release was performed locally on macOS.

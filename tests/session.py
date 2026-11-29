@@ -1,3 +1,4 @@
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -12,6 +13,14 @@ with tempfile.TemporaryDirectory() as state:
     for attempt in range(2):
         if attempt:
             # Simulate a nonstop session created before this UTC day.
+            # Reconstruct the crash window after FIX send but before clearing an outbox row.
+            with sqlite3.connect(Path(state) / "acceptor/business.sqlite") as db:
+                assert (
+                    db.execute(
+                        "UPDATE replies SET pending=1 WHERE n=(SELECT max(n) FROM replies)"
+                    ).rowcount
+                    == 1
+                )
             for creation in Path(state).glob("*/*.session"):
                 creation.write_text("20200101-00:00:00")
         with Peer(sys.argv[1], "acceptor", state, port) as broker:
@@ -20,6 +29,13 @@ with tempfile.TemporaryDirectory() as state:
                 hello = oms.wait("logon")
                 assert int(hello["next_send"]) > (2 if attempt else 0)
                 broker.wait("logon")
+                if not attempt:
+                    oms.send("v1 NEW CRASH XYZ BUY 50 100.00")
+                    oms.wait("execution", exec="CRASH-FILL", cum="40", leaves="10")
+                else:
+                    oms.wait("duplicate", exec="CRASH-FILL")
+                    oms.send("STATUS CRASH")
+                    oms.wait("status", cum="40", leaves="10")
                 oms.send("PING")
                 broker.wait("admin", type="1")
                 oms.wait("admin", type="0")
