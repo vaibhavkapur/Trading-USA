@@ -1,6 +1,6 @@
 # Multi-Broker Trading Engine — Implementation Plan
 
-**Project 02 of 20 · trading-usa · Status: planned**
+**Project 02 of 20 · trading-usa · Status: implemented and locally verified**
 
 ## 1. Objective
 
@@ -51,41 +51,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Define canonical instrument/order types, capability matrix and adapter protocol (submit, cancel, status, positions).
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Define canonical instrument/order types, capability matrix and adapter protocol (submit, cancel, status, positions).
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Build deterministic mock brokers and contract tests with partial fills, rejects and disconnects.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build deterministic mock brokers and contract tests with partial fills, rejects and disconnects.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Implement Alpaca paper adapter; add Tradier sandbox and IBKR paper adapters when eligible; otherwise use recorded fixtures.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement Alpaca paper adapter; add Tradier sandbox and IBKR paper adapters when eligible; otherwise use recorded fixtures.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Add persistent client-order IDs, transactional outbox, uncertain-state reconciliation and broker-specific rate limits.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add persistent client-order IDs, transactional outbox, uncertain-state reconciliation and broker-specific rate limits.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Expose unified REST API and event stream; document capability mismatches, operational runbooks and demo routing rules.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Expose unified REST API and event stream; document capability mismatches, operational runbooks and demo routing rules.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Contract suite per adapter; reject unsupported capabilities; inject timeouts and duplicate fills; verify no blind retry or automatic failover of an ambiguous submission; account totals reconcile to fixture truth.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Contract suite per adapter; reject unsupported capabilities; inject timeouts and duplicate fills; verify no blind retry or automatic failover of an ambiguous submission; account totals reconcile to fixture truth.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -112,8 +112,8 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.

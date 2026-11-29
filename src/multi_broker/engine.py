@@ -15,7 +15,6 @@ from .config import CAPABILITIES, MARKET, ROUTING
 from .domain import (
     AccountSnapshot,
     Adapter,
-    BrokerOrderMapping,
     BrokerUnavailable,
     EngineError,
     Fill,
@@ -296,12 +295,7 @@ class Engine:
                     report = adapter.submit(intent)
                 else:
                     previous = Report.model_validate_json(row["report"])
-                    mapping = BrokerOrderMapping(
-                        **previous.model_dump(
-                            include=BrokerOrderMapping.model_fields.keys()
-                        )
-                    )
-                    report = adapter.cancel(intent, mapping)
+                    report = adapter.cancel(intent, previous)
                 self._apply(intent, report)
             except BrokerUnavailable as exc:
                 with self.transaction() as db:
@@ -338,27 +332,25 @@ class Engine:
             qty, value = report.filled_quantity, report.filled_value
             delta = qty - (prev.filled_quantity if prev else 0)
             cost = value - (prev.filled_value if prev else 0)
-            if (
-                report.client_order_id != order_id
-                or row["broker"] != report.broker
-                or prev
-                and (
-                    prev.broker_order_id != report.broker_order_id
-                    or prev.state in TERMINAL
-                    and prev != report
-                )
-                or delta < 0
-                or cost < 0
-                or (delta == 0) != (cost == 0)
-                or (qty == intent.quantity) != (report.state == "filled")
-                or qty > intent.quantity
-                or report.state in ("open", "rejected")
-                and qty != 0
-                or report.state == "partially_filled"
-                and qty == 0
+            if report.client_order_id != order_id or row["broker"] != report.broker:
+                raise BrokerUnavailable("Unexpected broker or client order ID")
+            if prev and prev.broker_order_id != report.broker_order_id:
+                raise BrokerUnavailable("Broker order ID changed")
+            if prev and prev.state in TERMINAL and prev != report:
+                raise BrokerUnavailable("Broker attempted to revise a terminal order")
+            if delta < 0 or cost < 0 or (delta == 0) != (cost == 0):
+                raise BrokerUnavailable("Cumulative executions regressed or disagree")
+            if qty > intent.quantity or (qty == intent.quantity) != (
+                report.state == "filled"
             ):
                 raise BrokerUnavailable(
-                    "Inconsistent broker identity, status or cumulative execution"
+                    "Filled quantity disagrees with order size or status"
+                )
+            if (report.state in ("open", "rejected") and qty) or (
+                report.state == "partially_filled" and not qty
+            ):
+                raise BrokerUnavailable(
+                    "Execution quantity disagrees with broker status"
                 )
             if delta:
                 fill = Fill(

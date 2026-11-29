@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "orders": {"alpaca": ["filled"], "tradier": ["partially_filled", "canceled"], "ibkr": ["uncertain", "filled"]},
+  "submit_attempts": 3,
+  "fill_events": 3,
+  "accounts": {
+    "alpaca": {"cash_usd":"99599.00","positions":{"DEMO":"4"},"cash_difference_usd":"0.00","position_differences":{}},
+    "tradier": {"cash_usd":"99899.00","positions":{"PART":"2"},"cash_difference_usd":"0.00","position_differences":{}},
+    "ibkr": {"cash_usd":"99900.00","positions":{"LOST":"4"},"cash_difference_usd":"0.00","position_differences":{}}
+  }
+}

@@ -113,3 +113,44 @@ def test_crash_before_or_after_claim(engine, monkeypatch):
     with pytest.raises(EngineError, match="not found"):
         engine.reconcile("one")
     assert engine.events()[-1]["kind"] == "reconciliation_failed"
+
+
+@pytest.mark.parametrize("side", ["buy", "sell"])
+def test_cumulative_execution_sequences(engine, monkeypatch, side):
+    """Check the ledger for many possible partitions of one order into fills."""
+    import random
+
+    from multi_broker.domain import Report
+
+    rng = random.Random(42)
+    for i in range(8):
+        order_id = f"partition-{i}"
+        qty = rng.randint(2, 30)
+        intent = order("HOLD", client_order_id=order_id, quantity=qty, side=side)
+        initial = Report.model_validate(engine.submit(intent)["last_report"])
+        cumulative = 0
+        value = Decimal(0)
+        while cumulative < qty:
+            n = rng.randint(1, qty - cumulative)
+            cumulative += n
+            value += n * Decimal(rng.randint(1000, 2000)) / 100
+            report = initial.model_copy(
+                update={
+                    "state": "filled" if cumulative == qty else "partially_filled",
+                    "filled_quantity": cumulative,
+                    "filled_value": value,
+                }
+            )
+            monkeypatch.setattr(
+                engine.adapters["alpaca"], "status", lambda _, r=report: r
+            )
+            snapshot = engine.reconcile(order_id)
+            assert engine.reconcile(order_id) == snapshot
+            assert sum(f["quantity"] for f in snapshot["fills"]) == cumulative
+            assert sum(Decimal(f["value_usd"]) for f in snapshot["fills"]) == value
+        # Stale report must leave the fully filled projection intact.
+        monkeypatch.setattr(engine.adapters["alpaca"], "status", lambda _, r=initial: r)
+        with pytest.raises(EngineError, match="terminal"):
+            engine.reconcile(order_id)
+        assert engine.get(order_id) == snapshot
+        engine.clock = lambda i=i: 2000000000 + i * 60

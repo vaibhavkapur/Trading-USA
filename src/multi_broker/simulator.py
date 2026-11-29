@@ -6,7 +6,7 @@ from contextlib import closing
 from decimal import Decimal
 from pathlib import Path
 
-from .config import CAPABILITIES, MARKET
+from .config import CAPABILITIES, MARKET, resource
 from .domain import (
     AccountSnapshot,
     Broker,
@@ -16,6 +16,8 @@ from .domain import (
     OrderIntent,
     Report,
 )
+
+FRAMES = resource("broker-frames.json", "fixtures")["frames"]
 
 
 class FixtureBroker:
@@ -27,29 +29,21 @@ class FixtureBroker:
                 PRIMARY KEY(broker, client_id))""")
 
     def _frame(self, intent, state, filled, price):
-        native = MARKET["wire_states"][self.broker][state]
+        # Replay the native status frame using this order's identity and execution.
+        frame = FRAMES[self.broker][state]
         order_id = f"{self.broker}-{intent.client_order_id}"
+        avg = str(price) if filled else "0"
         if self.broker == "ibkr":
-            return {
-                "orderId": order_id,
-                "status": native,
-                "filled": filled,
-                "avgFillPrice": str(price),
-            }
+            return frame | {"orderId": order_id, "filled": filled, "avgFillPrice": avg}
         if self.broker == "tradier":
             return {
-                "order": {
-                    "id": order_id,
-                    "status": native,
-                    "exec_quantity": filled,
-                    "avg_fill_price": str(price),
-                }
+                "order": frame["order"]
+                | {"id": order_id, "exec_quantity": filled, "avg_fill_price": avg}
             }
-        return {
+        return frame | {
             "id": order_id,
-            "status": native,
             "filled_qty": str(filled),
-            "filled_avg_price": str(price),
+            "filled_avg_price": avg,
         }
 
     def _decode(self, client_id, frame):
@@ -156,14 +150,18 @@ class FixtureBroker:
 
     def status(self, intent: OrderIntent) -> Report:
         with closing(sqlite3.connect(self.path)) as db:
-            return self._read(db, intent.client_order_id)[1]
+            stored, report = self._read(db, intent.client_order_id)
+            if stored != intent:
+                raise BrokerUnavailable("Client ID matches a different broker intent")
+            return report
 
     def cancel(self, intent: OrderIntent, mapping: BrokerOrderMapping) -> Report:
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
-            intent, report = self._read(db, mapping.client_order_id)
+            stored, report = self._read(db, mapping.client_order_id)
             if (
-                report.broker_order_id != mapping.broker_order_id
+                stored != intent
+                or report.broker_order_id != mapping.broker_order_id
                 or mapping.broker != self.broker
             ):
                 raise BrokerUnavailable("Unexpected broker mapping")
