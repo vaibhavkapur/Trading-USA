@@ -1,0 +1,53 @@
+--- a/src/C++/Utility.cpp
++++ b/src/C++/Utility.cpp
+@@ -210,7 +210,7 @@
+ 
+   address.sin_family = PF_INET;
+   address.sin_port = htons(port);
+-  address.sin_addr.s_addr = INADDR_ANY;
++  address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+   socklen = sizeof(address);
+   if (reuse) {
+     socket_setsockopt(socket, SO_REUSEADDR);
+--- a/src/C++/Session.h
++++ b/src/C++/Session.h
+@@ -53,7 +53,7 @@
+       const DataDictionaryProvider &,
+       const TimeRange &,
+       int heartBtInt,
+-      LogFactory *pLogFactory);
++      LogFactory *pLogFactory, bool nonStopSession = false);
+   virtual ~Session();
+ 
+   void logon() {
+--- a/src/C++/Session.cpp
++++ b/src/C++/Session.cpp
+@@ -49,7 +49,7 @@
+     const DataDictionaryProvider &dataDictionaryProvider,
+     const TimeRange &sessionTime,
+     int heartBtInt,
+-    LogFactory *pLogFactory)
++    LogFactory *pLogFactory, bool nonStopSession)
+     : m_timestamper(std::move(timestamper)),
+       m_application(application),
+       m_sessionID(sessionID),
+@@ -69,7 +69,7 @@
+       m_persistMessages(true),
+       m_validateLengthAndChecksum(true),
+       m_sendNextExpectedMsgSeqNum(false),
+-      m_isNonStopSession(false),
++      m_isNonStopSession(nonStopSession),
+       m_state(m_timestamper()),
+       m_dataDictionaryProvider(dataDictionaryProvider),
+       m_messageStoreFactory(messageStoreFactory),
+--- a/src/C++/SessionFactory.cpp
++++ b/src/C++/SessionFactory.cpp
+@@ -137,7 +137,7 @@
+       dataDictionaryProvider,
+       sessionTimeRange,
+       heartBtInt,
+-      m_pLogFactory));
++      m_pLogFactory, isNonStopSession));
+ 
+   pSession->setSenderDefaultApplVerID(defaultApplVerID);
+ 

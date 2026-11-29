@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "source": "Synthetic XYZ/USD quote. Each marketable instruction encounters 40 shares at 99.90 bid or 100.00 ask. No randomness.",
+  "before_restart": [
+    ["v1 NEW A XYZ BUY 100 100.25", [["execution", "A-ACK", "0", "0", "100"], ["execution", "A-FILL", "1", "40", "60"]]]
+  ],
+  "after_restart": [
+    ["STATUS A", [["status", "A-FILL", "1", "40", "60"]]],
+    ["v1 NEW A XYZ BUY 100 100.25", [["duplicate", "A-ACK", "0", "0", "100"], ["duplicate", "A-FILL", "1", "40", "60"]]],
+    ["v1 REPLACE B A XYZ BUY 120 99.95", [["execution", "B-ACK", "1", "40", "80"]]],
+    ["v1 CANCEL C B XYZ BUY 120", [["execution", "C-ACK", "4", "40", "0"]]],
+    ["STATUS A", [["status", "C-ACK", "4", "40", "0"]]],
+    ["v1 NEW Z OTHER BUY 10 100.00", [["execution", "Z-REJECT", "8", "0", "0"]]]
+  ]
+}
