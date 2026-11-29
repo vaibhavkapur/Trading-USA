@@ -1,0 +1,12 @@
+.venv/
+.wheelhouse/
+__pycache__/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+runs/
+.env
+private/
+.ipynb_checkpoints/
+
