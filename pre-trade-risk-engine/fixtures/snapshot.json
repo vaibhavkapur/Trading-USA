@@ -1,0 +1,11 @@
+{
+  "accounts": {
+    "PAPER": {"as_of_ms": 1764599400000, "positions": {}},
+    "HEDGE": {"as_of_ms": 1764599400000, "positions": {"BETA": -2}}
+  },
+  "quotes": {
+    "ALFA": {"mark_cents": 10000, "as_of_ms": 1764599400000},
+    "BETA": {"mark_cents": 5000, "as_of_ms": 1764599400000},
+    "HALT": {"mark_cents": 10000, "as_of_ms": 1764599400000}
+  }
+}

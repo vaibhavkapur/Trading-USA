@@ -1,0 +1,33 @@
+order start v1 ALLOW
+order overflow v1 REJECT NET_EXPOSURE
+execution partial applied
+execution partial duplicate
+execution cancel applied
+order replacement v1 ALLOW
+execution broker-reject applied
+order close v1 ALLOW
+execution filled applied
+order too-large v1 REJECT MAX_QUANTITY,MAX_ORDER_NOTIONAL,GROSS_EXPOSURE,NET_EXPOSURE
+order collar v1 REJECT PRICE_COLLAR
+order restricted v1 REJECT RESTRICTED_SYMBOL
+order unpriced v1 REJECT MISSING_QUOTE
+order zero v1 REJECT INVALID_ORDER
+order scope v1 REJECT UNKNOWN_ACCOUNT
+order start v1 REJECT DUPLICATE_ORDER
+control UNAUTHORIZED
+control APPLIED
+order scoped v1 REJECT ACCOUNT_KILL
+order other v1 ALLOW
+execution other-cancel applied
+control APPLIED
+order all v1 REJECT GLOBAL_KILL
+control APPLIED
+control APPLIED
+control APPLIED
+order rate-1 v2 ALLOW
+order rate-2 v2 ALLOW
+order throttle v2 REJECT ORDER_RATE
+order window v2 ALLOW
+order stale v2 REJECT STALE_DATA
+execution orphan inconsistent
+order frozen v2 REJECT STATE_INCONSISTENT,STALE_DATA

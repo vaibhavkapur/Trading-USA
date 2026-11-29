@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "provenance": "Hand-authored fictional shares, accounts and USD marks for this project; unrestricted synthetic inputs.",
+  "seed": 0,
+  "policy_file": "../config/policy.json",
+  "snapshot_file": "snapshot.json",
+  "events": [
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "start",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 8,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "overflow",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "execution",
+        "event": {
+          "id": "partial",
+          "order_id": "start",
+          "confirmation": {
+            "type": "fill",
+            "quantity": 3
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "execution",
+        "event": {
+          "id": "partial",
+          "order_id": "start",
+          "confirmation": {
+            "type": "fill",
+            "quantity": 3
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "execution",
+        "event": {
+          "id": "cancel",
+          "order_id": "start",
+          "confirmation": {
+            "type": "cancel"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "replacement",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 5,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "execution",
+        "event": {
+          "id": "broker-reject",
+          "order_id": "replacement",
+          "confirmation": {
+            "type": "reject"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "close",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "sell",
+          "quantity": 3,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "execution",
+        "event": {
+          "id": "filled",
+          "order_id": "close",
+          "confirmation": {
+            "type": "fill",
+            "quantity": 3
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "too-large",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 11,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "collar",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10101
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "restricted",
+          "account": "PAPER",
+          "symbol": "HALT",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "unpriced",
+          "account": "PAPER",
+          "symbol": "NONE",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "zero",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 0,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "scope",
+          "account": "UNKNOWN",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "start",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "control",
+        "channel": "guest",
+        "command": {
+          "type": "global_switch",
+          "active": true
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "control",
+        "channel": "operator",
+        "command": {
+          "type": "account_switch",
+          "account": "PAPER",
+          "active": true
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "scoped",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "other",
+          "account": "HEDGE",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 2,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "execution",
+        "event": {
+          "id": "other-cancel",
+          "order_id": "other",
+          "confirmation": {
+            "type": "cancel"
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "control",
+        "channel": "operator",
+        "command": {
+          "type": "global_switch",
+          "active": true
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "all",
+          "account": "HEDGE",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "control",
+        "channel": "operator",
+        "command": {
+          "type": "global_switch",
+          "active": false
+        }
+      }
+    },
+    {
+      "at_ms": 1764599400000,
+      "action": {
+        "type": "control",
+        "channel": "operator",
+        "command": {
+          "type": "account_switch",
+          "account": "PAPER",
+          "active": false
+        }
+      }
+    },
+    {
+      "at_ms": 1764599401000,
+      "action": {
+        "type": "control",
+        "channel": "operator",
+        "command": {
+          "type": "replace_policy",
+          "policy": {
+            "version": 2,
+            "max_quantity": 10,
+            "max_order_cents": 100000,
+            "max_gross_cents": 100000,
+            "max_net_cents": 80000,
+            "collar_bps": 100,
+            "max_age_ms": 5000,
+            "rate_window_ms": 1000,
+            "max_orders_in_window": 2,
+            "restricted_symbols": [
+              "HALT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599401000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "rate-1",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599401000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "rate-2",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599401999,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "throttle",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599402000,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "window",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599405001,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "stale",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    },
+    {
+      "at_ms": 1764599405001,
+      "action": {
+        "type": "execution",
+        "event": {
+          "id": "orphan",
+          "order_id": "unknown",
+          "confirmation": {
+            "type": "fill",
+            "quantity": 1
+          }
+        }
+      }
+    },
+    {
+      "at_ms": 1764599405001,
+      "action": {
+        "type": "order",
+        "order": {
+          "id": "frozen",
+          "account": "PAPER",
+          "symbol": "ALFA",
+          "side": "buy",
+          "quantity": 1,
+          "limit_cents": 10000
+        }
+      }
+    }
+  ]
+}
