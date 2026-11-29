@@ -1,6 +1,6 @@
 # Quantitative Backtesting Platform — Implementation Plan
 
-**Project 16 of 20 · trading-usa · Status: planned**
+**Project 16 of 20 · trading-usa · Status: implemented and verified locally**
 
 ## 1. Objective
 
@@ -50,41 +50,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Pin LEAN engine revision and configure a local run with synthetic or licensed data; document local CLI/account requirements.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Pin LEAN engine revision and configure a local run with synthetic or licensed data; document local CLI/account requirements.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Implement baseline buy-and-hold, moving-average and mean-reversion strategies; configure fee, slippage, fill and exchange-hours models.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement baseline buy-and-hold, moving-average and mean-reversion strategies; configure fee, slippage, fill and exchange-hours models.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Create run launcher with immutable config/data/engine hashes and artifacts; normalize output metrics.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Create run launcher with immutable config/data/engine hashes and artifacts; normalize output metrics.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Implement walk-forward splits, warm-up handling, delisting/corporate actions and benchmark comparisons; keep test sets isolated.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement walk-forward splits, warm-up handling, delisting/corporate actions and benchmark comparisons; keep test sets isolated.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Add experiment registry, reproducible reports, parameter search budget and CI smoke run with tiny synthetic fixture.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add experiment registry, reproducible reports, parameter search budget and CI smoke run with tiny synthetic fixture.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Compare against hand-computed simple trades; assert no pre-signal fills or post-cutoff data; test corporate actions, fees, holidays and reproducible runs; report Sharpe convention, drawdown and turnover.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Compare against hand-computed simple trades; assert no pre-signal fills or post-cutoff data; test corporate actions, fees, holidays and reproducible runs; report Sharpe convention, drawdown and turnover.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -110,8 +110,12 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+
+## Verification record
+
+The offline and pinned LEAN runners matched all three strategies on the 19-session fixture, including cash, shares, equity and fills. A fresh local checkout built the distribution and exercised the installed CLI. The five milestone commits and subsequent native-engine verification are in this project’s Git history. GitHub Actions is configured for future pushes and pull requests. See [README.md](README.md) for commands, measured results and scope.

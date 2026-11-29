@@ -48,11 +48,11 @@ Install Docker and pull the exact multi-architecture image once. The image is la
 export PYTHONPATH=src
 docker pull "$(python3 -c 'import json; print(json.load(open("src/quantbt/lean.lock.json"))["image"])')"
 python3 -m quantbt run --engine lean --config config/lean-smoke.json
-python3 -m quantbt demo --engine lean --config config/lean-smoke.json
+python3 -m quantbt demo --engine lean
 QUANTBT_TEST_LEAN=1 python3 -m unittest discover -s tests -p test_workflow.py -v
 ```
 
-The native configuration covers the first 13 action-free sessions. It uses the same close signals with LEAN's equity data subscription, execution and portfolio models. Corporate-action scenarios run on the Decimal fixture engine. The manifest distinguishes the two engines and fingerprints the LEAN image lock for native runs.
+The smoke configuration covers the first 13 sessions. The native demo uses all 19, including the split, dividend and terminal cash redemption. LEAN applies equity factor-file events to holdings and cash. The algorithm books the fixture's delisting settlement at its effective close. The integration test compares every native fill and daily balance to fixture replay for all three strategies. The manifest records the engine used. Select `--engine lean` on the walk-forward command to use LEAN for both parameter selection and held-out evaluation.
 
 ## Build and verify
 

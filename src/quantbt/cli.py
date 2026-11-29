@@ -22,8 +22,7 @@ def main(argv=None):
         cmd = sub.add_parser(name)
         cmd.add_argument("--config", type=Path, default=Path("config/strategy.json"))
         cmd.add_argument("--dataset", type=Path, default=Path("fixtures/dataset.json"))
-        if name in ("run", "demo"):
-            cmd.add_argument("--engine", choices=("fixture", "lean"), default="fixture")
+        cmd.add_argument("--engine", choices=("fixture", "lean"), default="fixture")
         if name == "walk-forward":
             cmd.add_argument("--train", type=int, default=7)
             cmd.add_argument("--test", type=int, default=4)
@@ -51,7 +50,14 @@ def main(argv=None):
                 from .walkforward import walk_forward
 
                 out = walk_forward(
-                    store, cfg, data, args.train, args.test, args.lookbacks, args.budget
+                    store,
+                    cfg,
+                    data,
+                    args.train,
+                    args.test,
+                    args.lookbacks,
+                    args.budget,
+                    args.engine,
                 )
             elif args.action == "demo":
                 rows = []

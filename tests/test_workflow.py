@@ -4,12 +4,13 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 from zipfile import ZipFile
 
 from test_domain import ROOT, inputs
 
-from quantbt.domain import DatasetManifest, ExperimentError, StrategyConfig, load_json
+from quantbt.domain import DatasetManifest, StrategyConfig, load_json
 from quantbt.lean import prepare
 
 
@@ -45,12 +46,10 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(cli("reproduce", rid), {"reproduced": rid})
 
     def test_native_export_cutoff_and_zip_contents(self):
-        cfg, data = inputs()
+        _, data = inputs()
         dataset = DatasetManifest.parse(data)
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            with self.assertRaisesRegex(ExperimentError, "action-free"):
-                prepare(root, StrategyConfig.parse(cfg), dataset)
             prepare(
                 root,
                 StrategyConfig.parse(load_json(ROOT / "config/lean-smoke.json")),
@@ -71,9 +70,12 @@ class WorkflowTests(unittest.TestCase):
         from quantbt.engine import replay
         from quantbt.lean import run_lean
 
-        cfg = StrategyConfig.parse(load_json(ROOT / "config/lean-smoke.json"))
+        cfg = StrategyConfig.parse(load_json(ROOT / "config/strategy.json"))
         data = DatasetManifest.parse(inputs()[1])
-        expected = replay(cfg, data)
-        native = run_lean(cfg, data)
-        self.assertEqual(native.trades, expected.trades)
-        self.assertEqual(native.equity, expected.equity)
+        for name in ("buy_hold", "moving_average", "mean_reversion"):
+            with self.subTest(strategy=name):
+                strategy = replace(cfg, strategy=name)
+                expected = replay(strategy, data)
+                native = run_lean(strategy, data)
+                self.assertEqual(native.trades, expected.trades)
+                self.assertEqual(native.equity, expected.equity)

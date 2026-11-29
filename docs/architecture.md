@@ -18,7 +18,8 @@ flowchart LR
 
 The fixture runner makes each accounting rule inspectable on 19 synthetic sessions. The native adapter writes raw US equity minute ZIPs and local map and factor files into a temporary directory. It copies strategy settings and shared decision code into a read-only algorithm mount. Only the first and last regular minute have trades. Fill-forward is disabled. The pinned container uses its bundled exchange metadata and LEAN's equity subscription, order events, holdings and portfolio valuation. The adapter checks that every expected close arrived. Selecting LEAN requires that engine to succeed.
 
-Corporate-action handling is implemented in fixture replay. The native exporter accepts action-free windows, including any pre-start warm-up. This keeps synthetic settlement terms explicit while the adapter uses a constant equity factor file. The supplied native configuration terminates on December 5. It shares the first 13 sessions with the full fixture.
+The exporter builds LEAN equity factors from each effective split or dividend and the preceding session's raw close. LEAN adjusts the account holdings and dividend cash. The strategy rebases its trailing closes only upon the split-occurred event. Delisting is a contractual fixture settlement. At the effective close, the algorithm reads that day's settlement, redeems the position into the LEAN cash book and emits a separately labeled ledger entry. The action never submits a market order. For a shorter comparison, the supplied smoke configuration terminates on December 5 before the actions.
+
 
 ## Registry and reproducibility
 

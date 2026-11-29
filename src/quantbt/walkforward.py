@@ -14,7 +14,9 @@ def through(dataset, cutoff):
     }
 
 
-def walk_forward(store, config, dataset, train, test, lookbacks, budget):
+def walk_forward(
+    store, config, dataset, train, test, lookbacks, budget, engine="fixture"
+):
     cfg = StrategyConfig.parse(config)
     data = DatasetManifest.parse(dataset)
     dates = [s.date.isoformat() for s in window(cfg, data) if s.date >= cfg.start]
@@ -39,7 +41,7 @@ def walk_forward(store, config, dataset, train, test, lookbacks, budget):
         scores = []
         for lookback in candidates:
             params = {**config, "end": train_end, "lookback": lookback}
-            rid = launch(store, "fixture", params, train_data)
+            rid = launch(store, engine, params, train_data)
             score = load_json(store / rid / "metrics.json")["metrics"]["net_return"]
             scores.append({"lookback": lookback, "run_id": rid, "net_return": score})
         chosen = max(scores, key=lambda s: (Decimal(s["net_return"]), -s["lookback"]))[
@@ -47,7 +49,7 @@ def walk_forward(store, config, dataset, train, test, lookbacks, budget):
         ]
         test_start, test_end = dates[cut], dates[cut + test - 1]
         params = {**config, "start": test_start, "end": test_end, "lookback": chosen}
-        rid = launch(store, "fixture", params, through(dataset, test_end))
+        rid = launch(store, engine, params, through(dataset, test_end))
         rows.append(
             {
                 "train_start": dates[0],
@@ -62,6 +64,7 @@ def walk_forward(store, config, dataset, train, test, lookbacks, budget):
         )
     return {
         "schema_version": 1,
+        "engine": engine,
         "selection": "highest training net return, then smallest lookback",
         "budget": budget,
         "training_evaluations": required,

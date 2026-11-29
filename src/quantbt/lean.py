@@ -17,12 +17,31 @@ PACKAGE = Path(__file__).parent
 LOCK = load_json(PACKAGE / "lean.lock.json")
 
 
+def factor_file(bars):
+    """LEAN associates a factor change with the prior trading session's close."""
+    price_factor = split_factor = D(1)
+    rows = ["20501231,1,1,1"]
+    for i in range(len(bars) - 1, 0, -1):
+        current, previous = bars[i], bars[i - 1]
+        if current.split == 1 and not current.dividend:
+            continue
+        if current.dividend and (
+            current.split != 1 or current.dividend >= previous.close
+        ):
+            raise ExperimentError(
+                "native factor export requires separate split and dividend dates and a dividend below the prior close"
+            )
+        split_factor /= current.split
+        price_factor *= 1 - current.dividend / previous.close
+        rows.append(
+            f"{previous.date:%Y%m%d},{price_factor},{split_factor},{previous.close}"
+        )
+    rows.append(f"19980101,{price_factor},{split_factor},1")
+    return "\n".join(reversed(rows)) + "\n"
+
+
 def prepare(root, cfg, data):
     bars = window(cfg, data)
-    if any(s.split != 1 or s.dividend or s.delist_cash is not None for s in bars):
-        raise ExperimentError(
-            "native LEAN fixture export supports action-free windows; use config/lean-smoke.json"
-        )
     algo, usa, results = root / "algorithm", root / "usa", root / "results"
     ticker = data.symbol.lower()
     minute = usa / "minute" / ticker
@@ -38,11 +57,13 @@ def prepare(root, cfg, data):
     (usa / "map_files" / f"{ticker}.csv").write_text(
         f"19980101,{ticker},N\n20501231,{ticker},N\n"
     )
-    (usa / "factor_files" / f"{ticker}.csv").write_text(
-        "19980101,1,1,1\n20501231,1,1,1\n"
-    )
+    (usa / "factor_files" / f"{ticker}.csv").write_text(factor_file(bars))
     for s in bars:
         key = s.date.strftime("%Y%m%d")
+        if s.delist_cash is not None:
+            (algo / f"settlement-{s.date}.json").write_bytes(
+                encode({"cash_usd": s.delist_cash})
+            )
         end = stamp(s.date, True).astimezone(NY)
         # Minute bar timestamps are exchange-local milliseconds since midnight.
         closing_hour = end.hour

@@ -11,6 +11,7 @@ from AlgorithmImports import (
     OrderStatus,
     QCAlgorithm,
     Resolution,
+    SplitType,
     TimeZones,
 )
 from signals import target
@@ -58,6 +59,10 @@ class FixtureAlgorithm(QCAlgorithm):
         self.signal_time = None
 
     def on_data(self, data):
+        split = data.splits.get(self.asset.symbol)
+        if split is not None and split.type == SplitType.SPLIT_OCCURRED:
+            factor = Decimal(str(split.split_factor))
+            self.closes = [close * factor for close in self.closes]
         bar = data.bars.get(self.asset.symbol)
         if bar is None:
             return
@@ -93,6 +98,7 @@ class FixtureAlgorithm(QCAlgorithm):
             if self.time.date() < self.start:
                 return
             self.signal_time = self.utc_time.isoformat()
+            self.settle_delisting()
             self.points.append(
                 {
                     "timestamp_utc": self.signal_time,
@@ -108,6 +114,27 @@ class FixtureAlgorithm(QCAlgorithm):
                 cfg["entry_discount_bps"],
                 self.asset.invested,
             )
+
+    def settle_delisting(self):
+        # Contractual redemption is a cash action at the effective close.
+        path = Path(f"/Algorithm/settlement-{self.time.date()}.json")
+        quantity = int(self.asset.holdings.quantity)
+        if not quantity or not path.exists():
+            return
+        price = Decimal(json.loads(path.read_text())["cash_usd"])
+        self.portfolio.cash_book["USD"].add_amount(float(quantity * price))
+        self.asset.holdings.set_holdings(0, 0)
+        self.portfolio.invalidate_total_portfolio_value()
+        self.fills.append(
+            {
+                "signal_utc": self.signal_time,
+                "fill_utc": self.signal_time,
+                "quantity": -quantity,
+                "price_usd": str(price),
+                "fee_usd": "0",
+                "reason": "delisting",
+            }
+        )
 
     def on_order_event(self, event):
         if event.status == OrderStatus.FILLED:
