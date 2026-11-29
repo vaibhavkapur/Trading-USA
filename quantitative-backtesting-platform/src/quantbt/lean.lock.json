@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "build": "18297",
+  "image": "quantconnect/lean:18297@sha256:438206b0aef5480c03fcb04843690b7bad488a837bf8cff5e28d7cd0a8a8e789"
+}

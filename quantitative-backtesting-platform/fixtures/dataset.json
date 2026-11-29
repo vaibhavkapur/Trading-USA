@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "dataset_id": "synthetic-us-equity-v1",
+  "symbol": "QFIX",
+  "source": "Hand-authored deterministic US equity scenario v1",
+  "entitlement": "Synthetic fixture released for unrestricted reuse",
+  "currency": "USD",
+  "timezone": "America/New_York",
+  "calendar": "XNYS-fixture-v1",
+  "sessions": [
+    {
+      "date": "2024-11-18",
+      "open": "100",
+      "close": "100"
+    },
+    {
+      "date": "2024-11-19",
+      "open": "101",
+      "close": "102"
+    },
+    {
+      "date": "2024-11-20",
+      "open": "102",
+      "close": "104"
+    },
+    {
+      "date": "2024-11-21",
+      "open": "104",
+      "close": "101"
+    },
+    {
+      "date": "2024-11-22",
+      "open": "102",
+      "close": "98"
+    },
+    {
+      "date": "2024-11-25",
+      "open": "98",
+      "close": "97"
+    },
+    {
+      "date": "2024-11-26",
+      "open": "97",
+      "close": "100"
+    },
+    {
+      "date": "2024-11-27",
+      "open": "101",
+      "close": "103"
+    },
+    {
+      "date": "2024-11-29",
+      "open": "103",
+      "close": "105"
+    },
+    {
+      "date": "2024-12-02",
+      "open": "105",
+      "close": "102"
+    },
+    {
+      "date": "2024-12-03",
+      "open": "103",
+      "close": "99"
+    },
+    {
+      "date": "2024-12-04",
+      "open": "99",
+      "close": "96"
+    },
+    {
+      "date": "2024-12-05",
+      "open": "96",
+      "close": "98"
+    },
+    {
+      "date": "2024-12-06",
+      "open": "49",
+      "close": "51",
+      "split": 2
+    },
+    {
+      "date": "2024-12-09",
+      "open": "51",
+      "close": "50"
+    },
+    {
+      "date": "2024-12-10",
+      "open": "50",
+      "close": "49",
+      "dividend": "0.50"
+    },
+    {
+      "date": "2024-12-11",
+      "open": "50",
+      "close": "52"
+    },
+    {
+      "date": "2024-12-12",
+      "open": "52",
+      "close": "53"
+    },
+    {
+      "date": "2024-12-13",
+      "open": "53",
+      "close": "52",
+      "delist_cash": "51.50"
+    }
+  ]
+}
