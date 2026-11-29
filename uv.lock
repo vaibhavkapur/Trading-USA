@@ -214,6 +214,7 @@ source = { editable = "." }
 dependencies = [
     { name = "duckdb" },
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "plotly" },
     { name = "pydantic" },
     { name = "uvicorn" },
@@ -222,7 +223,6 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "hatchling" },
-    { name = "httpx" },
     { name = "ruff" },
 ]
 
@@ -230,6 +230,7 @@ dev = [
 requires-dist = [
     { name = "duckdb", specifier = "==1.5.6" },
     { name = "fastapi", specifier = "==0.165.0" },
+    { name = "httpx", specifier = "==0.28.1" },
     { name = "plotly", specifier = "==6.3.0" },
     { name = "pydantic", specifier = "==2.14.4" },
     { name = "uvicorn", specifier = "==0.54.0" },
@@ -238,7 +239,6 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "hatchling", specifier = "==1.33.0" },
-    { name = "httpx", specifier = "==0.28.1" },
     { name = "ruff", specifier = "==0.17.6" },
 ]
 

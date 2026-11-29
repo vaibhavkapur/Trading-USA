@@ -1,6 +1,6 @@
 """Replay v1. All times represent known instants, prices are USD per contract."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Annotated, Literal, Self
 
@@ -22,7 +22,7 @@ Outcome = Literal["yes", "no", "void", "ambiguous"]
 def utc(value: datetime) -> datetime:
     if value.tzinfo is None:
         raise ValueError("explicit timezone required")
-    return value.astimezone(timezone.utc)
+    return value.astimezone(UTC)
 
 
 Instant = Annotated[datetime, AfterValidator(utc)]

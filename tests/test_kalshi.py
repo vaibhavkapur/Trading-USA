@@ -7,14 +7,14 @@ import httpx
 from prediction_market.kalshi import URL, CatalogError, catalog
 
 NOW = datetime(2026, 1, 15, tzinfo=UTC)
-ROW = dict(
-    ticker="X",
-    event_ticker="E",
-    status="active",
-    market_type="binary",
-    close_time="2026-01-16T00:00:00Z",
-    updated_time="2026-01-01T00:00:00Z",
-)
+ROW = {
+    "ticker": "X",
+    "event_ticker": "E",
+    "status": "active",
+    "market_type": "binary",
+    "close_time": "2026-01-16T00:00:00Z",
+    "updated_time": "2026-01-01T00:00:00Z",
+}
 
 
 class AdapterTests(unittest.TestCase):

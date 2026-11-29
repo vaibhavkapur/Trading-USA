@@ -3,6 +3,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from pydantic import ValidationError
+
 from prediction_market.domain import Replay, payout
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +23,8 @@ class CatalogTests(unittest.TestCase):
                     sum(payout(s, result, qty) for s in ("yes", "no")), qty
                 )
                 self.assertEqual(payout(result, result, qty), qty)
-        self.assertIsNone(payout("yes", "void", Decimal("1")))
-        self.assertIsNone(payout("no", "ambiguous", Decimal("1")))
+        self.assertIsNone(payout("yes", "void", Decimal(1)))
+        self.assertIsNone(payout("no", "ambiguous", Decimal(1)))
 
     def test_invalid_catalog(self):
         for key in ("contracts", "resolutions", "quotes"):
