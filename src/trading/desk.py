@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta
 
+from pydantic import ValidationError
+
 from .domain import (
     POLICY,
     Approval,
@@ -10,7 +12,7 @@ from .domain import (
 )
 from .paper import apply_fills, match, observed, receipt
 from .policy import build, evaluate, intent
-from .research import snapshot, ticker
+from .research import citations, report, snapshot, ticker
 from .store import Store, record
 from .tools import QUOTE, Refusal, Registry, ReplayServer
 
@@ -36,13 +38,7 @@ class Desk:
         ):
             symbol = ticker(request)
             facts = self.evidence(db, symbol, now)
-            result = {
-                "version": 1,
-                "symbol": symbol,
-                "citations": [
-                    {"id": digest(e), **e.model_dump(mode="json")} for e in facts
-                ],
-            }
+            result = report(symbol, facts)
             record(db, conv, now, "research", result)
             return result
 
@@ -88,9 +84,7 @@ class Desk:
                 now,
                 "evidence",
                 {
-                    "citations": [
-                        {"id": digest(e), **e.model_dump(mode="json")} for e in facts
-                    ],
+                    "citations": citations(facts),
                     "seed": self.server.tape["seed"],
                     "entitlement": self.server.tape["entitlement"],
                     "policy": POLICY.model_dump(mode="json"),
@@ -101,7 +95,10 @@ class Desk:
 
     @staticmethod
     def review(row):
-        proposal = TradeProposal.model_validate_json(row["body"])
+        try:
+            proposal = TradeProposal.model_validate_json(row["body"])
+        except ValidationError:
+            raise Refusal("proposal_modified") from None
         if digest(proposal) != row["hash"]:
             raise Refusal("proposal_modified")
         return {
@@ -131,12 +128,12 @@ class Desk:
         decision = evaluate(proposal, facts, now)
         if not decision.allowed:
             raise Refusal(",".join(decision.reasons))
-        return proposal, facts
+        return proposal, facts, decision
 
     def approve(self, conv, key):
         with self.store.action(conv, "approve", {"proposal_hash": key}) as (db, now):
             row = self.lookup(db, conv, key)
-            proposal, _ = self.check(db, row, now)
+            proposal, _, _ = self.check(db, row, now)
             approval = Approval(
                 proposal_hash=key,
                 expiry=min(
@@ -165,7 +162,7 @@ class Desk:
                 raise Refusal("approval_mismatch")
             if now >= approval.expiry:
                 raise Refusal("approval_expired")
-            proposal, facts = self.check(db, row, now)
+            proposal, facts, decision = self.check(db, row, now)
             record(
                 db,
                 conv,
@@ -173,7 +170,7 @@ class Desk:
                 "pretrade_check",
                 {
                     "proposal_hash": key,
-                    "risk": evaluate(proposal, facts, now).model_dump(mode="json"),
+                    "risk": decision.model_dump(mode="json"),
                     "evidence": [e.model_dump(mode="json") for e in facts],
                 },
             )

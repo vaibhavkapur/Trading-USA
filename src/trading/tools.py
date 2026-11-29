@@ -11,7 +11,6 @@ ACCOUNT = "get_account_info"
 POSITIONS = "get_all_positions"
 NEWS = "get_news"
 READS = frozenset({QUOTE, ACCOUNT, POSITIONS, NEWS})
-PROTOCOL = "2025-06-18"
 
 
 class Refusal(ValueError):

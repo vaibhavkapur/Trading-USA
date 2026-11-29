@@ -12,6 +12,7 @@ from .domain import (
     Positions,
     Quote,
     ResearchRequest,
+    digest,
 )
 from .tools import ACCOUNT, NEWS, POSITIONS, QUOTE, Refusal, Registry
 
@@ -61,3 +62,23 @@ def snapshot(
             )
         )
     return evidence
+
+
+def citations(facts):
+    return [{"id": digest(e), **e.model_dump(mode="json")} for e in facts]
+
+
+def report(symbol, facts):
+    quote = next(e for e in facts if e.tool == QUOTE)
+    if quote.status == "fresh":
+        summary = (
+            f"{symbol} bid is USD {quote.data.bid} and ask is USD {quote.data.ask}."
+        )
+    else:
+        summary = f"The {symbol} quote is {quote.status}."
+    return {
+        "version": 1,
+        "symbol": symbol,
+        "summary": summary,
+        "citations": citations(facts),
+    }

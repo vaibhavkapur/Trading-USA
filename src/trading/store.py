@@ -20,7 +20,8 @@ SCHEMA = (
 class Store:
     def __init__(self, path, start, clock=None):
         self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        self.path.touch(mode=0o600, exist_ok=True)
         self.clock = clock
         with self.transaction() as db:
             version = db.execute("PRAGMA user_version").fetchone()[0]
@@ -62,7 +63,7 @@ class Store:
         with self.transaction() as db:
             now = self.now(db)
             if request is not None:
-                record(db, conversation, now, "user", request)
+                record(db, conversation, now, "user", {"action": kind, **request})
             db.execute("SAVEPOINT work")
             try:
                 yield db, now

@@ -73,3 +73,18 @@ def test_price_and_expiry(tmp_path):
     desk.store.clock = lambda: approval.expiry + timedelta(microseconds=1)
     with pytest.raises(Refusal, match="approval_expired"):
         desk.submit("c", key)
+
+
+def test_approval_cannot_be_transferred_between_orders(tmp_path):
+    desk = Desk(tmp_path / "approvals.sqlite")
+    one = order(desk, id="one")
+    two = order(desk, id="two")
+    approval = desk.approve("c", one)
+    with desk.store.transaction() as db:
+        db.execute(
+            "UPDATE proposals SET approval=? WHERE hash=?",
+            (approval.model_dump_json(), two),
+        )
+    with pytest.raises(Refusal, match="approval_mismatch"):
+        desk.submit("c", two)
+    assert balances(desk) == ("10000.00", 5)

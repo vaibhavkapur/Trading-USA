@@ -1,6 +1,6 @@
 # Agentic Trading Platform — Implementation Plan
 
-**Project 01 of 20 · trading-usa · Status: planned**
+**Project 01 of 20 · trading-usa · Status: implemented and locally verified**
 
 ## 1. Objective
 
@@ -50,41 +50,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Bootstrap a replayable tool registry and mock MCP server; implement tool discovery and explicit read-only allowlist.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Bootstrap a replayable tool registry and mock MCP server; implement tool discovery and explicit read-only allowlist.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Connect Alpaca MCP for quotes, positions, account snapshots; label stale or unavailable data.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Connect Alpaca MCP for quotes, positions, account snapshots; label stale or unavailable data.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Build structured proposal generation, schema validation, deterministic exposure and order-size checks; bind approval to proposal hash.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build structured proposal generation, schema validation, deterministic exposure and order-size checks; bind approval to proposal hash.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Implement paper order adapter with idempotency, timeout recovery, order status reconciliation and emergency disable switch.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement paper order adapter with idempotency, timeout recovery, order status reconciliation and emergency disable switch.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Add conversation history, trace viewer, red-team evaluation harness and a scripted end-to-end demo.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add conversation history, trace viewer, red-team evaluation harness and a scripted end-to-end demo.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Reject injection in news/tool outputs, unknown symbols, stale quotes, missing approvals and modified proposals; test duplicated requests and ambiguous submit outcomes; target 100% rejection of prohibited test cases.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Reject injection in news/tool outputs, unknown symbols, stale quotes, missing approvals and modified proposals; test duplicated requests and ambiguous submit outcomes; target 100% rejection of prohibited test cases.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -110,8 +110,12 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+
+## Verification record
+
+The independent project includes five implementation milestones in local Git history. The offline workflow uses FastAPI, Pydantic and SQLite. The optional official Alpaca MCP adapter was checked with local server discovery and mocked provider responses. The credentialed paper-read smoke test is opt-in. CI is configured for GitHub Actions and its checks were exercised locally. See [README.md](README.md) for setup, measured evaluations and limitations.

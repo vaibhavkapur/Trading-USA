@@ -34,11 +34,15 @@ def normalize(name, symbol, result, now):
             data = Account(cash=raw["cash"])
             stamp = now
         elif name == POSITIONS:
+            if not isinstance(raw, list):
+                raise ValueError("unsupported_positions")
             holdings = {}
             for position in raw:
                 shares = Decimal(position["qty"])
                 if (
-                    shares != shares.to_integral_value()
+                    not shares.is_finite()
+                    or not 0 <= shares <= 10**9
+                    or shares != shares.to_integral_value()
                     or position["symbol"] in holdings
                 ):
                     raise ValueError("unsupported_positions")

@@ -47,3 +47,11 @@ def test_denials(desk, order, reason):
     assert reason in result["risk"]["reasons"]
     with pytest.raises(Refusal, match=reason):
         desk.approve("alice", result["proposal_hash"])
+
+
+def test_size_boundaries_are_monotone(desk):
+    for qty in range(1, 62):
+        result = make(desk, f"Buy {qty} shares of AAPL at 100", str(qty))
+        assert result["risk"]["allowed"] == (qty <= 30)
+        assert ("symbol_exposure" in result["risk"]["reasons"]) == (qty > 45)
+        assert ("share_limit" in result["risk"]["reasons"]) == (qty > 50)
