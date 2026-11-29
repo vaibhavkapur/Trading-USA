@@ -1,0 +1,7 @@
+SOR_CONFIG 1
+# controls max_quote_age_ms child_timeout_ms
+controls 20 8
+# venue name fee_per_share travel_ms cancel_ms max_child_shares protected
+venue ALPHA 30 2 2 600 1
+venue BRAVO 5 3 2 450 1
+venue CHARLIE -10 4 3 450 1
