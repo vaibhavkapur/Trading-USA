@@ -1,6 +1,6 @@
 # Prediction Market Analytics — Implementation Plan
 
-**Project 17 of 20 · trading-usa · Status: planned**
+**Project 17 of 20 · trading-usa · Status: implemented and verified locally**
 
 ## 1. Objective
 
@@ -50,41 +50,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Implement fixture-first market catalog with contract rules, close times, settlement sources and yes/no payoff conventions.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement fixture-first market catalog with contract rules, close times, settlement sources and yes/no payoff conventions.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Add read-only API adapter after checking current access rules; handle pagination, rate limits and stale markets.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add read-only API adapter after checking current access rules; handle pagination, rate limits and stale markets.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Compute implied price-based probabilities, spreads, depth and volume; avoid treating thin market prices as calibrated forecasts.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Compute implied price-based probabilities, spreads, depth and volume; avoid treating thin market prices as calibrated forecasts.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Build settled-market evaluation with Brier score, log loss and reliability bins; exclude void or ambiguous resolutions.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build settled-market evaluation with Brier score, log loss and reliability bins; exclude void or ambiguous resolutions.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Add cross-market consistency checks and interactive historical dashboard; do not implement live order submission.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add cross-market consistency checks and interactive historical dashboard; do not implement live order submission.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Test binary payout math, complement bounds, stale/empty books, resolved/void states, and time-aligned observations; use no post-resolution information in forecasts; quantify sample coverage.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Test binary payout math, complement bounds, stale/empty books, resolved/void states, and time-aligned observations; use no post-resolution information in forecasts; quantify sample coverage.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -109,8 +109,12 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+
+## Verification record
+
+The clean-checkout workflow passed locally, including formatting, linting, the offline suite, source and wheel builds, and the installed-wheel demo. The wheel produced a byte-identical dashboard from outside the checkout. The optional anonymous demo-catalog smoke test passed separately. Browser checks exercised chart selection, filters, empty books and mobile layout with page networking disabled. GitHub Actions is configured for pushes and pull requests. See the [README](README.md) for measured results and reproduction commands.
