@@ -1,0 +1,13 @@
+{
+  "order_id": "DEMO-1",
+  "status": "canceled",
+  "version": 5,
+  "filled_shares": 40,
+  "canceled_shares": 60,
+  "position_shares": 40,
+  "cash_cents": -501040,
+  "fees_cents": 40,
+  "stream_records": 6,
+  "applied_events": 5,
+  "reconciliation_breaks": []
+}

@@ -205,8 +205,15 @@ impl Store {
         let tx = self
             .db
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let next:Option<(i64,i64)>=tx.query_row("SELECT offset,event_id FROM stream WHERE offset>(SELECT ack FROM consumer WHERE id=1) ORDER BY offset LIMIT 1",[],
-            |r|Ok((r.get(0)?,r.get(1)?))).optional()?;
+        let next: Option<(i64, i64)> = tx
+            .query_row(
+                "SELECT offset,event_id FROM stream
+             WHERE offset>(SELECT ack FROM consumer WHERE id=1)
+             ORDER BY offset LIMIT 1",
+                [],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )
+            .optional()?;
         if let Some((_, id)) = next
             && tx.execute("INSERT OR IGNORE INTO inbox VALUES(?)", [id])? == 1
         {

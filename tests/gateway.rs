@@ -130,3 +130,61 @@ fn simultaneous_cancel_and_fill_only_one_wins_same_version() {
     );
     db.drain().unwrap();
 }
+
+#[test]
+fn rejected_submit_and_confirmed_cancel_are_terminal() {
+    for outcome in [Outcome::Reject, Outcome::Accept] {
+        let mut db = Store::open(":memory:").unwrap();
+        new_order(&mut db, outcome);
+        if outcome == Outcome::Accept {
+            db.command(&request(2, "cancel", OrderCommand::Cancel { outcome }))
+                .unwrap();
+            db.drain().unwrap();
+        }
+        let closed = db.order("O1").unwrap().unwrap();
+        assert_eq!(closed.open_shares(), 0);
+        assert_eq!(
+            closed.status,
+            if outcome == Outcome::Reject {
+                Status::Rejected
+            } else {
+                Status::Canceled
+            }
+        );
+        assert!(matches!(
+            db.command(&fill(closed.version, 1)),
+            Err(Error::Conflict(_))
+        ));
+        assert!(matches!(
+            db.command(&request(
+                closed.version,
+                "again",
+                OrderCommand::Replace {
+                    shares: 20,
+                    outcome
+                }
+            )),
+            Err(Error::Conflict(_))
+        ));
+    }
+}
+
+#[test]
+fn reduction_overtaken_by_partial_fill_is_rejected_on_routing() {
+    let mut db = Store::open(":memory:").unwrap();
+    new_order(&mut db, Outcome::Accept);
+    db.command(&request(
+        2,
+        "reduce",
+        OrderCommand::Replace {
+            shares: 20,
+            outcome: Outcome::Accept,
+        },
+    ))
+    .unwrap();
+    db.command(&fill(3, 40)).unwrap();
+    db.drain().unwrap();
+    let order = db.order("O1").unwrap().unwrap();
+    assert_eq!((order.shares, order.filled, order.version), (100, 40, 5));
+    assert!(order.pending.is_none());
+}

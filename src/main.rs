@@ -21,6 +21,14 @@ fn run() -> Result<()> {
     match (op.as_str(), rest) {
         ("command", []) => print(db.command(&serde_json::from_reader(io::stdin().lock())?)?),
         ("order", [id]) => print(db.order(id)?),
+        ("serve", []) => {
+            let port = env::var("OMS_PORT")
+                .unwrap_or_else(|_| "8080".into())
+                .parse()
+                .map_err(|_| Error::Invalid("OMS_PORT must be a TCP port".into()))?;
+            tokio::runtime::Runtime::new()?.block_on(institutional_oms::api::serve(db, port))
+        }
+        ("metrics", []) => print(db.metrics()?),
         ("worker", []) => db.drain(),
         ("state", []) => print(db.state()?),
         ("replay", []) => print(db.replay()?),
@@ -42,13 +50,19 @@ fn run() -> Result<()> {
             } else {
                 Boundary::Published
             };
-            while db.tick(|b|{
-                if b==stop {
-                    eprintln!("{}",serde_json::json!({"level":"error","event":"injected_crash","boundary":format!("{b:?}")}));
+            let inject_crash = |boundary| {
+                if boundary == stop {
+                    let message = serde_json::json!({
+                        "level": "error",
+                        "event": "injected_crash",
+                        "boundary": format!("{boundary:?}")
+                    });
+                    eprintln!("{message}");
                     std::process::exit(75);
                 }
                 Ok(())
-            })? {}
+            };
+            while db.tick(inject_crash)? {}
             Ok(())
         }
         _ => Err(Error::Invalid("unknown operation or arguments".into())),
