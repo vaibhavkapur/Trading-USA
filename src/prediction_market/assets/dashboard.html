@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Contract Monitor</title>
+<style>/* APP_CSS */</style>
+<script>/* PLOTLY */</script>
+</head>
+<body>
+<header><div class="wrap mast"><div class="brand"><span class="brandmark" aria-hidden="true">∿</span> Market Research</div><div class="mode">Synthetic replay</div></div></header>
+<main class="wrap">
+<section class="heading"><div><p class="eyebrow">Prediction markets</p><h1>Event contract monitor</h1></div>
+<div class="asof"><span>Evaluation time · UTC</span><strong id="asof"></strong></div></section>
+<section class="stats" aria-label="Evaluation summary" id="stats"></section>
+<div class="charts">
+<section class="panel"><div class="panelhead"><h2>Probability history</h2><label>Contract <select id="market"></select></label></div>
+<div id="history" class="plot" aria-label="Historical YES midpoint and bid–ask interval"></div>
+<div id="detail" class="detail"></div></section>
+<section class="panel"><div class="panelhead"><h2>Forecast reliability</h2></div>
+<div id="calibration" class="plot" aria-label="Mean forecast against observed YES frequency"></div>
+<p class="note" id="bins"></p></section></div>
+<section class="panel ledger"><div class="panelhead"><h2>Market observations</h2><label>Show <select id="filter"><option value="all">All contracts</option><option value="scored">Scored</option><option value="excluded">Excluded</option></select></label></div>
+<div class="scroll"><table><thead><tr><th>Contract</th><th>YES midpoint</th><th>Spread · USD</th><th>Depth · bid / ask</th><th>Volume</th><th>Outcome</th><th>Evaluation</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<section class="checks"><h2>Cross-market checks</h2><div id="checks"></div></section>
+<footer id="foot"></footer>
+</main><script id="report" type="application/json"><!-- REPORT_JSON --></script><script>/* APP_JS */</script>
+</body></html>
