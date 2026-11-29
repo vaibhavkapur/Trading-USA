@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "entitlement": "Synthetic fixture for redistribution",
+  "seed": 41,
+  "venues": [
+    "XNAS",
+    "XNYS"
+  ],
+  "sequence_policy": "contiguous",
+  "sha256": "0532f1327e53a7c98f071684274facc2ccddf62fb6f225a4e3cb548de93f31c0",
+  "provenance": {
+    "generator": "scripts/generate_fixture.py v1",
+    "clock": "UTC epoch nanoseconds"
+  }
+}

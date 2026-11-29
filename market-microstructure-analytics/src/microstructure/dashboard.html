@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquidity &amp; order flow</title><style>
+:root{color-scheme:light;font:16px/1.5 "Inter",system-ui,sans-serif;color:#182e30;background:#f4f5ef}
+*{box-sizing:border-box}body{max-width:1440px;margin:auto;padding:clamp(18px,4vw,58px)}
+header.top{border-top:5px solid #1b5352;border-bottom:1px solid #b5c2b8;padding:28px 0;display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+h1,h2,h3,h4,p{margin:0}h1{font:clamp(32px,5vw,67px)/1.05 "Iowan Old Style",Georgia,serif;letter-spacing:-.04em}h2{font-size:21px;margin:24px 0 14px}em{font-weight:400;color:#678786}label{font-size:13px;display:grid;gap:5px}select{padding:9px 12px;font:inherit;border:1px solid #859d96;background:white;color:inherit;border-radius:5px}
+small,.note{color:#4b6260;font-size:13px}.sessions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:16px}
+article{background:#fff;border:1px solid #c9d4cb;border-radius:8px;padding:clamp(16px,2vw,28px);min-width:0}
+article header{padding-bottom:15px;border-bottom:1px solid #dce3dd}h3{font:30px/1.25 Georgia,serif}
+h4{font-size:13px}.sub{font-size:17px;margin-top:20px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.metric{font-size:12px}.metric strong{font-size:20px;font-variant-numeric:tabular-nums}.plot{height:48px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid #adc2b7;background:#f3f6f2;margin-top:10px}
+.plot span{flex:1;background:#2c7268}article:nth-child(even) .plot span{background:#986033}.axis{display:flex;justify-content:space-between;font:11px/1.7 monospace}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}td,th{padding:7px 0;text-align:left;border-bottom:1px solid #e1e8e4}th{font-size:12px}
+details{margin-top:24px;border-top:1px solid #b5c2b8;padding-top:14px}summary{cursor:pointer;font-weight:600}pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}section[hidden]{display:none}
+@media(max-width:560px){.metrics{gap:6px}.metric h4{min-height:38px}.sessions{grid-template-columns:1fr}}
+</style></head><body><header class="top"><div><h1>Liquidity &amp; order flow</h1><p>$source replay · $venues</p></div>
+<label>Symbol and book scope<select id="selector">$options</select></label></header><main>$sections</main>
+<details><summary>Dataset lineage and measurement settings</summary><p>$entitlement</p><p>Quote freshness $age ms · Rolling window $window ms</p><p>Event SHA-256 <code>$checksum</code></p><pre>$lineage</pre></details>
+<script>const selector = document.getElementById('selector');function selectBook(){document.querySelectorAll('section[data-id]').forEach(s=>s.hidden=s.dataset.id!==selector.value)}selector.addEventListener('change',selectBook);selectBook();</script></body></html>
