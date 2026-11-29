@@ -1,0 +1,11 @@
+# Execution management system
+
+An offline US-equity execution simulator. Build the C++20 core with CMake and a C++20 compiler.
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Time advances on replay events. Quantities are integer shares. Prices and per-share costs are in thousandths of a US dollar (mills). Market orders cross the spread and pay fixed adverse impact. Limit orders can execute only at a modeled price within the parent limit. The venue shares one rounded-down participation allowance among children in each bucket.
