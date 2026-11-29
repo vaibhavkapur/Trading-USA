@@ -1,0 +1,5 @@
+[
+  {"schema_version":1,"client_key":"submit-1","order_id":"DEMO-1","expected_version":0,"command":{"kind":"submit","symbol":"XYZ","side":"buy","shares":100}},
+  {"schema_version":1,"client_key":"fill-1","order_id":"DEMO-1","expected_version":2,"command":{"kind":"fill","fill":{"exec_id":"SIM-001","shares":40,"price_cents":12525,"fee_cents":40}}},
+  {"schema_version":1,"client_key":"cancel-1","order_id":"DEMO-1","expected_version":3,"command":{"kind":"cancel"}}
+]

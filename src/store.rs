@@ -29,7 +29,7 @@ pub(crate) fn load_model<T: DeserializeOwned>(
     raw.map(|raw| Ok(serde_json::from_str(&raw)?)).transpose()
 }
 
-fn decode_event(row: &rusqlite::Row<'_>) -> rusqlite::Result<Result<OrderEvent>> {
+pub(crate) fn decode_event(row: &rusqlite::Row<'_>) -> rusqlite::Result<Result<OrderEvent>> {
     let schema_version = row.get(0)?;
     if schema_version != SCHEMA {
         return Ok(Err(Error::Corrupt("unsupported event schema".into())));
@@ -48,7 +48,8 @@ fn decode_event(row: &rusqlite::Row<'_>) -> rusqlite::Result<Result<OrderEvent>>
         change,
     }))
 }
-const COLUMNS: &str = "schema_version,event_id,order_id,version,occurred_at_unix_ms,change";
+pub(crate) const COLUMNS: &str =
+    "schema_version,event_id,order_id,version,occurred_at_unix_ms,change";
 
 pub(crate) fn event(db: &Connection, id: i64) -> Result<OrderEvent> {
     db.query_row(
@@ -209,6 +210,16 @@ impl Store {
         if let Some((_, id)) = next
             && tx.execute("INSERT OR IGNORE INTO inbox VALUES(?)", [id])? == 1
         {
+            let prior: i64 = tx.query_row(
+                "SELECT coalesce(max(event_id),0) FROM inbox WHERE event_id<>?",
+                [id],
+                |r| r.get(0),
+            )?;
+            if id != prior + 1 {
+                return Err(Error::Corrupt(format!(
+                    "out-of-order event {id} after {prior}"
+                )));
+            }
             let e = event(&tx, id)?;
             project(&tx, &e)?;
             crate::gateway::route(&tx, &e)?;
@@ -241,6 +252,9 @@ impl Store {
 pub(crate) fn project(tx: &Transaction<'_>, e: &OrderEvent) -> Result<()> {
     let current = load_model(tx, "SELECT body FROM orders WHERE order_id=?", &e.order_id)?;
     let next = apply(current, e.version, &e.change)?;
+    if let Change::Filled { fill } = &e.change {
+        crate::projection::project_fill(tx, &next, fill)?;
+    }
     tx.execute(
         "INSERT INTO orders VALUES(?,?) ON CONFLICT(order_id) DO UPDATE SET body=excluded.body",
         params![e.order_id, serde_json::to_string(&next)?],

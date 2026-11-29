@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "as_of_event": 5,
+  "orders": {"DEMO-1": {"status":"canceled","filled":40,"open_shares":0}},
+  "shares_by_symbol": {"XYZ":40},
+  "cash_cents": -501040,
+  "fees_cents": 40
+}

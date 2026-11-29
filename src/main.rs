@@ -22,6 +22,20 @@ fn run() -> Result<()> {
         ("command", []) => print(db.command(&serde_json::from_reader(io::stdin().lock())?)?),
         ("order", [id]) => print(db.order(id)?),
         ("worker", []) => db.drain(),
+        ("state", []) => print(db.state()?),
+        ("replay", []) => print(db.replay()?),
+        ("snapshot", []) => print(db.snapshot()?),
+        ("rebuild", []) => print(db.rebuild(true)?),
+        ("rebuild", [flag]) if flag == "--full" => print(db.rebuild(false)?),
+        ("reconcile", []) => {
+            let statement = serde_json::from_reader(io::stdin().lock())?;
+            let breaks = db.state()?.reconcile(&statement)?;
+            print(&breaks)?;
+            if !breaks.is_empty() {
+                std::process::exit(2);
+            }
+            Ok(())
+        }
         ("worker", [flag]) if flag == "--crash-after-apply" || flag == "--crash-after-publish" => {
             let stop = if flag == "--crash-after-apply" {
                 Boundary::Applied
