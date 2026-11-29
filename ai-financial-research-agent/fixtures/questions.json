@@ -1,0 +1,14 @@
+[
+  {"company":"MRDN","as_of":"2024-03-15T23:59:59Z","kind":"passage","question":"Which vendor exposure does Meridian disclose?","expected":"Dependence on a single glass supplier could delay sensor shipments.","section":"Item 1A. Risk Factors"},
+  {"company":"MRDN","as_of":"2024-03-15T23:59:59Z","kind":"passage","question":"Who buys optical sensors?","expected":"Meridian sells optical sensors to industrial equipment manufacturers.","section":"Item 1. Business"},
+  {"company":"MRDN","as_of":"2024-03-15T23:59:59Z","kind":"passage","question":"What governance change occurred?","expected":"The operations director resigned from the board.","section":"Item 5.02 Departure of Directors"},
+  {"company":"MRDN","as_of":"2024-03-07T22:00:00Z","kind":"passage","question":"Did a board director resign?","expected":null},
+  {"company":"MRDN","as_of":"2024-02-15T21:29:59Z","kind":"passage","question":"Who buys optical sensors?","expected":null},
+  {"company":"MRDN","as_of":"2024-03-15T23:59:59Z","kind":"passage","question":"Are there satellite launches?","expected":null},
+  {"company":"AAPL","as_of":"2024-11-01T12:00:00Z","kind":"passage","question":"Which products include iPhones?","expected":"Apple sells iPhones, Macs, iPads, wearables and related services.","section":"Item 1. Business"},
+  {"company":"AAPL","as_of":"2024-11-01T12:00:00Z","kind":"passage","question":"What can put pressure on margins?","expected":"Price competition and rapid technological change can put pressure on margins.","section":"Item 1A. Risk Factors"},
+  {"company":"MRDN","as_of":"2024-06-04T14:04:59Z","kind":"annual","question":"What was the latest year-over-year revenue change before amendment acceptance?","unit":"USD","expected":"+20.00%","values":["100000000","120000000"]},
+  {"company":"MRDN","as_of":"2024-06-04T14:05:00Z","kind":"annual","question":"How did the amendment change the annual comparison?","unit":"USD","expected":"+18.00%","values":["100000000","118000000"]},
+  {"company":"MRDN","as_of":"2024-03-15T23:59:59Z","kind":"annual","question":"What was annual revenue growth in euros?","unit":"EUR","expected":null},
+  {"company":"AAPL","as_of":"2024-11-01T12:00:00Z","kind":"annual","question":"How did Apple net sales change between the latest fiscal years?","unit":"USD","expected":"+2.02%","values":["383285000000","391035000000"]}
+]

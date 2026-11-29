@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "company": {
+    "cik": "0000999001",
+    "ticker": "MRDN",
+    "name": "Meridian Optics (fictional)"
+  },
+  "provenance": "synthetic",
+  "as_of": "2024-03-15T23:59:59+00:00",
+  "unit": "USD",
+  "sections": {
+    "business": [
+      {
+        "text": "Meridian sells optical sensors to industrial equipment manufacturers.",
+        "evidence_ids": [
+          "0000999001-24-000001:p:a4ec2bfc873b6617481d"
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "text": "Dependence on a single glass supplier could delay sensor shipments.",
+        "evidence_ids": [
+          "0000999001-24-000001:p:cc79ed983510d3288149"
+        ]
+      }
+    ],
+    "financial_trends": [
+      {
+        "text": "Annual revenue was USD 100,000,000 (2022-01-01 to 2022-12-31) and USD 120,000,000 (2023-01-01 to 2023-12-31). Year-over-year change was +20.00%.",
+        "evidence_ids": [
+          "0000999001-24-000001:f:214d6a8b2e6a46e6217b",
+          "0000999001-24-000001:f:6adeee3c95706a27a56d"
+        ]
+      }
+    ]
+  },
+  "unknowns": [
+    "Future revenue growth cannot be established from these historical facts."
+  ],
+  "evidence": {
+    "0000999001-24-000001:p:a4ec2bfc873b6617481d": {
+      "accession": "0000999001-24-000001",
+      "form": "10-K",
+      "amended": false,
+      "accepted_at": "2024-02-15T21:30:00+00:00",
+      "filed_at": "2024-02-15",
+      "filing_period": "2023-12-31",
+      "kind": "passage",
+      "section": "Item 1. Business",
+      "source_url": "fixture:///annual.htm#business",
+      "text": "Meridian sells optical sensors to industrial equipment manufacturers.",
+      "text_hash": "ff457bd0fe5ca127425bc7d792a7fa6318a5d2433d01cb655a68515ee951077a"
+    },
+    "0000999001-24-000001:p:cc79ed983510d3288149": {
+      "accession": "0000999001-24-000001",
+      "form": "10-K",
+      "amended": false,
+      "accepted_at": "2024-02-15T21:30:00+00:00",
+      "filed_at": "2024-02-15",
+      "filing_period": "2023-12-31",
+      "kind": "passage",
+      "section": "Item 1A. Risk Factors",
+      "source_url": "fixture:///annual.htm#risks",
+      "text": "Dependence on a single glass supplier could delay sensor shipments.",
+      "text_hash": "cc088c19fed4c6c75ff1f767c51715bae33f66098880fe3fff47f5841116c2bc"
+    },
+    "0000999001-24-000001:f:214d6a8b2e6a46e6217b": {
+      "accession": "0000999001-24-000001",
+      "form": "10-K",
+      "amended": false,
+      "accepted_at": "2024-02-15T21:30:00+00:00",
+      "filed_at": "2024-02-15",
+      "filing_period": "2023-12-31",
+      "kind": "fact",
+      "source_url": "fixture:///annual.htm",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "start": "2022-01-01",
+      "end": "2022-12-31",
+      "value": "100000000"
+    },
+    "0000999001-24-000001:f:6adeee3c95706a27a56d": {
+      "accession": "0000999001-24-000001",
+      "form": "10-K",
+      "amended": false,
+      "accepted_at": "2024-02-15T21:30:00+00:00",
+      "filed_at": "2024-02-15",
+      "filing_period": "2023-12-31",
+      "kind": "fact",
+      "source_url": "fixture:///annual.htm",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "start": "2023-01-01",
+      "end": "2023-12-31",
+      "value": "120000000"
+    }
+  }
+}
