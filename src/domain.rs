@@ -179,3 +179,27 @@ mod tests {
         assert!(!p.valid());
     }
 }
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+pub enum Confirmation {
+    Fill { quantity: u32 },
+    Cancel,
+    Reject,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ExecutionEvent {
+    pub id: String,
+    pub order_id: String,
+    pub confirmation: Confirmation,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EventStatus {
+    Applied,
+    Duplicate,
+    Inconsistent,
+}
