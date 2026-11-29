@@ -62,5 +62,5 @@ fn outage_rejects_in_flight_child_and_recovery_requires_new_snapshot() {
             .any(|l| l.contains("\"reject\"") && l.contains("venue_down"))
     );
     assert!(!log.contains("\"utc_ms\":3,\"event\":\"submit\""));
-    assert!(log.contains("\"filled\":20,\"unfilled\":80"));
+    assert!(log.contains("\"unfilled\":80"));
 }

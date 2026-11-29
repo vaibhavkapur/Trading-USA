@@ -27,3 +27,21 @@ fn executable_size_can_shrink_and_limits_follow_the_submitted_child() {
     let (_, log) = replay(2, 1, "quote 1 A 90 50 110 100");
     assert!(log.contains("\"reason\":\"child_limit\""));
 }
+
+#[test]
+fn deadline_drains_children_and_acknowledgment_wins_arrival_tie() {
+    let cfg = input::config("SOR_CONFIG 1\ncontrols 20 20\nvenue A 0 5 2 100 1").unwrap();
+    for (deadline, expected_filled) in [(3, 0), (4, 100)] {
+        let text = format!(
+            "SOR_SCENARIO 1\nmeta race 1 0 synthetic\nparent T buy 100 100 {deadline}\nquote 0 A 99 100 100 100"
+        );
+        let tape = input::scenario(&text, &cfg).unwrap();
+        let mut log = vec![];
+        let metrics = run(&cfg, &tape, &Strategy::Price, &mut log).unwrap();
+        let log = String::from_utf8(log).unwrap();
+        assert_eq!(metrics.filled, expected_filled);
+        assert_eq!(metrics.children, 1);
+        assert!(log.contains("\"reason\":\"deadline\""));
+        assert!(log.contains("\"utc_ms\":5,\"event\":\"metrics\""));
+    }
+}

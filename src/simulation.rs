@@ -94,8 +94,8 @@ impl<W: Write> Replay<'_, W> {
             now,
             self.cfg.max_age,
         ) {
-            emit!(self.out, ts, "decision", "venue"=>d.venue, "reason"=>d.reason, "score"=>d.score,
-                "touch"=>d.price, "quantity"=>d.quantity)?;
+            emit!(self.out, ts, "decision", "venue" => d.venue, "reason" => d.reason, "score" => d.score,
+                "touch" => d.price, "quantity" => d.quantity)?;
             if d.quantity == 0 {
                 continue;
             }
@@ -110,7 +110,7 @@ impl<W: Write> Replay<'_, W> {
                 cancel_pending: false,
             });
             let travel = venue.policy.travel;
-            emit!(self.out, ts, "submit", "venue"=>d.venue, "child"=>id, "quantity"=>d.quantity, "limit"=>limit)?;
+            emit!(self.out, ts, "submit", "venue" => d.venue, "child" => id, "quantity" => d.quantity, "limit" => limit)?;
             self.schedule(now + travel, Event::Arrival(id, d.venue.clone()));
             self.schedule(now + self.cfg.timeout, Event::Timeout(id, d.venue));
         }
@@ -129,7 +129,7 @@ impl<W: Write> Replay<'_, W> {
         }
         child.cancel_pending = true;
         let delay = venue.policy.cancel;
-        emit!(self.out, self.tape.epoch+now, "cancel_request", "child"=>id, "venue"=>name, "reason"=>reason)?;
+        emit!(self.out, self.tape.epoch + now, "cancel_request", "child" => id, "venue" => name, "reason" => reason)?;
         self.schedule(now + delay, Event::CancelAck(id, name.into()));
         Ok(())
     }
@@ -142,8 +142,8 @@ impl<W: Write> Replay<'_, W> {
         let price = match guard.execution_price(venue, child.limit) {
             Ok(price) => price,
             Err(reason) => {
-                return emit!(self.out, ts, "reject", "venue"=>name, "child"=>child.id,
-                "quantity"=>child.quantity, "reason"=>reason);
+                return emit!(self.out, ts, "reject", "venue" => name, "child" => child.id,
+                "quantity" => child.quantity, "reason" => reason);
             }
         };
         let fill = Fill {
@@ -153,10 +153,10 @@ impl<W: Write> Replay<'_, W> {
             fee_per_share: venue.policy.fee,
         };
         self.metrics.record(&fill);
-        emit!(self.out, ts, "fill", "venue"=>name, "child"=>fill.child, "quantity"=>fill.quantity,
-            "price"=>fill.price, "fee_per_share"=>fill.fee_per_share, "cancel_pending"=>child.cancel_pending)?;
+        emit!(self.out, ts, "fill", "venue" => name, "child" => fill.child, "quantity" => fill.quantity,
+            "price" => fill.price, "fee_per_share" => fill.fee_per_share, "cancel_pending" => child.cancel_pending)?;
         if fill.quantity < child.quantity {
-            emit!(self.out, ts, "ioc_cancel", "venue"=>name, "child"=>child.id, "quantity"=>child.quantity - fill.quantity)?;
+            emit!(self.out, ts, "ioc_cancel", "venue" => name, "child" => child.id, "quantity" => child.quantity - fill.quantity)?;
         }
         Ok(())
     }
@@ -169,8 +169,8 @@ impl<W: Write> Replay<'_, W> {
                 match e.update {
                     Update::Quote(q) => {
                         v.quote = v.online.then_some(q);
-                        emit!(self.out, ts, "quote", "venue"=>e.venue,"bid"=>q.bid,"bid_size"=>q.bid_size,
-                            "ask"=>q.ask,"ask_size"=>q.ask_size, "applied"=>v.online)?;
+                        emit!(self.out, ts, "quote", "venue" => e.venue, "bid" => q.bid, "bid_size" => q.bid_size,
+                            "ask" => q.ask, "ask_size" => q.ask_size, "applied" => v.online)?;
                         self.schedule(now + self.cfg.max_age + 1, Event::Wake);
                     }
                     Update::Online(up) => {
@@ -178,13 +178,13 @@ impl<W: Write> Replay<'_, W> {
                             v.quote = None;
                         }
                         v.online = up;
-                        emit!(self.out, ts, "status","venue"=>e.venue,"online"=>up)?;
+                        emit!(self.out, ts, "status", "venue" => e.venue, "online" => up)?;
                     }
                 }
             }
             Event::CancelAck(id, name) if self.active(&name, id) => {
                 let c = self.venues.get_mut(&name).unwrap().child.take().unwrap();
-                emit!(self.out, ts, "cancel_ack", "child"=>id, "venue"=>name,"quantity"=>c.quantity)?;
+                emit!(self.out, ts, "cancel_ack", "child" => id, "venue" => name, "quantity" => c.quantity)?;
             }
             Event::Arrival(id, name) if self.active(&name, id) => self.arrive(now, &name)?,
             Event::Timeout(id, name) => self.cancel(now, &name, id, "timeout")?,
@@ -209,13 +209,13 @@ impl<W: Write> Replay<'_, W> {
             Strategy::Cost => "cost".into(),
             Strategy::Single(v) => format!("single:{v}"),
         };
-        emit!(self.out,self.tape.epoch,"start","scenario"=>self.tape.name,"seed"=>self.tape.seed,"strategy"=>strategy,
-            "source"=>"synthetic","symbol"=>parent.symbol,"side"=>if parent.side == Side::Buy {"buy"} else {"sell"},
-            "quantity"=>parent.quantity,"limit"=>parent.limit,"deadline_ms"=>parent.deadline,
-            "timeout_ms"=>self.cfg.timeout,"max_age_ms"=>self.cfg.max_age)?;
+        emit!(self.out, self.tape.epoch, "start", "scenario" => self.tape.name, "seed" => self.tape.seed, "strategy" => strategy,
+            "source" => "synthetic", "symbol" => parent.symbol, "side" => if parent.side == Side::Buy {"buy"} else {"sell"},
+            "quantity" => parent.quantity, "limit" => parent.limit, "deadline_ms" => parent.deadline,
+            "timeout_ms" => self.cfg.timeout, "max_age_ms" => self.cfg.max_age)?;
         for (name, v) in &self.venues {
-            emit!(self.out,self.tape.epoch,"venue_policy","venue"=>name,"fee_per_share"=>v.policy.fee,
-                "travel_ms"=>v.policy.travel,"cancel_ms"=>v.policy.cancel,"clip"=>v.policy.clip,"protected"=>v.policy.protected)?;
+            emit!(self.out, self.tape.epoch, "venue_policy", "venue" => name, "fee_per_share" => v.policy.fee,
+                "travel_ms" => v.policy.travel, "cancel_ms" => v.policy.cancel, "clip" => v.policy.clip, "protected" => v.policy.protected)?;
         }
         self.schedule(0, Event::Wake);
         self.schedule(parent.deadline, Event::Deadline);
@@ -237,12 +237,12 @@ impl<W: Write> Replay<'_, W> {
             let reserved = self.reserved();
             let free = parent.quantity - filled - reserved;
             assert!(free >= 0, "parent reservations exceeded remaining shares");
-            emit!(self.out,self.tape.epoch+now,"balance","filled"=>filled,"reserved"=>reserved,"free"=>free)?;
+            emit!(self.out, self.tape.epoch + now, "balance", "filled" => filled, "reserved" => reserved, "free" => free)?;
             if filled == parent.quantity || (now >= parent.deadline && reserved == 0) {
-                emit!(self.out,self.tape.epoch+now,"metrics","requested"=>parent.quantity,"filled"=>filled,
-                    "unfilled"=>parent.quantity-filled,"reserved"=>reserved,"children"=>self.metrics.children,
-                    "notional"=>self.metrics.notional,"fees"=>self.metrics.fees,"arrival_mid_x2"=>self.metrics.arrival_mid_x2,
-                    "effective_cost_x2"=>self.metrics.cost_x2(parent.side))?;
+                emit!(self.out, self.tape.epoch + now, "metrics", "requested" => parent.quantity, "filled" => filled,
+                    "fill_rate_ppm" => filled * 1_000_000 / parent.quantity, "unfilled" => parent.quantity - filled, "reserved" => reserved, "children" => self.metrics.children,
+                    "notional" => self.metrics.notional, "fees" => self.metrics.fees, "arrival_mid_x2" => self.metrics.arrival_mid_x2,
+                    "effective_cost_x2" => self.metrics.cost_x2(parent.side))?;
                 break;
             }
         }

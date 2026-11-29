@@ -1,15 +1,21 @@
-// Every text value comes from a checked identifier, a strategy name, or a literal.
-// This closed alphabet needs no JSON escape sequences.
 pub(crate) trait Field {
     fn json(&self) -> String;
 }
 impl Field for str {
     fn json(&self) -> String {
-        debug_assert!(
-            self.bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b"_-:".contains(&b))
-        );
-        format!("\"{self}\"")
+        use std::fmt::Write;
+        let mut value = String::with_capacity(self.len() + 2);
+        value.push('"');
+        for ch in self.chars() {
+            match ch {
+                '"' => value.push_str("\\\""),
+                '\\' => value.push_str("\\\\"),
+                c if c < ' ' => write!(value, "\\u{:04x}", c as u32).unwrap(),
+                c => value.push(c),
+            }
+        }
+        value.push('"');
+        value
     }
 }
 impl Field for String {

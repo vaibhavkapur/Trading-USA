@@ -35,3 +35,32 @@ fn rankings_sizes_and_limits_work_on_both_sides() {
         );
     }
 }
+
+#[test]
+fn a_fee_can_outweigh_an_unprotected_price_difference() {
+    let cfg =
+        input::config("SOR_CONFIG 1\ncontrols 10 10\nvenue A 30 1 1 10 0\nvenue B -10 1 1 10 0")
+            .unwrap();
+    let mut b = book(&cfg);
+    let parent = ParentOrder {
+        symbol: "X".into(),
+        side: Side::Buy,
+        quantity: 10,
+        limit: 120,
+        deadline: 5,
+    };
+    for (name, ask) in [("A", 100), ("B", 110)] {
+        b.get_mut(name).unwrap().quote = Some(VenueQuote {
+            at: 0,
+            bid: 90,
+            bid_size: 10,
+            ask,
+            ask_size: 10,
+        });
+    }
+    for (strategy, expected) in [(Strategy::Price, "A"), (Strategy::Cost, "B")] {
+        let decisions = allocate(&b, &parent, &strategy, 10, 0, cfg.max_age);
+        assert_eq!(decisions[0].venue, expected);
+        assert_eq!(decisions[0].quantity, 10);
+    }
+}

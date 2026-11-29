@@ -1,0 +1,114 @@
+{
+  "demo": {
+    "price": {
+      "metrics": {
+        "v": 1,
+        "utc_ms": 1736173800004,
+        "event": "metrics",
+        "requested": 1000,
+        "filled": 1000,
+        "fill_rate_ppm": 1000000,
+        "unfilled": 0,
+        "reserved": 0,
+        "children": 3,
+        "notional": 1000000000,
+        "fees": 18000,
+        "arrival_mid_x2": 1999900,
+        "effective_cost_x2": 136000
+      },
+      "trace_sha256": "3830d1b9943c866c8f49e05d9dc45ccd4a9f6ce43471bbe5ff140a74ed20fd2f"
+    },
+    "cost": {
+      "metrics": {
+        "v": 1,
+        "utc_ms": 1736173800004,
+        "event": "metrics",
+        "requested": 1000,
+        "filled": 1000,
+        "fill_rate_ppm": 1000000,
+        "unfilled": 0,
+        "reserved": 0,
+        "children": 3,
+        "notional": 1000000000,
+        "fees": 6000,
+        "arrival_mid_x2": 1999900,
+        "effective_cost_x2": 112000
+      },
+      "trace_sha256": "ff48fc921a2b22f95a771728db986539c05c2ed6a6ab6d9d4af881265e368e17"
+    },
+    "single:ALPHA": {
+      "metrics": {
+        "v": 1,
+        "utc_ms": 1736173800030,
+        "event": "metrics",
+        "requested": 1000,
+        "filled": 550,
+        "fill_rate_ppm": 550000,
+        "unfilled": 450,
+        "reserved": 0,
+        "children": 1,
+        "notional": 550000000,
+        "fees": 16500,
+        "arrival_mid_x2": 1999900,
+        "effective_cost_x2": 88000
+      },
+      "trace_sha256": "cfb823d108ab328eb9f3faff65131b58098bd5c038e79c8ed903d267a233cd88"
+    }
+  },
+  "outage": {
+    "price": {
+      "metrics": {
+        "v": 1,
+        "utc_ms": 1736173800015,
+        "event": "metrics",
+        "requested": 1000,
+        "filled": 1000,
+        "fill_rate_ppm": 1000000,
+        "unfilled": 0,
+        "reserved": 0,
+        "children": 4,
+        "notional": 1000000000,
+        "fees": 15000,
+        "arrival_mid_x2": 1999900,
+        "effective_cost_x2": 130000
+      },
+      "trace_sha256": "d3e704d63b5b381ecd0121375f6e88f5108e39c003c07d3b13a508f6b836cef9"
+    },
+    "cost": {
+      "metrics": {
+        "v": 1,
+        "utc_ms": 1736173800015,
+        "event": "metrics",
+        "requested": 1000,
+        "filled": 1000,
+        "fill_rate_ppm": 1000000,
+        "unfilled": 0,
+        "reserved": 0,
+        "children": 6,
+        "notional": 1000000000,
+        "fees": 15000,
+        "arrival_mid_x2": 1999900,
+        "effective_cost_x2": 130000
+      },
+      "trace_sha256": "64a110f982f46005e670fe269091198e36ffed83ad37055226ebecee0df185d5"
+    },
+    "single:ALPHA": {
+      "metrics": {
+        "v": 1,
+        "utc_ms": 1736173800030,
+        "event": "metrics",
+        "requested": 1000,
+        "filled": 550,
+        "fill_rate_ppm": 550000,
+        "unfilled": 450,
+        "reserved": 0,
+        "children": 1,
+        "notional": 550000000,
+        "fees": 16500,
+        "arrival_mid_x2": 1999900,
+        "effective_cost_x2": 88000
+      },
+      "trace_sha256": "10d7cfec2471b2694c91b178d9ce578014dbfd85dd8bc1b92720d5f98bfb7999"
+    }
+  }
+}
