@@ -25,8 +25,8 @@ def order(symbol):
 def test_partial_then_cancel(broker):
     report = broker.submit(order("PART"))
     assert (report.state, report.filled_quantity) == ("partially_filled", 2)
-    assert broker.cancel(report).state == "canceled"
-    assert broker.status("PART").filled_value == Decimal("101.00")
+    assert broker.cancel(order("PART"), report).state == "canceled"
+    assert broker.status(order("PART")).filled_value == Decimal("101.00")
     assert broker.positions().cash_usd == Decimal(99899)
     assert broker.positions().positions == {"PART": 2}
 
@@ -34,7 +34,7 @@ def test_partial_then_cancel(broker):
 def test_disconnect_and_reject(broker):
     with pytest.raises(BrokerUnavailable):
         broker.submit(order("LOST"))
-    assert broker.status("LOST").state == "filled"
+    assert broker.status(order("LOST")).state == "filled"
     assert broker.submit(order("DENY")).state == "rejected"
     assert broker.positions().positions == {"LOST": 4}
 

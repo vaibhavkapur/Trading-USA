@@ -154,11 +154,11 @@ class FixtureBroker:
             client_id, json.loads(row[1])
         )
 
-    def status(self, client_order_id: str) -> Report:
+    def status(self, intent: OrderIntent) -> Report:
         with closing(sqlite3.connect(self.path)) as db:
-            return self._read(db, client_order_id)[1]
+            return self._read(db, intent.client_order_id)[1]
 
-    def cancel(self, mapping: BrokerOrderMapping) -> Report:
+    def cancel(self, intent: OrderIntent, mapping: BrokerOrderMapping) -> Report:
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("BEGIN IMMEDIATE")
             intent, report = self._read(db, mapping.client_order_id)
