@@ -71,6 +71,7 @@ class MarketEvent:
     sequence: int
     kind: str
     payload: Quote | Trade | None
+    source_sequence: int | None = None
 
     @property
     def session(self):
