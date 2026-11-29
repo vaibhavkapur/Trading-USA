@@ -1,0 +1,22 @@
+[project]
+name = "agentic-trading-platform"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+description = "Audited US equity research and explicit paper-order approval"
+dependencies = ["fastapi==0.165.0", "pydantic==2.14.4", "uvicorn==0.54.0"]
+
+[project.scripts]
+paper-desk = "trading.cli:main"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trading"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "httpx==0.28.1", "ruff==0.17.6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
