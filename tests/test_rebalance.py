@@ -58,3 +58,15 @@ def test_shock_crosses_benchmark_threshold(case):
     benchmark = allocate(estimate(m, p), p, before, "equal_weight")
     assert not monitor(before, benchmark, p).triggered
     assert monitor(m.snapshot, benchmark, p).triggered
+
+
+def test_rounded_cap_and_turnover_checked_independently(case):
+    p, m = case
+    q = D("-2")
+    px = m.snapshot.prices["EQTY"]
+    orders = (Order("EQTY", q, px, fee(q, px, p)),)
+    with pytest.raises(Rejected, match="turnover"):
+        project(m.snapshot, orders, replace(p, max_turnover=D(".01")))
+    assets = p.assets | {"REAL": replace(p.assets["REAL"], cap=D(".2"))}
+    with pytest.raises(Rejected, match="asset cap"):
+        project(m.snapshot, orders, replace(p, assets=assets))

@@ -65,7 +65,8 @@ def allocate(
     require(method in METHODS, "unknown allocation method")
     symbols = data.symbols
     n = len(symbols)
-    w0 = np.array([float(snap.weights()[s]) for s in symbols])
+    current = snap.weights()
+    w0 = np.array([float(current[s]) for s in symbols])
     total = float(1 - policy.cash_target)
     limit = float(policy.max_turnover)
     caps = [float(policy.assets[s].cap) for s in symbols]
@@ -131,8 +132,26 @@ def allocate(
         <= limit + tol,
         "optimizer constraint residual",
     )
-    weights = {s: D(f"{max(0, value):.10f}") for s, value in zip(symbols, w)}
-    weights["CASH"] = 1 - sum(weights.values())
+    weights = {
+        s: min(policy.assets[s].cap, D(f"{max(0, value):.10f}"))
+        for s, value in zip(symbols, w)
+    }
+    # Return the exact declared cash sleeve after decimal serialization. Prefer
+    # closing an existing drift when absorbing sub-basis-point solver residuals.
+    residual = 1 - policy.cash_target - sum(weights.values())
+    for s in sorted(
+        symbols, key=lambda s: (current[s] - weights[s]) * residual, reverse=True
+    ):
+        adjustment = (
+            min(residual, policy.assets[s].cap - weights[s])
+            if residual > 0
+            else max(residual, -weights[s])
+        )
+        weights[s] += adjustment
+        residual -= adjustment
+        if not residual:
+            break
+    weights["CASH"] = policy.cash_target
     return AllocationTarget(
         method,
         weights,

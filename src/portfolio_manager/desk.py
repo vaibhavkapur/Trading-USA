@@ -5,6 +5,7 @@ import sqlite3
 from contextlib import closing, contextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 from .domain import PortfolioSnapshot, Rejected, canonical, digest, require, utc
 from .optimizer import allocate, estimate
@@ -216,8 +217,12 @@ class PaperDesk:
             raise
 
     def trace(self):
-        with closing(sqlite3.connect(self.path)) as db:
-            return [
-                json.loads(raw)
-                for (raw,) in db.execute("SELECT body FROM events ORDER BY id")
-            ]
+        return read_trace(self.path)
+
+
+def read_trace(path: Path):
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        return [
+            json.loads(raw)
+            for (raw,) in db.execute("SELECT body FROM events ORDER BY id")
+        ]

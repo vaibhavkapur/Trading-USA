@@ -75,7 +75,15 @@ class InvestmentPolicy:
 
     @classmethod
     def parse(cls, row):
-        require(row["schema_version"] == VERSION, "unknown policy schema")
+        require(
+            isinstance(row, dict) and row["schema_version"] == VERSION,
+            "unknown policy schema",
+        )
+        require(
+            isinstance(row["assets"], dict)
+            and all(isinstance(a, dict) for a in row["assets"].values()),
+            "invalid asset definitions",
+        )
         assets = {
             s: Asset(**{k: amount(v) for k, v in a.items()})
             for s, a in sorted(row["assets"].items())
@@ -156,8 +164,9 @@ class PortfolioSnapshot:
         return self.cash + sum(q * self.prices[s] for s, q in self.positions.items())
 
     def weights(self):
-        return {s: q * self.prices[s] / self.nav for s, q in self.positions.items()} | {
-            "CASH": self.cash / self.nav
+        nav = self.nav
+        return {s: q * self.prices[s] / nav for s, q in self.positions.items()} | {
+            "CASH": self.cash / nav
         }
 
     @classmethod

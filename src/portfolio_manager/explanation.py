@@ -8,9 +8,22 @@ from .domain import Rejected, require
 
 def facts(proposal):
     t, projection = proposal.target, proposal.projection
-    top = max((s for s in t.weights if s != "CASH"), key=lambda s: t.weights[s])
+    risky = {s: w for s, w in t.weights.items() if s != "CASH"}
+    largest = max(risky.values())
+    leaders = [s for s, w in risky.items() if f"{w:.2%}" == f"{largest:.2%}"]
+    allocation = (
+        f"The largest risky target is {leaders[0]} at {largest:.2%}."
+        if len(leaders) == 1
+        else f"{', '.join(leaders)} share the largest displayed risky weight of {largest:.2%}."
+    )
+    objective = {
+        "minimum_variance": "The optimizer minimizes estimated portfolio variance within the policy limits.",
+        "equal_weight": "The optimizer minimizes deviations from equal risky-asset weights within the policy limits.",
+        "risk_budget": "The optimizer fits the risk-budget reference to the policy limits.",
+    }[t.method]
     return {
-        "allocation": f"{t.method.replace('_', ' ').capitalize()} assigns {top} the largest risky weight ({t.weights[top]:.2%}).",
+        "objective": objective,
+        "allocation": allocation,
         "drift": f"Maximum absolute drift is {proposal.drift.max_drift:.2%} against a {proposal.drift.threshold:.2%} threshold.",
         "cost": f"The {len(proposal.orders)} proposed orders incur ${projection.total_fees:,.2f} in simulated fees.",
         "risk": f"Estimated annual volatility is {t.annual_volatility:.2%}. {t.expected_return_assumption}",

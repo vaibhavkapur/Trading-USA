@@ -97,3 +97,20 @@ def test_model_only_ranks_grounded_claims(desk):
                 ]
         assert f"{p.target.annual_volatility:.2%}" in evidence["risk"]
         assert f"{p.projection.total_fees:,.2f}" in evidence["cost"]
+
+
+def test_mid_fill_storage_error_rolls_back_and_retries(desk):
+    import sqlite3
+
+    _, approval = issue(desk)
+    with desk.transaction() as db:
+        db.execute(
+            "CREATE TRIGGER fail_receipt BEFORE UPDATE OF receipt ON proposals BEGIN SELECT RAISE(ABORT,'storage fault'); END"
+        )
+    with pytest.raises(sqlite3.DatabaseError, match="storage fault"):
+        desk.execute(approval, lambda: AT)
+    assert [e["event"] for e in desk.trace()] == ["proposal_created"]
+    with desk.transaction() as db:
+        assert desk.account(db) == desk.market.snapshot
+        db.execute("DROP TRIGGER fail_receipt")
+    assert desk.execute(approval, lambda: AT)["status"] == "filled"

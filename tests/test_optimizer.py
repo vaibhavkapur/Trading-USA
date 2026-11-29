@@ -45,3 +45,30 @@ def test_turnover_can_make_problem_infeasible(case):
     p = replace(p, max_turnover=D("0"))
     with pytest.raises(Rejected, match="infeasible"):
         allocate(estimate(m, p), p, m.snapshot, "equal_weight")
+
+
+def test_seeded_portfolios_respect_constraints(case):
+    from random import Random
+
+    rng = Random(15)
+    policy, market = case
+    p = replace(policy, cash_floor=policy.cash_target, max_turnover=D("0.9"))
+    data = estimate(market, p)
+    for _ in range(12):
+        snap = replace(
+            market.snapshot,
+            positions={s: D(rng.randint(10, 60)) for s in p.assets},
+            cash=D(rng.randint(500, 1000)),
+        )
+        result = {method: allocate(data, p, snap, method) for method in METHODS}
+        for t in result.values():
+            assert sum(t.weights.values()) == 1 and t.weights["CASH"] == p.cash_target
+            assert all(0 <= t.weights[s] <= a.cap for s, a in p.assets.items())
+            assert (
+                sum(abs(w - snap.weights()[s]) for s, w in t.weights.items()) / 2
+                <= p.max_turnover
+            )
+        assert (
+            result["minimum_variance"].annual_volatility
+            <= result["equal_weight"].annual_volatility
+        )

@@ -1,6 +1,6 @@
 # AI Portfolio Manager — Implementation Plan
 
-**Project 15 of 20 · trading-usa · Status: planned**
+**Project 15 of 20 · trading-usa · Status: implemented (offline MVP)**
 
 ## 1. Objective
 
@@ -51,41 +51,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Define portfolio objectives, benchmark, allowed assets, long-only weight caps, cash floor and turnover limits; use synthetic data first.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Define portfolio objectives, benchmark, allowed assets, long-only weight caps, cash floor and turnover limits; use synthetic data first.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Implement equal-weight, minimum-variance and risk-budget baselines; use shrunk covariance and clearly label expected-return assumptions.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement equal-weight, minimum-variance and risk-budget baselines; use shrunk covariance and clearly label expected-return assumptions.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Add transaction cost estimate, integer/fractional rounding per capability, cash feasibility and rebalance triggers.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add transaction cost estimate, integer/fractional rounding per capability, cash feasibility and rebalance triggers.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Implement AI explanation grounded in optimizer output; require hash-bound approval and deterministic risk gate for paper execution.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement AI explanation grounded in optimizer output; require hash-bound approval and deterministic risk gate for paper execution.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Build dashboard for exposure, drift and historical scenario comparison; evaluate sensitivity, failure cases and turnover.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build dashboard for exposure, drift and historical scenario comparison; evaluate sensitivity, failure cases and turnover.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Check sum of weights and constraints, covariance singularity, infeasible policy, missing quotes and stale approvals; ensure explanations do not contradict computed allocation; report net and gross results separately.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Check sum of weights and constraints, covariance singularity, infeasible policy, missing quotes and stale approvals; ensure explanations do not contradict computed allocation; report net and gross results separately.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -111,8 +111,8 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
