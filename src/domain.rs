@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Signed integer USD cents. Configuration and wire fields name the unit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -155,7 +155,6 @@ pub struct Ledger {
     pub policy: RiskPolicy,
     pub snapshot: ExposureSnapshot,
     pub reservations: BTreeMap<String, Reservation>,
-    pub attempts: BTreeMap<String, VecDeque<u64>>,
     pub switches: KillSwitchState,
     pub inconsistent: bool,
     pub last_ms: u64,
