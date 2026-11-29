@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "lead_minutes": 60,
+  "max_quote_age_minutes": 15,
+  "min_side_depth": "10",
+  "max_spread_usd": "0.10",
+  "bin_count": 5,
+  "log_loss_epsilon": 1e-15
+}

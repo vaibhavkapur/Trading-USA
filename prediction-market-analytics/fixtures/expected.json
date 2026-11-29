@@ -1,0 +1,18 @@
+{
+  "contracts": 10,
+  "determinate": 7,
+  "scored": 4,
+  "catalog_coverage": 0.4,
+  "brier_score": 0.103575,
+  "log_loss": 0.372422003081096,
+  "bin_counts": [1, 1, 1, 1, 0],
+  "exclusions": {
+    "void": 1,
+    "ambiguous": 1,
+    "unresolved": 1,
+    "thin_depth": 1,
+    "stale_quote": 1,
+    "empty_book": 1
+  },
+  "north_bounds_usd": ["1.0500", "1.1100"]
+}
