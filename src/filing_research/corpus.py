@@ -30,7 +30,7 @@ def passages(filing, html):
     ):
         node.decompose()
     for node in soup.find_all(style=True):
-        if re.search(
+        if node.attrs and re.search(
             r"display\s*:\s*none|visibility\s*:\s*hidden", node["style"], re.I
         ):
             node.decompose()
@@ -41,14 +41,18 @@ def passages(filing, html):
             continue
         text = " ".join(node.stripped_strings)
         text = " ".join(text.split())
+        link = node.find("a", href=True)
         if not text or (
-            node.find("a", href=True)
-            and not node.get_text(strip=True).strip(node.a.get_text(strip=True))
+            link and node.get_text(strip=True) == link.get_text(strip=True)
         ):
             continue
         if ITEM.match(text) and len(text) <= 180:
             section = text
             anchor = quote(str(node.get("id") or ""), safe="")
+            continue
+        # Some filers put the item number and heading in adjacent cells.
+        if ITEM.fullmatch(section) and len(text) <= 110 and not text.endswith("."):
+            section += " " + text
             continue
         if len(text) < 20:
             continue
@@ -115,9 +119,16 @@ class Corpus:
 
 def parse_snapshot(raw) -> Corpus:
     try:
-        if raw["schema_version"] != 1:
+        if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
             raise ResearchError("Unsupported snapshot schema version")
         company = Company(**raw["company"])
+        if (
+            not isinstance(raw["provenance"], str)
+            or not isinstance(company.name, str)
+            or not company.name.strip()
+            or not isinstance(company.ticker, str)
+        ):
+            raise ResearchError("Invalid snapshot provenance or company metadata")
         if (
             cik(company.cik) != company.cik
             or cik(raw["companyfacts"]["cik"]) != company.cik

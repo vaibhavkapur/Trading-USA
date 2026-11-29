@@ -55,4 +55,54 @@ def test_selector_cannot_inject_claim(index):
 
 def test_zero_revenue_base(index):
     p, c = index.revenue_pair()
-    assert "undefined" in revenue_claim((replace(p, value=Decimal(0)), c)).text
+    assert "omitted" in revenue_claim((replace(p, value=Decimal(0)), c)).text
+
+
+@pytest.mark.parametrize(
+    "response,valid",
+    [
+        ("candidate", True),
+        ("null", True),
+        ("unknown", False),
+        ("extra", False),
+        ("invalid-json", False),
+    ],
+)
+def test_ollama_protocol(monkeypatch, index, response, valid):
+    import httpx
+    import json
+    from filing_research.report import local_selector
+
+    client_class = httpx.Client
+
+    def handle(request):
+        assert str(request.url) == "http://127.0.0.1:11434/api/chat"
+        body = json.loads(request.content)
+        assert body["stream"] is False and "tools" not in body
+        ids = body["format"]["properties"]["evidence_id"]["enum"]
+        content = {
+            "candidate": {"evidence_id": ids[1]},
+            "null": {"evidence_id": None},
+            "unknown": {"evidence_id": "x"},
+            "extra": {"evidence_id": ids[1], "text": "99 dollars"},
+        }.get(response)
+        return httpx.Response(
+            200,
+            json={
+                "message": {"content": json.dumps(content) if content else "not JSON"}
+            },
+        )
+
+    monkeypatch.setattr(
+        httpx,
+        "Client",
+        lambda **kwargs: client_class(transport=httpx.MockTransport(handle), **kwargs),
+    )
+    select = local_selector("local-test")
+    if valid:
+        assert bool(generate(index, selector=select)["sections"]["business"]) == (
+            response == "candidate"
+        )
+    else:
+        with pytest.raises(ResearchError, match="Local model"):
+            generate(index, selector=select)

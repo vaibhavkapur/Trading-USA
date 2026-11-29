@@ -94,7 +94,9 @@ def revenue_claim(pair):
         )
         text += f" Year-over-year change was {pct:+.2f}%."
     else:
-        text += " Percentage change is undefined for a nonpositive comparison base."
+        text += (
+            " Percentage change is omitted because the comparison base is nonpositive."
+        )
     return Claim(text, (prior.id, current.id))
 
 

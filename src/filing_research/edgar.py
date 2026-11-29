@@ -38,6 +38,12 @@ def archive_url(number, accession, document):
     return f"https://www.sec.gov/Archives/edgar/data/{int(cik(number))}/{accession.replace('-', '')}/{document}"
 
 
+class SecHttpError(ResearchError):
+    def __init__(self, status, url):
+        super().__init__(f"SEC HTTP {status} at {url}")
+        self.status = status
+
+
 class Edgar:
     def __init__(
         self,
@@ -126,7 +132,7 @@ class Edgar:
                             )
                         return bytes(body)
                     if status not in {429, 500, 502, 503, 504}:
-                        raise ResearchError(f"SEC HTTP {status} at {url}")
+                        raise SecHttpError(status, url)
                     header = response.headers.get("Retry-After")
                     if header:
                         try:

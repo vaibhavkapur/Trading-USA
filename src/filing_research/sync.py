@@ -6,8 +6,8 @@ from datetime import timezone, datetime
 from pathlib import Path
 
 from .corpus import parse_snapshot
-from .domain import ResearchError, utc
-from .edgar import FORMS, TICKERS, archive_url, resolve
+from .domain import Company, ResearchError, cik, utc
+from .edgar import FORMS, TICKERS, SecHttpError, archive_url, resolve
 
 
 def atomic_write(path: Path, text: str):
@@ -31,12 +31,20 @@ def snapshot(client, identifier, as_of, limit):
     if not 1 <= limit <= 50:
         raise ResearchError("Choose a filing limit from 1 through 50")
     try:
-        company = resolve(identifier, json.loads(client.get(TICKERS)))
+        if identifier.strip().isdigit():
+            number = cik(identifier.strip())
+            company = None
+        else:
+            company = resolve(identifier, json.loads(client.get(TICKERS)))
+            number = company.cik
         sub = json.loads(
-            client.get(f"https://data.sec.gov/submissions/CIK{company.cik}.json")
+            client.get(f"https://data.sec.gov/submissions/CIK{number}.json")
         )
-        if str(sub["cik"]).zfill(10) != company.cik:
+        if cik(sub["cik"]) != number:
             raise ResearchError("SEC submissions CIK mismatch")
+        if company is None:
+            tickers = sub.get("tickers") or []
+            company = Company(number, tickers[0] if tickers else "", sub["name"])
         recent = sub["filings"]["recent"]
         rows = []
         for i, form in enumerate(recent["form"]):
@@ -63,12 +71,17 @@ def snapshot(client, identifier, as_of, limit):
             url = archive_url(company.cik, row["accession"], row["document"])
             row["html"] = client.get(url).decode("utf-8")
         # Retain fractional JSON numbers as decimal strings during snapshot serialization.
-        facts = json.loads(
-            client.get(
-                f"https://data.sec.gov/api/xbrl/companyfacts/CIK{company.cik}.json"
-            ),
-            parse_float=str,
-        )
+        try:
+            facts = json.loads(
+                client.get(
+                    f"https://data.sec.gov/api/xbrl/companyfacts/CIK{company.cik}.json"
+                ),
+                parse_float=str,
+            )
+        except SecHttpError as exc:
+            if exc.status != 404:
+                raise
+            facts = {"cik": company.cik, "facts": {}}
         selected = {row["accession"] for row in rows}
         for concepts in facts["facts"].values():
             for concept in concepts.values():
@@ -79,6 +92,11 @@ def snapshot(client, identifier, as_of, limit):
         raw = dict(
             schema_version=1,
             provenance="SEC EDGAR",
+            selection={
+                "as_of": as_of.isoformat(),
+                "limit": limit,
+                "scope": "recent submissions",
+            },
             retrieved_at=datetime.now(timezone.utc).isoformat(),
             company=asdict(company),
             filings=rows,
@@ -88,5 +106,5 @@ def snapshot(client, identifier, as_of, limit):
         return raw
     except ResearchError:
         raise
-    except (KeyError, IndexError, ValueError, TypeError) as exc:
+    except (KeyError, IndexError, AttributeError, ValueError, TypeError) as exc:
         raise ResearchError(f"Invalid SEC response: {exc}") from exc

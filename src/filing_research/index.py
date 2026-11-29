@@ -3,7 +3,7 @@
 import math
 import re
 from collections import Counter
-from datetime import timedelta
+from datetime import timedelta, timezone
 
 from .corpus import Corpus
 from .domain import Chunk, FinancialFact, ResearchError
@@ -50,6 +50,7 @@ class Index:
     def __init__(self, corpus: Corpus, as_of):
         if as_of.utcoffset() is None:
             raise ResearchError("As-of timestamp requires a timezone")
+        as_of = as_of.astimezone(timezone.utc)
         self.corpus, self.as_of = corpus, as_of
         self.filings = [f for f in corpus.filings if f.accepted_at <= as_of]
         self.chunks = {
@@ -86,7 +87,7 @@ class Index:
             vector = self.vectors[chunk.id]
             length = sum(vector.values())
             score = 0.0
-            for term in terms.keys() & vector.keys():
+            for term in sorted(terms.keys() & vector.keys()):
                 idf = math.log1p(
                     (len(self.chunks) - self.df[term] + 0.5) / (self.df[term] + 0.5)
                 )

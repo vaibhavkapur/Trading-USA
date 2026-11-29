@@ -29,3 +29,15 @@ def test_conflicting_duplicate_rejected():
     units.append(dict(units[0], val=1))
     with pytest.raises(ResearchError, match="Conflicting"):
         parse_snapshot(raw)
+
+
+def test_split_heading_and_hidden_markup():
+    f = load_snapshot(DATA / "apple.json").filings[0]
+    html = '<table><tr><td>Item 1A.</td><td>Risk Factors</td></tr></table><div style="display:none"><span style="display:none">Hidden text</span></div><p>Single sources for components may interrupt production.</p>'
+    chunks = list(passages(f, html))
+    assert [(c.section, c.text) for c in chunks] == [
+        (
+            "Item 1A. Risk Factors",
+            "Single sources for components may interrupt production.",
+        )
+    ]
