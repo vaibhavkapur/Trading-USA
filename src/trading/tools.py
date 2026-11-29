@@ -1,7 +1,7 @@
 """Read-only MCP discovery and deterministic replay transport."""
 
-from copy import deepcopy
 import json
+from copy import deepcopy
 from pathlib import Path
 from typing import Protocol
 
