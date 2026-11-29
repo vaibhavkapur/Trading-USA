@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "as_of_utc": "2026-11-23T15:00:00Z",
+  "provenance": "Hand-authored synthetic replay. No external data or randomness.",
+  "opening_cash_usd": "100000.00",
+  "instruments": {
+    "DEMO": {"asset_class":"equity","price":"100.25","scenario":"fill"},
+    "PART": {"asset_class":"equity","price":"50.50","scenario":"partial"},
+    "HOLD": {"asset_class":"equity","price":"20.00","scenario":"open"},
+    "LOST": {"asset_class":"equity","price":"25.00","scenario":"timeout_after_fill"},
+    "DENY": {"asset_class":"equity","price":"10.00","scenario":"reject"},
+    "FUND": {"asset_class":"etf","price":"75.00","scenario":"fill"}
+  },
+  "wire_states": {
+    "alpaca":{"open":"new","partially_filled":"partially_filled","filled":"filled","rejected":"rejected","canceled":"canceled"},
+    "tradier":{"open":"open","partially_filled":"partially_filled","filled":"filled","rejected":"rejected","canceled":"canceled"},
+    "ibkr":{"open":"Submitted","partially_filled":"Submitted","filled":"Filled","rejected":"Inactive","canceled":"Cancelled"}
+  }
+}

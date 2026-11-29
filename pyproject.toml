@@ -1,0 +1,26 @@
+[project]
+name = "multi-broker-trading-engine"
+version = "0.1.0"
+description = "A local-first US equity order router with paper broker reconciliation"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi==0.165.0", "pydantic==2.14.4", "httpx==0.28.1", "uvicorn==0.54.0"]
+
+[project.scripts]
+multi-broker = "multi_broker.cli:main"
+
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/multi_broker"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config/routing.json" = "multi_broker/data/routing.json"
+"fixtures/market.json" = "multi_broker/data/market.json"
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.17.6", "hatchling==1.33.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
