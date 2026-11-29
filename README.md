@@ -103,6 +103,8 @@ cargo test --locked --all-targets
 
 The benchmark times one serial writer using the same transaction and worker code as the service. Each synthetic order produces three client commands and five journal events. The timer includes durable writes, routing, projection and draining after each command. It excludes compilation, startup, HTTP transport and the final replay comparison. Each run uses a fresh on-disk WAL database with FULL synchronous mode.
 
+Measured on November 29, 2026 on a 10-core Apple M5 MacBook Air, macOS 26.5.1, Rust 1.99.0, release profile. After one warm-up, three consecutive runs of 250 orders each took 0.603, 0.519 and 0.507 seconds. Median throughput was **1,446 client commands/s** and **2,410 projected events/s**. Each run verified 1,250 applied events, zero pending deliveries and equality with journal replay. Host load and filesystem caching can affect these short runs.
+
 ## Scope and assumptions
 
 The fixture uses whole shares, integer USD cents and zero starting cash. Cash is the net movement from executions and fees. The prototype models market orders, aggregate positions and explicit mock execution reports. It permits short positions. Opening balances, buying-power checks, tax lots, multi-account allocation, exchange calendars, late trade corrections and corporate actions are outside this slice.

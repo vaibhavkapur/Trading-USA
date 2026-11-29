@@ -1,6 +1,8 @@
 # Institutional Order Management System — Implementation Plan
 
-**Project 10 of 20 · trading-usa · Status: planned**
+**Project 10 of 20 · trading-usa · Status: offline MVP implemented and verified**
+
+The delivered Rust/Axum slice uses SQLite for the transactional journal, outbox and local event stream. Five milestone commits implement the plan. The README records the measured baseline and the operations guide covers recovery. The GitHub Actions workflow is checked in. Its build, lint, test and demo commands passed in a clean local checkout.
 
 ## 1. Objective
 
@@ -51,41 +53,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Specify state transitions, client idempotency keys, money/quantity precision and event contracts.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Specify state transitions, client idempotency keys, money/quantity precision and event contracts.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Implement atomic append and outbox publication; enforce optimistic version checks and deduplicated consumer processing.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement atomic append and outbox publication; enforce optimistic version checks and deduplicated consumer processing.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Integrate mock gateway for submit/cancel/replace and partial fills; represent unknown outcomes explicitly.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Integrate mock gateway for submit/cancel/replace and partial fills; represent unknown outcomes explicitly.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Build positions, cash/fees and order projections; replay rebuild, snapshots and reconciliation against mock broker statements.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build positions, cash/fees and order projections; replay rebuild, snapshots and reconciliation against mock broker statements.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Add authorization, operational metrics, restart recovery, fault injection and throughput benchmark.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add authorization, operational metrics, restart recovery, fault injection and throughput benchmark.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Property-test legal transitions and quantity conservation; duplicate/reorder events, concurrent cancels/fills and process crashes; compare replay with live projections; document Kafka at-least-once semantics.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Property-test legal transitions and quantity conservation; duplicate/reorder events, concurrent cancels/fills and process crashes; compare replay with live projections; document Kafka at-least-once semantics.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -111,8 +113,8 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
