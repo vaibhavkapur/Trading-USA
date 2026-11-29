@@ -1,8 +1,8 @@
+import re
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from enum import StrEnum
-import re
 
 
 class DataError(ValueError):
@@ -12,7 +12,7 @@ class DataError(ValueError):
 def timestamp(value: str) -> datetime:
     if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)", value):
         raise DataError("expected offset-aware ISO timestamp with at most microsecond precision")
-    return datetime.fromisoformat(value).astimezone(timezone.utc)
+    return datetime.fromisoformat(value).astimezone(UTC)
 
 
 def amount(value: str, *, signed: bool = False) -> Decimal:

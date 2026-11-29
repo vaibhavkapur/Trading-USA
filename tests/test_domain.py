@@ -1,5 +1,7 @@
 from decimal import Decimal
+
 import pytest
+
 from tca.domain import DataError, Side, amount, timestamp
 
 
