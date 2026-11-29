@@ -7,3 +7,5 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 ```
 
 The finite exchange calendar covers November 18 through December 13, 2024, including Thanksgiving and the Friday early close. All prices are raw USD. The optional LEAN adapter targets the immutable official build in `config/lean.lock.json`.
+
+The three strategies choose a long or flat target at each evaluated close. A target change executes at the next session's opening minute. The replay charges a flat USD fee per fill and adverse basis-point slippage rounded to cents. Only whole shares trade. Earlier fixture sessions warm indicators while the account stays in cash.
