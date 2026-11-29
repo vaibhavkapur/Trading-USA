@@ -1,5 +1,6 @@
 """Two-leg next-close replay. All ledger fields ending in _cents are integer USD cents."""
 
+from collections import deque
 from dataclasses import dataclass
 from datetime import datetime
 from math import floor
@@ -66,7 +67,7 @@ def charge(notional: int, bps: int, divisor: int = 10000) -> int:
     return (notional * bps + divisor // 2) // divisor
 
 
-def decide(day, model, history, pos, age, cfg, gate):
+def decide(day, model, history, pos, age, cfg, gate, recent):
     spread = model.spread(day)
     z = zscore(spread, history, cfg.lookback)
     delta = spread - history[-1]
@@ -87,6 +88,14 @@ def decide(day, model, history, pos, age, cfg, gate):
     a, b = (day.quotes[s] for s in model.pair)
     ratio = model.hedge * b.factor / a.factor
     units = floor(cfg.budget_cents / (a.cents + ratio * b.cents))
+    # Express trailing volumes in current raw-share units across any split.
+    capacity = []
+    for symbol, quote in zip(model.pair, (a, b), strict=True):
+        minimum = min(
+            d.quotes[symbol].volume * quote.factor // d.quotes[symbol].factor for d in recent
+        )
+        capacity.append(minimum * cfg.participation_bps // 10000)
+    units = min(units, capacity[0], floor(capacity[1] / ratio))
     hedge = floor(units * ratio)
     if min(units, hedge) < 1:
         return Signal(day.close, FLAT, "below_lot", z, prediction)
@@ -112,8 +121,9 @@ def replay(
     cash = cfg.capital_cents
     pos, prior, age = FLAT, train[-1], 0
     history = [model.spread(d) for d in train[:-1]] if model else []
+    recent = deque(train[-cfg.lookback :], maxlen=cfg.lookback)
     active = model is not None
-    pending = decide(prior, model, history, pos, age, cfg, gate) if active else None
+    pending = decide(prior, model, history, pos, age, cfg, gate, recent) if active else None
     days = []
     for i, day in enumerate(test):
         if day.close <= prior.close:
@@ -181,11 +191,12 @@ def replay(
         )
         age = age + 1 if carried != FLAT and pos != FLAT else 0
         prior = day
+        recent.append(day)
         if terminal or boundary:
             active, pending = False, None
         elif blocked_exit:
             history.append(model.spread(day))
             pending = Signal(day.close, FLAT, "exit_retry")
         else:
-            pending = decide(day, model, history, pos, age, cfg, gate)
+            pending = decide(day, model, history, pos, age, cfg, gate, recent)
     return BacktestRun(strategy, multiplier, days)

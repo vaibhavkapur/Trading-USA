@@ -102,3 +102,11 @@ def test_rejected_exit_retries_both_legs():
     assert run.days[1].event == "liquidity_reject"
     assert run.days[1].position == Position(6, -12)
     assert run.days[2].event == "exit_retry" and run.days[2].position == FLAT
+
+
+def test_size_uses_trailing_liquidity():
+    cfg, train, test, model = example()
+    reduced = replace(train[-2].quotes["B"], volume=2)
+    train[-2] = replace(train[-2], quotes={**train[-2].quotes, "B": reduced})
+    run = replay(train, test, model, cfg)
+    assert run.days[0].position == Position(2, -2)

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "formation": 160,
   "evaluation": 60,
-  "validation_folds": 2,
+  "validation_folds": 3,
   "lookback": 20,
   "min_correlation": 0.40,
   "family_alpha": 0.05,

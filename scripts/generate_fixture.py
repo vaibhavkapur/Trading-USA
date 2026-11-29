@@ -12,9 +12,9 @@ SEED = 71203
 HOLIDAYS = set(
     """2023-01-02 2023-01-16 2023-02-20 2023-04-07 2023-05-29 2023-06-19
        2023-07-04 2023-09-04 2023-11-23 2023-12-25 2024-01-01 2024-01-15
-       2024-02-19 2024-03-29 2024-05-27""".split()
+       2024-02-19 2024-03-29 2024-05-27 2024-06-19 2024-07-04""".split()
 )
-EARLY = {"2023-07-03", "2023-11-24"}
+EARLY = {"2023-07-03", "2023-11-24", "2024-07-03"}
 
 
 def generate(folder: Path):
@@ -23,7 +23,7 @@ def generate(folder: Path):
     day = date(2023, 1, 2)
     market, error, independent, drift, new = 80.0, 0.0, 65.0, 0.0, 35.0
     rows = []
-    while len(rows) < 340:
+    while len(rows) < 400:
         day += timedelta(days=1)
         key = day.isoformat()
         if day.weekday() >= 5 or key in HOLIDAYS:

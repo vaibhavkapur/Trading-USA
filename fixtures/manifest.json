@@ -3,8 +3,8 @@
   "seed": 71203,
   "source": "synthetic-generator-v1",
   "entitlements": "project-generated synthetic data",
-  "sessions": 340,
+  "sessions": 400,
   "first_close": "2023-01-03T21:00:00Z",
-  "last_close": "2024-05-09T20:00:00Z",
-  "sha256": "53efb1f26cc2fcc552212ae2d9136d271068841b59f83b34b60701590bbc87de"
+  "last_close": "2024-08-06T20:00:00Z",
+  "sha256": "e91767221ee4650429e548215392a33aaee7d99c7ffc42e663ebc332821330f0"
 }

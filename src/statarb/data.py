@@ -46,6 +46,19 @@ def snapshot(session: Session) -> UniverseSnapshot:
 def load_tape(folder: Path) -> tuple[dict, list[Session]]:
     manifest = json.loads((folder / "manifest.json").read_text())
     tape = (folder / "sessions.jsonl").read_bytes()
+    if not isinstance(manifest, dict) or not {
+        "schema_version",
+        "source",
+        "seed",
+        "entitlements",
+        "sessions",
+        "first_close",
+        "last_close",
+        "sha256",
+    }.issubset(manifest):
+        raise ResearchError("incomplete fixture manifest")
+    if type(manifest["seed"]) is not int or not manifest["entitlements"]:
+        raise ResearchError("invalid fixture provenance")
     if manifest["schema_version"] != 1 or manifest["source"] != "synthetic-generator-v1":
         raise ResearchError("unsupported tape schema or provenance")
     if hashlib.sha256(tape).hexdigest() != manifest["sha256"]:
@@ -56,6 +69,13 @@ def load_tape(folder: Path) -> tuple[dict, list[Session]]:
     active: set[str] = set()
     for line in tape.splitlines():
         row = json.loads(line)
+        if (
+            not isinstance(row, dict)
+            or not isinstance(row.get("quotes"), dict)
+            or not isinstance(row.get("regime"), str)
+            or not row["regime"]
+        ):
+            raise ResearchError("invalid session schema")
         stamp = datetime.strptime(row["close"], "%Y-%m-%dT%H:%M:%S%z")
         if not row["close"].endswith("Z") or (
             sessions and stamp.date() <= sessions[-1].close.date()

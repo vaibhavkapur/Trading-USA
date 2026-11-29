@@ -1,6 +1,6 @@
 # Statistical Arbitrage Platform — Implementation Plan
 
-**Project 14 of 20 · trading-usa · Status: planned**
+**Project 14 of 20 · trading-usa · Status: implemented**
 
 ## 1. Objective
 
@@ -51,41 +51,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Define data provenance, delisting/corporate-action treatment and train/validation/test windows; generate cointegrated and non-cointegrated synthetic pairs.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Define data provenance, delisting/corporate-action treatment and train/validation/test windows; generate cointegrated and non-cointegrated synthetic pairs.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Implement correlation screens, Engle-Granger tests, hedge ratio, rolling spread and z-score with formation-only calibration.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement correlation screens, Engle-Granger tests, hedge ratio, rolling spread and z-score with formation-only calibration.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Implement entry/exit and holding rules, borrow/fees, liquidity constraints and market exposure accounting.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement entry/exit and holding rules, borrow/fees, liquidity constraints and market exposure accounting.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Add optional regularized ML model predicting spread behavior, fit only on training data; compare to simple baseline.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add optional regularized ML model predicting spread behavior, fit only on training data; compare to simple baseline.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Run walk-forward experiments, multiple-testing controls, regime sensitivity and holdout evaluation; record all trials and negative results.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Run walk-forward experiments, multiple-testing controls, regime sensitivity and holdout evaluation; record all trials and negative results.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Detect look-ahead, universe survivorship and overlapping label leakage; test synthetic cointegration and nonstationary false positives; compare gross/net PnL, turnover, drawdown and uncertainty.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Detect look-ahead, universe survivorship and overlapping label leakage; test synthetic cointegration and nonstationary false positives; compare gross/net PnL, turnover, drawdown and uncertainty.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -111,8 +111,8 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
