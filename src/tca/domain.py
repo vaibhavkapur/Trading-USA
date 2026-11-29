@@ -10,7 +10,9 @@ class DataError(ValueError):
 
 
 def timestamp(value: str) -> datetime:
-    if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-]\d\d:\d\d)", value):
+    if not re.fullmatch(
+        r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", value
+    ):
         raise DataError("expected offset-aware ISO timestamp with at most microsecond precision")
     return datetime.fromisoformat(value).astimezone(UTC)
 
