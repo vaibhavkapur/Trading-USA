@@ -1,4 +1,5 @@
 """Pure close-time decisions shared by the fixture runner and LEAN."""
+
 from decimal import Decimal
 
 

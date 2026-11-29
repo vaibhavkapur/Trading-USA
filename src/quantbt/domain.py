@@ -1,4 +1,5 @@
 """Version-one persistent contracts. Monetary values cross boundaries as strings."""
+
 from __future__ import annotations
 
 import hashlib
@@ -12,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 D = Decimal
 CENT = D("0.01")
+ZERO = D(0)
 CALENDAR = "XNYS-fixture-v1"
 FIRST, LAST = date(2024, 11, 18), date(2024, 12, 13)
 NY = ZoneInfo("America/New_York")
@@ -31,7 +33,11 @@ def encode(value):
         if isinstance(item, date):
             return item.isoformat()
         raise TypeError(type(item).__name__)
-    return (json.dumps(value, default=convert, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+    return (
+        json.dumps(value, default=convert, sort_keys=True, indent=2, allow_nan=False)
+        + "\n"
+    ).encode()
 
 
 def digest(data):
@@ -46,12 +52,19 @@ def load_json(path: Path):
                 raise ExperimentError(f"duplicate field: {key}")
             result[key] = value
         return result
+
     return json.loads(path.read_bytes(), object_pairs_hook=unique)
 
 
 def fields(obj, required, optional=()):
-    if not isinstance(obj, dict) or set(obj) - set(required) - set(optional) or set(required) - set(obj):
-        raise ExperimentError(f"expected fields {sorted(required)}, optional {sorted(optional)}")
+    if (
+        not isinstance(obj, dict)
+        or set(obj) - set(required) - set(optional)
+        or set(required) - set(obj)
+    ):
+        raise ExperimentError(
+            f"expected fields {sorted(required)}, optional {sorted(optional)}"
+        )
 
 
 def version(obj):
@@ -65,9 +78,13 @@ def integer(value, name, low, high):
     return value
 
 
-def money(value, name, low=D(0)):
-    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{1,12}(\.[0-9]{1,2})?", value):
-        raise ExperimentError(f"{name} must be USD text with at most two decimal places")
+def money(value, name, low=ZERO):
+    if not isinstance(value, str) or not re.fullmatch(
+        r"[0-9]{1,12}(\.[0-9]{1,2})?", value
+    ):
+        raise ExperimentError(
+            f"{name} must be USD text with at most two decimal places"
+        )
     try:
         result = D(value)
     except InvalidOperation as exc:
@@ -78,7 +95,7 @@ def money(value, name, low=D(0)):
 
 
 def day(value):
-    if not isinstance(value,str):
+    if not isinstance(value, str):
         raise ExperimentError("expected ISO session date")
     result = date.fromisoformat(value)
     if result.isoformat() != value or not FIRST <= result <= LAST:
@@ -87,12 +104,12 @@ def day(value):
 
 
 def is_session(d):
-    return d.weekday() < 5 and d != date(2024,11,28)
+    return d.weekday() < 5 and d != date(2024, 11, 28)
 
 
 def stamp(d, close):
-    hour, minute = ((13 if d == date(2024,11,29) else 16),0) if close else (9,31)
-    return datetime.combine(d, time(hour,minute), NY).astimezone(timezone.utc)
+    hour, minute = ((13 if d == date(2024, 11, 29) else 16), 0) if close else (9, 31)
+    return datetime.combine(d, time(hour, minute), NY).astimezone(timezone.utc)
 
 
 @dataclass(frozen=True)
@@ -114,18 +131,32 @@ class StrategyConfig:
     def parse(cls, obj):
         fields(obj, cls.__annotations__)
         version(obj)
-        if obj["strategy"] not in STRATEGIES or obj["calendar"] != CALENDAR or obj["fill_model"] != "next_session_open_minute":
+        if (
+            obj["strategy"] not in STRATEGIES
+            or obj["calendar"] != CALENDAR
+            or obj["fill_model"] != "next_session_open_minute"
+        ):
             raise ExperimentError("unsupported strategy, calendar or fill model")
         start, end = day(obj["start"]), day(obj["end"])
-        if end < start or not all(map(is_session,(start,end))):
+        if end < start or not all(map(is_session, (start, end))):
             raise ExperimentError("expected ordered trading session boundaries")
-        return cls(**{**obj, "start":start, "end":end,
-            "lookback":integer(obj["lookback"],"lookback",2,252),
-            "entry_discount_bps":integer(obj["entry_discount_bps"],"entry_discount_bps",0,9999),
-            "seed":integer(obj["seed"],"seed",0,2**32-1),
-            "slippage_bps":integer(obj["slippage_bps"],"slippage_bps",0,9999),
-            "initial_cash_usd":money(obj["initial_cash_usd"],"initial cash",CENT),
-            "fee_usd":money(obj["fee_usd"],"fee")})
+        return cls(
+            **{
+                **obj,
+                "start": start,
+                "end": end,
+                "lookback": integer(obj["lookback"], "lookback", 2, 252),
+                "entry_discount_bps": integer(
+                    obj["entry_discount_bps"], "entry_discount_bps", 0, 9999
+                ),
+                "seed": integer(obj["seed"], "seed", 0, 2**32 - 1),
+                "slippage_bps": integer(obj["slippage_bps"], "slippage_bps", 0, 9999),
+                "initial_cash_usd": money(
+                    obj["initial_cash_usd"], "initial cash", CENT
+                ),
+                "fee_usd": money(obj["fee_usd"], "fee"),
+            }
+        )
 
 
 @dataclass(frozen=True)
@@ -134,7 +165,7 @@ class Session:
     open: D
     close: D
     split: int = 1
-    dividend: D = D(0)
+    dividend: D = ZERO
     delist_cash: D | None = None
 
 
@@ -148,24 +179,30 @@ class DatasetManifest:
     currency: str
     timezone: str
     calendar: str
-    sessions: tuple[Session,...]
+    sessions: tuple[Session, ...]
 
     @classmethod
     def parse(cls, obj):
         fields(obj, cls.__annotations__)
         version(obj)
-        if (obj["currency"],obj["timezone"],obj["calendar"]) != ("USD","America/New_York",CALENDAR):
+        if (obj["currency"], obj["timezone"], obj["calendar"]) != (
+            "USD",
+            "America/New_York",
+            CALENDAR,
+        ):
             raise ExperimentError("unsupported currency, timezone or calendar")
-        for key in ("dataset_id","source","entitlement"):
-            if not isinstance(obj[key],str) or not obj[key].strip():
+        for key in ("dataset_id", "source", "entitlement"):
+            if not isinstance(obj[key], str) or not obj[key].strip():
                 raise ExperimentError(f"missing {key}")
-        if not isinstance(obj["symbol"],str) or not re.fullmatch(r"[A-Z]{1,8}",obj["symbol"]):
+        if not isinstance(obj["symbol"], str) or not re.fullmatch(
+            r"[A-Z]{1,8}", obj["symbol"]
+        ):
             raise ExperimentError("invalid symbol")
-        if not isinstance(obj["sessions"],list) or not obj["sessions"]:
+        if not isinstance(obj["sessions"], list) or not obj["sessions"]:
             raise ExperimentError("empty or invalid sessions")
         bars = []
         for row in obj["sessions"]:
-            fields(row,("date","open","close"),("split","dividend","delist_cash"))
+            fields(row, ("date", "open", "close"), ("split", "dividend", "delist_cash"))
             d = day(row["date"])
             if not is_session(d):
                 raise ExperimentError(f"exchange closed on {d}")
@@ -175,11 +212,22 @@ class DatasetManifest:
                 while not is_session(expected):
                     expected += timedelta(days=1)
                 if d != expected or prev.delist_cash is not None:
-                    raise ExperimentError(f"missing, unordered or post-delisting session: {d}")
-            bars.append(Session(d,money(row["open"],"open",CENT),money(row["close"],"close",CENT),
-                integer(row.get("split",1),"split",1,100),money(row.get("dividend","0"),"dividend"),
-                money(row["delist_cash"],"delist cash") if "delist_cash" in row else None))
-        return cls(**{**obj,"sessions":tuple(bars)})
+                    raise ExperimentError(
+                        f"missing, unordered or post-delisting session: {d}"
+                    )
+            bars.append(
+                Session(
+                    d,
+                    money(row["open"], "open", CENT),
+                    money(row["close"], "close", CENT),
+                    integer(row.get("split", 1), "split", 1, 100),
+                    money(row.get("dividend", "0"), "dividend"),
+                    money(row["delist_cash"], "delist cash")
+                    if "delist_cash" in row
+                    else None,
+                )
+            )
+        return cls(**{**obj, "sessions": tuple(bars)})
 
 
 @dataclass(frozen=True)
@@ -216,6 +264,7 @@ class RunSpec:
     schema_version: int
     engine_version: str
     engine_sha256: str
+    strategy_sha256: str
     config_sha256: str
     dataset_sha256: str
     seed: int

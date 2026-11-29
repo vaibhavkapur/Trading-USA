@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "strategies": {
+    "buy_hold": {
+      "benchmark_return": "0.02881000",
+      "excess_return": "0.00000000",
+      "fees_usd": "1.00",
+      "max_drawdown": "0.08492119",
+      "net_return": "0.02881000",
+      "sharpe": "1.05548843",
+      "turnover": "0.98880263"
+    },
+    "mean_reversion": {
+      "benchmark_return": "0.02881000",
+      "excess_return": "-0.05215700",
+      "fees_usd": "6.00",
+      "max_drawdown": "0.07794500",
+      "net_return": "-0.02334700",
+      "sharpe": "-0.84922985",
+      "turnover": "5.96668294"
+    },
+    "moving_average": {
+      "benchmark_return": "0.02881000",
+      "excess_return": "-0.01223300",
+      "fees_usd": "7.00",
+      "max_drawdown": "0.02938000",
+      "net_return": "0.01657700",
+      "sharpe": "0.90204344",
+      "turnover": "6.94177376"
+    }
+  }
+}
