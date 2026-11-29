@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "max_age_ms": 1000,
+  "max_skew_ms": 100,
+  "latency_ms": 200,
+  "fee_per_share_usd": "0.005",
+  "slippage_bps": "0.5",
+  "borrow_bps_year": "300",
+  "funding_bps_year": "500",
+  "conversion_fee_usd": "2.00",
+  "borrowable": ["SYN", "ALP", "BET"]
+}

@@ -1,9 +1,10 @@
 """Version-one synthetic market data. All timestamps are UTC and quantities are shares."""
+
 import json
 import re
 from bisect import bisect_right
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Optional
@@ -56,7 +57,11 @@ def load_json(path: Path):
         return result
 
     data = json.loads(path.read_text(), object_pairs_hook=unique)
-    if not isinstance(data, dict) or type(data.get("schema_version")) is not int or data["schema_version"] != 1:
+    if (
+        not isinstance(data, dict)
+        or type(data.get("schema_version")) is not int
+        or data["schema_version"] != 1
+    ):
         raise InputError("unsupported schema_version")
     return data
 
@@ -135,9 +140,13 @@ def parse_episode(raw, seed_basket):
         for name, entry in frame["quotes"].items():
             if name not in instruments:
                 raise InputError(f"unknown quote symbol {name}")
-            quote = ETFQuote(instant(entry["at"]), number(entry["bid"], positive=True),
-                             number(entry["ask"], positive=True), integer(entry["bid_size"]),
-                             integer(entry["ask_size"]))
+            quote = ETFQuote(
+                instant(entry["at"]),
+                number(entry["bid"], positive=True),
+                number(entry["ask"], positive=True),
+                integer(entry["bid_size"]),
+                integer(entry["ask_size"]),
+            )
             if quote.bid > quote.ask:
                 raise InputError(f"crossed quote for {name}")
             quotes[name] = quote
@@ -155,16 +164,29 @@ def load_feed(path):
     data = load_json(path)
     try:
         meta = data["provenance"]
-        if meta["kind"] != "synthetic" or not meta["source"] or not meta["entitlements"] or "seed" not in meta:
+        if (
+            meta["kind"] != "synthetic"
+            or not meta["source"]
+            or not meta["entitlements"]
+            or "seed" not in meta
+        ):
             raise InputError("expected synthetic fixture provenance")
         raw = data["basket"]
-        holdings = tuple(ConstituentWeight(symbol(k), integer(v, positive=True))
-                         for k, v in raw["shares_per_unit"].items())
+        holdings = tuple(
+            ConstituentWeight(symbol(k), integer(v, positive=True))
+            for k, v in raw["shares_per_unit"].items()
+        )
         etf = symbol(raw["etf"])
         if not holdings or any(h.symbol == etf for h in holdings):
             raise InputError("invalid basket constituents")
-        basket = BasketVersion(1, instant(raw["effective_at"]), etf,
-                               integer(raw["unit_shares"], positive=True), number(raw["cash_usd"]), holdings)
+        basket = BasketVersion(
+            1,
+            instant(raw["effective_at"]),
+            etf,
+            integer(raw["unit_shares"], positive=True),
+            number(raw["cash_usd"]),
+            holdings,
+        )
         episodes = [parse_episode(row, basket) for row in data["episodes"]]
         if not episodes or len(set(e.name for e in episodes)) != len(episodes):
             raise InputError("episodes must exist and have distinct names")
