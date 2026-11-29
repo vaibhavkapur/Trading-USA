@@ -3,3 +3,5 @@
 A point-in-time filing research tool. The SEC adapter resolves tickers and CIKs, identifies itself with a contact email, and caches read-only responses in SQLite. Run one sync at a time. Each client spaces requests by at least 250 ms and respects bounded retries.
 
 From this directory, create a Python 3.9+ virtual environment and install the pinned dependencies in `requirements.lock`. Run `python -m pytest` for the offline checks.
+
+The parser accepts 10-K, 10-Q, 8-K and their amendments. It reads consolidated XBRL Company Facts by accession, preserves decimal values and period boundaries, and rejects conflicting observations. Packaged snapshots include a synthetic issuer and a small, labeled Apple filing reconstruction.
