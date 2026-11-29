@@ -58,8 +58,12 @@ fn run() -> Result<(), String> {
         engine.expire(ts).map_err(|e| e.to_string())?;
         match *event {
             ["book", b, a] => engine.book(ts, Book::new(depth(b)?, depth(a)?)?),
-            ["trade", s, p, q] => engine.trade(
+            ["trade", s, p, q, ref time @ ..] if time.len() <= 1 => engine.trade(
                 ts,
+                match time.first() {
+                    Some(t) => number(t, 0, i64::MAX)?,
+                    None => ts,
+                },
                 match s {
                     "B" => Side::Bid,
                     "A" => Side::Ask,

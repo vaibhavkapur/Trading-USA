@@ -10,6 +10,7 @@ pub struct SimOrder {
     pub price: i64,
     pub remaining: i64,
     pub ahead: QueueEstimate,
+    entered_at: i64,
     cancel_at: Option<i64>,
 }
 
@@ -154,6 +155,7 @@ impl<W: Write> Engine<W> {
                 side,
                 remaining: intent.lots,
                 ahead: QueueEstimate(ahead),
+                entered_at: ts,
                 cancel_at: None,
             };
             self.next_id += 1;
@@ -162,9 +164,19 @@ impl<W: Write> Engine<W> {
         }
         Ok(())
     }
-    pub fn trade(&mut self, ts: i64, side: Side, price: i64, lots: i64) -> io::Result<()> {
+    pub fn trade(
+        &mut self,
+        ts: i64,
+        executed_at: i64,
+        side: Side,
+        price: i64,
+        lots: i64,
+    ) -> io::Result<()> {
         let slot = &mut self.orders[usize::from(side == Side::Ask)];
         if let Some(order) = slot {
+            if executed_at < order.entered_at {
+                return Ok(());
+            }
             let before = order.ahead.0;
             let filled = order.consume(price, lots);
             if filled > 0 {

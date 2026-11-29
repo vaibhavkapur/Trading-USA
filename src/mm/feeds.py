@@ -1,6 +1,9 @@
 """Public spot feed decoders. All normalized sizes are absolute integer lots."""
 
+import re
+from calendar import timegm
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal, InvalidOperation, localcontext
 from typing import Optional, Tuple, Union
 
@@ -61,6 +64,23 @@ class Trade:
     maker: str
     price: int
     lots: int
+    exchange_ms: Optional[int] = None
+
+
+def exchange_time(value):
+    if value is None:
+        return None
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,9}))?Z", value)
+    if not match:
+        raise FeedError("invalid_trade_time")
+    try:
+        second = datetime.fromisoformat(match[1])
+    except ValueError as exc:
+        raise FeedError("invalid_trade_time") from exc
+    return integer(
+        timegm(second.timetuple()) * 1000 + int(((match[2] or "") + "000")[:3]),
+        "invalid_trade_time",
+    )
 
 
 def integer(value, reason):
@@ -79,11 +99,21 @@ class Decoder:
 
     def level(self, side, price, qty):
         p, q = decimal_value(price), decimal_value(qty)
-        return Level(side, self.grid.units(p, self.grid.tick),
-                     self.grid.units(q, self.grid.lot, True), format(p, "f"), format(q, "f"))
+        return Level(
+            side,
+            self.grid.units(p, self.grid.tick),
+            self.grid.units(q, self.grid.lot, True),
+            format(p, "f"),
+            format(q, "f"),
+        )
 
-    def trade(self, maker, price, qty):
-        return Trade(maker, self.grid.units(price, self.grid.tick), self.grid.units(qty, self.grid.lot))
+    def trade(self, maker, price, qty, timestamp):
+        return Trade(
+            maker,
+            self.grid.units(price, self.grid.tick),
+            self.grid.units(qty, self.grid.lot),
+            exchange_time(timestamp),
+        )
 
     def decode(self, frame) -> list[Union[BookUpdate, Trade]]:
         try:
@@ -109,14 +139,27 @@ class Decoder:
             if channel == "l2_data":
                 if batch["product_id"] != "BTC-USD":
                     raise FeedError("wrong_product")
-                levels = tuple(self.level({"bid":"B", "offer":"A", "ask":"A"}[u["side"]],
-                                          u["price_level"], u["new_quantity"]) for u in batch["updates"])
+                levels = tuple(
+                    self.level(
+                        {"bid": "B", "offer": "A", "ask": "A"}[u["side"]],
+                        u["price_level"],
+                        u["new_quantity"],
+                    )
+                    for u in batch["updates"]
+                )
                 events.append(BookUpdate(snapshot, levels))
             elif not snapshot:
                 for t in batch["trades"]:
                     if t["product_id"] != "BTC-USD":
                         raise FeedError("wrong_product")
-                    events.append(self.trade({"BUY":"B", "SELL":"A"}[t["side"]], t["price"], t["size"]))
+                    events.append(
+                        self.trade(
+                            {"BUY": "B", "SELL": "A"}[t["side"]],
+                            t["price"],
+                            t["size"],
+                            t.get("time"),
+                        )
+                    )
         return events
 
     def kraken(self, frame):
@@ -127,27 +170,47 @@ class Decoder:
         channel = frame["channel"]
         if channel not in ("book", "trade"):
             raise FeedError("unexpected_channel")
-        snapshot = {"snapshot":True, "update":False}[frame["type"]]
+        snapshot = {"snapshot": True, "update": False}[frame["type"]]
         events = []
         for row in frame["data"]:
             if row["symbol"] != "BTC/USD":
                 raise FeedError("wrong_product")
             if channel == "book":
-                levels = tuple(self.level(side, u["price"], u["qty"]) for key, side in
-                               (("bids", "B"), ("asks", "A")) for u in row.get(key, []))
-                events.append(BookUpdate(snapshot, levels, integer(row["checksum"], "invalid_checksum")))
+                levels = tuple(
+                    self.level(side, u["price"], u["qty"])
+                    for key, side in (("bids", "B"), ("asks", "A"))
+                    for u in row.get(key, [])
+                )
+                events.append(
+                    BookUpdate(snapshot, levels, integer(row["checksum"], "invalid_checksum"))
+                )
             elif not snapshot:
-                events.append(self.trade({"buy":"A", "sell":"B"}[row["side"]], row["price"], row["qty"]))
+                events.append(
+                    self.trade(
+                        {"buy": "A", "sell": "B"}[row["side"]],
+                        row["price"],
+                        row["qty"],
+                        row.get("timestamp"),
+                    )
+                )
         return events
 
 
 def subscription(venue):
     if venue == "coinbase":
         return "wss://advanced-trade-ws.coinbase.com", [
-            {"type":"subscribe", "product_ids":["BTC-USD"], "channel":ch}
-            for ch in ("level2", "market_trades", "heartbeats")]
+            {"type": "subscribe", "product_ids": ["BTC-USD"], "channel": ch}
+            for ch in ("level2", "market_trades", "heartbeats")
+        ]
     if venue == "kraken":
         return "wss://ws.kraken.com/v2", [
-            {"method":"subscribe","params":{"channel":"book","symbol":["BTC/USD"],"depth":10,"snapshot":True}},
-            {"method":"subscribe","params":{"channel":"trade","symbol":["BTC/USD"],"snapshot":False}}]
+            {
+                "method": "subscribe",
+                "params": {"channel": "book", "symbol": ["BTC/USD"], "depth": 10, "snapshot": True},
+            },
+            {
+                "method": "subscribe",
+                "params": {"channel": "trade", "symbol": ["BTC/USD"], "snapshot": False},
+            },
+        ]
     raise FeedError("unknown_venue")

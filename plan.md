@@ -1,6 +1,6 @@
 # Crypto Market Making Simulator — Implementation Plan
 
-**Project 18 of 20 · trading-usa · Status: planned**
+**Project 18 of 20 · trading-usa · Status: implemented (offline MVP)**
 
 ## 1. Objective
 
@@ -51,41 +51,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Build synthetic replay and normalized instrument/tick/lot metadata; implement Coinbase and Kraken public feed adapters with venue-specific recovery.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build synthetic replay and normalized instrument/tick/lot metadata; implement Coinbase and Kraken public feed adapters with venue-specific recovery.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Maintain snapshots/deltas, sequence/checksum validation where supported, reconnect and stale-feed handling.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Maintain snapshots/deltas, sequence/checksum validation where supported, reconnect and stale-feed handling.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Implement fixed-spread baseline and inventory-skewed quotes; limit quote size and inventory; avoid modeling manipulative behavior.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Implement fixed-spread baseline and inventory-skewed quotes; limit quote size and inventory; avoid modeling manipulative behavior.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Build conservative simulated fill/queue model, fees, cancel latency and adverse selection; keep all order traffic local.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Build conservative simulated fill/queue model, fees, cancel latency and adverse selection; keep all order traffic local.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Compare quote policies across volatility/liquidity regimes; report realized/unrealized PnL, inventory and markouts.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Compare quote policies across volatility/liquidity regimes; report realized/unrealized PnL, inventory and markouts.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Test gap recovery, tick/lot rounding, inventory caps, crossing quotes and delayed cancellation; reconcile PnL with ledger; test optimistic vs conservative fills; label all performance simulated.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Test gap recovery, tick/lot rounding, inventory caps, crossing quotes and delayed cancellation; reconcile PnL with ledger; test optimistic vs conservative fills; label all performance simulated.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -111,8 +111,10 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+
+Verification commands, measured results and assumptions are recorded in [README.md](README.md). CI is configured for a clean checkout. Public socket smoke tests remain opt-in.
