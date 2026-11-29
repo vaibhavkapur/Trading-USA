@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "statistical-arbitrage-platform"
+version = "1.0.0"
+description = "Point-in-time synthetic US equity pairs research"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy==2.5.5", "pandas==3.1.1", "scipy==1.18.1",
+    "statsmodels==0.15.0", "scikit-learn==1.9.1",
+]
+
+[project.scripts]
+statarb = "statarb.cli:main"
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.17.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/statarb"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
