@@ -1,0 +1,29 @@
+name: Quantitative Backtesting Platform
+on:
+  push:
+    paths:
+      - "quantitative-backtesting-platform/**"
+      - ".github/workflows/quantitative-backtesting-platform.yml"
+  pull_request:
+    paths:
+      - "quantitative-backtesting-platform/**"
+      - ".github/workflows/quantitative-backtesting-platform.yml"
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: quantitative-backtesting-platform
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ruff==0.17.6 hatchling==1.33.0
+      - run: ruff format --check . && ruff check .
+      - run: python -m hatchling build
+      - run: python -m pip install --no-deps dist/*.whl
+      - run: python -m unittest discover -s tests -v
+      - run: quantbt demo && quantbt walk-forward

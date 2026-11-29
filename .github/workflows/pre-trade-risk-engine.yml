@@ -1,0 +1,29 @@
+name: Pre-Trade Risk Engine
+on:
+  push:
+    paths:
+      - "pre-trade-risk-engine/**"
+      - ".github/workflows/pre-trade-risk-engine.yml"
+  pull_request:
+    paths:
+      - "pre-trade-risk-engine/**"
+      - ".github/workflows/pre-trade-risk-engine.yml"
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: pre-trade-risk-engine
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Rust toolchain
+        run: rustup show active-toolchain
+      - run: cargo fetch --locked
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --offline --all-targets -- -D warnings
+      - run: cargo build --locked --offline --release
+      - run: cargo test --locked --offline
+      - run: CARGO_NET_OFFLINE=true scripts/demo.sh

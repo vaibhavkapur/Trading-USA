@@ -1,0 +1,36 @@
+name: AI Financial Research Agent
+on:
+  push:
+    paths:
+      - "ai-financial-research-agent/**"
+      - ".github/workflows/ai-financial-research-agent.yml"
+  pull_request:
+    paths:
+      - "ai-financial-research-agent/**"
+      - ".github/workflows/ai-financial-research-agent.yml"
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: ai-financial-research-agent
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: ai-financial-research-agent/requirements.lock
+      - run: python -m pip install -r requirements.lock
+      - run: ruff format --check src tests scripts
+      - run: ruff check src tests scripts
+      - run: python -m build --no-isolation
+      - run: python -m pip install --no-index --no-deps dist/*.whl
+      - run: python -m pytest -q
+      - run: python scripts/evaluate.py
+      - run: |
+          cd "$RUNNER_TEMP"
+          filing-research demo --format json --output actual.json
+          diff "$GITHUB_WORKSPACE/ai-financial-research-agent/fixtures/mrdn-expected.json" actual.json

@@ -1,0 +1,39 @@
+name: Execution Management System
+on:
+  push:
+    paths:
+      - "execution-management-system/**"
+      - ".github/workflows/execution-management-system.yml"
+  pull_request:
+    paths:
+      - "execution-management-system/**"
+      - ".github/workflows/execution-management-system.yml"
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: execution-management-system
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install development tools
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements-dev.txt
+      - name: Check formatting and lint
+        run: |
+          .venv/bin/clang-format --dry-run --Werror src/*.cpp src/ems/*.cpp src/ems/*.hpp tests/*.cpp
+          .venv/bin/ruff format --check scripts src tests
+          .venv/bin/ruff check scripts src tests
+      - name: Build and test
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure
+          .venv/bin/pytest -q
+      - name: Run demo and scheduler benchmark
+        run: |
+          ./scripts/demo.sh
+          ./scripts/benchmark.sh

@@ -1,0 +1,29 @@
+name: Institutional Order Management System
+on:
+  push:
+    paths:
+      - "institutional-order-management-system/**"
+      - ".github/workflows/institutional-order-management-system.yml"
+  pull_request:
+    paths:
+      - "institutional-order-management-system/**"
+      - ".github/workflows/institutional-order-management-system.yml"
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: institutional-order-management-system
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: rustup show active-toolchain
+      - run: cargo fetch --locked
+      - run: cargo fmt --check
+      - run: cargo clippy --offline --locked --all-targets -- -D warnings
+      - run: cargo build --offline --locked --all-targets
+      - run: cargo test --offline --locked --all-targets
+      - run: ./scripts/demo.sh
+        env:
+          CARGO_NET_OFFLINE: "true"

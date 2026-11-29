@@ -71,7 +71,7 @@ These are single-threaded, in-memory measurements on a shared machine. Decode me
 
 ## Development
 
-CI checks C++ and Python formatting, Python linting, compiler warnings, the demo, CTest and a libFuzzer smoke run. The default offline build uses CTest and small native test executables with zero third-party dependencies. For style checks install the versions pinned in [.github/workflows/ci.yml](.github/workflows/ci.yml), then run `./scripts/check-style.sh`. With a Clang toolchain that includes libFuzzer:
+CI checks C++ and Python formatting, Python linting, compiler warnings, the demo, CTest and a libFuzzer smoke run. The default offline build uses CTest and small native test executables with zero third-party dependencies. For style checks install the versions pinned in [the project workflow](../.github/workflows/nasdaq-order-book-reconstruction.yml), then run `./scripts/check-style.sh`. With a Clang toolchain that includes libFuzzer:
 
 ```sh
 cmake -S . -B build-fuzz -DCMAKE_CXX_COMPILER=clang++ -DITCH_FUZZ=ON -DBUILD_TESTING=OFF
