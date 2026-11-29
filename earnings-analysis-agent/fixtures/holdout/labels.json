@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "columns": ["filing","metric","period","basis","duration","unit","share_index","value","high","anchor","context","quote"],
+  "labels": [
+    ["mere-q1","revenue","FY2025 Q1","GAAP","quarter","USD","1","43750000",null,"income-net","Three months ended 2024-12-31 | USD thousands | share index 1","Net sales | GAAP | 43,750"],
+    ["mere-q1","operating_income","FY2025 Q1","GAAP","quarter","USD","1","-250000",null,"income-loss","Three months ended 2024-12-31 | USD thousands | share index 1","Operating loss | GAAP | (250)"],
+    ["mere-q1","diluted_eps","FY2025 Q1","GAAP","quarter","USD/share","1","-0.12",null,"income-per-share","Three months ended 2024-12-31 | USD thousands | share index 1","Diluted earnings per share | GAAP | (0.12)"],
+    ["mere-q2","revenue","FY2025 Q2","GAAP","quarter","USD","2","51250000",null,"income-net","Three months ended 2025-03-31 | USD millions | share index 2","Net sales | GAAP | 51.25"],
+    ["mere-q2","operating_income","FY2025 Q2","GAAP","quarter","USD","2","1750000",null,"income-op","Three months ended 2025-03-31 | USD millions | share index 2","Operating income | GAAP | 1.75"],
+    ["mere-q2","diluted_eps","FY2025 Q2","GAAP","quarter","USD/share","2","0.08",null,"income-per-share","Three months ended 2025-03-31 | USD millions | share index 2","Diluted earnings per share | GAAP | 0.08"],
+    ["mere-q2","diluted_eps","FY2025 Q2","non-GAAP","quarter","USD/share","2","0.11",null,"income-adjusted","Three months ended 2025-03-31 | USD millions | share index 2","Diluted EPS | non-GAAP | 0.11"],
+    ["mere-q2","revenue","FY2025 Q2","GAAP","ytd","USD","2","95000000",null,"cumulative-net","Fiscal year to date ended 2025-03-31 | USD millions | share index 2","Revenue | GAAP | 95.00"],
+    ["mere-q2","revenue","FY2025","GAAP","guidance","USD",null,"195000000","205000000","outlook","Management outlook","We expect GAAP revenue for FY2025 of USD 195 to 205 million."]
+  ]
+}

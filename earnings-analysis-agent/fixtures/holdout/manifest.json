@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "issuer": "Meridian Components",
+  "ticker": "MERE",
+  "fiscal_year_end_month": 9,
+  "provenance": "Hand-authored synthetic disclosures; no external data, random seed or entitlements required.",
+  "filings": [
+    {
+      "id": "mere-q1",
+      "form": "10-Q",
+      "file": "mere-q1.html",
+      "filed_at": "2025-02-07T13:00:00Z",
+      "period_end": "2024-12-31"
+    },
+    {
+      "id": "mere-q2",
+      "form": "8-K",
+      "file": "mere-q2.html",
+      "filed_at": "2025-05-08T13:00:00Z",
+      "period_end": "2025-03-31"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "release":"aldr-25q2", "period":"FY2025 Q2",
+    "revenue":"120000000", "qoq_revenue_change":"10000000", "yoy_revenue_change":"24000000",
+    "opening_income":"-2000000", "cost_contribution":"8000000", "closing_income":"16000000",
+    "outlook":"raised", "consensus":"unavailable", "narrative_conflict":false
+  },
+  {
+    "release":"aldr-25q3", "period":"FY2025 Q3",
+    "revenue":"132000000", "qoq_revenue_change":"14000000", "yoy_revenue_change":"32000000",
+    "opening_income":"15000000", "cost_contribution":"-10000000", "closing_income":"19000000",
+    "outlook":"raised", "consensus":"unavailable", "narrative_conflict":true
+  }
+]

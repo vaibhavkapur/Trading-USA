@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "issuer": "Alder Instruments",
+  "ticker": "ALDR",
+  "fiscal_year_end_month": 6,
+  "provenance": "Hand-authored synthetic disclosures; no external data, random seed or entitlements required.",
+  "filings": [
+    {
+      "id": "aldr-24q2",
+      "form": "10-Q",
+      "file": "aldr-24q2.html",
+      "filed_at": "2024-02-06T21:10:00Z",
+      "period_end": "2023-12-31"
+    },
+    {
+      "id": "aldr-24q3",
+      "form": "10-Q",
+      "file": "aldr-24q3.html",
+      "filed_at": "2024-05-07T20:15:00Z",
+      "period_end": "2024-03-31"
+    },
+    {
+      "id": "aldr-25q1",
+      "form": "10-Q",
+      "file": "aldr-25q1.html",
+      "filed_at": "2024-11-05T21:05:00Z",
+      "period_end": "2024-09-30"
+    },
+    {
+      "id": "aldr-25q2",
+      "form": "8-K",
+      "file": "aldr-25q2.html",
+      "filed_at": "2025-02-04T21:05:00Z",
+      "period_end": "2024-12-31"
+    },
+    {
+      "id": "aldr-25q2-a",
+      "form": "8-K/A",
+      "file": "aldr-25q2-a.html",
+      "filed_at": "2025-02-18T21:05:00Z",
+      "period_end": "2024-12-31",
+      "amends": "aldr-25q2"
+    },
+    {
+      "id": "aldr-25q3",
+      "form": "8-K",
+      "file": "aldr-25q3.html",
+      "filed_at": "2025-05-06T20:05:00Z",
+      "period_end": "2025-03-31"
+    }
+  ]
+}
