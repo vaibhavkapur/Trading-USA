@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "dataset": "Station, grid and harbor replay v1",
+    "origin": "synthetic",
+    "entitlement": "Original hand-authored portfolio fixtures",
+    "seed": null
+  },
+  "as_of": "2026-01-15T19:00:00Z",
+  "events": [
+    {
+      "id": "NORTH",
+      "title": "North station temperature",
+      "exhaustive_exclusive": true
+    },
+    {
+      "id": "GRID",
+      "title": "Regional electricity demand",
+      "exhaustive_exclusive": false
+    },
+    {
+      "id": "PORT",
+      "title": "Harbor activity",
+      "exhaustive_exclusive": false
+    }
+  ],
+  "contracts": [
+    {
+      "ticker": "N-COOL",
+      "event_id": "NORTH",
+      "title": "Below 10 °C",
+      "rule": "YES if daily maximum below 10 °C in the 15 January bulletin.",
+      "settlement_source": "Synthetic NORTH daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "N-MILD",
+      "event_id": "NORTH",
+      "title": "10 to 19 °C",
+      "rule": "YES if daily maximum at least 10 and below 20 °C in the 15 January bulletin.",
+      "settlement_source": "Synthetic NORTH daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "N-WARM",
+      "event_id": "NORTH",
+      "title": "20 °C or warmer",
+      "rule": "YES if daily maximum at least 20 °C in the 15 January bulletin.",
+      "settlement_source": "Synthetic NORTH daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "G-PEAK",
+      "event_id": "GRID",
+      "title": "Demand above 50 GW",
+      "rule": "YES if peak load exceeds 50 GW in the 15 January bulletin.",
+      "settlement_source": "Synthetic GRID daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "G-RAMP",
+      "event_id": "GRID",
+      "title": "Ramp above 5 GW",
+      "rule": "YES if hourly ramp exceeds 5 GW in the 15 January bulletin.",
+      "settlement_source": "Synthetic GRID daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "G-WIND",
+      "event_id": "GRID",
+      "title": "Wind above 8 GW",
+      "rule": "YES if wind generation exceeds 8 GW in the 15 January bulletin.",
+      "settlement_source": "Synthetic GRID daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "P-ARR",
+      "event_id": "PORT",
+      "title": "Over 12 arrivals",
+      "rule": "YES if arrival count exceeds 12 in the 15 January bulletin.",
+      "settlement_source": "Synthetic PORT daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "P-DEP",
+      "event_id": "PORT",
+      "title": "Over 15 departures",
+      "rule": "YES if departure count exceeds 15 in the 15 January bulletin.",
+      "settlement_source": "Synthetic PORT daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "P-WAIT",
+      "event_id": "PORT",
+      "title": "Wait above 4 hours",
+      "rule": "YES if mean wait exceeds four hours in the 15 January bulletin.",
+      "settlement_source": "Synthetic PORT daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    },
+    {
+      "ticker": "P-BULK",
+      "event_id": "PORT",
+      "title": "Over 6 bulk arrivals",
+      "rule": "YES if bulk arrival count exceeds six in the 15 January bulletin.",
+      "settlement_source": "Synthetic PORT daily bulletin",
+      "close_at": "2026-01-15T18:00:00Z",
+      "payout_usd": "1.00"
+    }
+  ],
+  "quotes": [
+    {
+      "ticker": "N-COOL",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.0700",
+      "yes_ask": "0.0900",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "140"
+    },
+    {
+      "ticker": "N-COOL",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.1600",
+      "yes_ask": "0.1800",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "154"
+    },
+    {
+      "ticker": "N-COOL",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.1050",
+      "yes_ask": "0.1250",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "168"
+    },
+    {
+      "ticker": "N-COOL",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.1400",
+      "yes_ask": "0.1600",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "182"
+    },
+    {
+      "ticker": "N-COOL",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.1300",
+      "yes_ask": "0.1500",
+      "bid_depth": "48",
+      "ask_depth": "26",
+      "volume_contracts": "196"
+    },
+    {
+      "ticker": "N-COOL",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.1700",
+      "yes_ask": "0.1900",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "210"
+    },
+    {
+      "ticker": "N-MILD",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.5000",
+      "yes_ask": "0.5200",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "165"
+    },
+    {
+      "ticker": "N-MILD",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.5900",
+      "yes_ask": "0.6100",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "179"
+    },
+    {
+      "ticker": "N-MILD",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.5350",
+      "yes_ask": "0.5550",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "193"
+    },
+    {
+      "ticker": "N-MILD",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.5700",
+      "yes_ask": "0.5900",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "207"
+    },
+    {
+      "ticker": "N-MILD",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.5600",
+      "yes_ask": "0.5800",
+      "bid_depth": "48",
+      "ask_depth": "26",
+      "volume_contracts": "221"
+    },
+    {
+      "ticker": "N-MILD",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.6000",
+      "yes_ask": "0.6200",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "235"
+    },
+    {
+      "ticker": "N-WARM",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.3000",
+      "yes_ask": "0.3200",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "190"
+    },
+    {
+      "ticker": "N-WARM",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.3900",
+      "yes_ask": "0.4100",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "204"
+    },
+    {
+      "ticker": "N-WARM",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.3350",
+      "yes_ask": "0.3550",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "218"
+    },
+    {
+      "ticker": "N-WARM",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.3700",
+      "yes_ask": "0.3900",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "232"
+    },
+    {
+      "ticker": "N-WARM",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.3600",
+      "yes_ask": "0.3800",
+      "bid_depth": "48",
+      "ask_depth": "26",
+      "volume_contracts": "246"
+    },
+    {
+      "ticker": "N-WARM",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.4000",
+      "yes_ask": "0.4200",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "260"
+    },
+    {
+      "ticker": "G-PEAK",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.6500",
+      "yes_ask": "0.6900",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "215"
+    },
+    {
+      "ticker": "G-PEAK",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.7400",
+      "yes_ask": "0.7800",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "229"
+    },
+    {
+      "ticker": "G-PEAK",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.6850",
+      "yes_ask": "0.7250",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "243"
+    },
+    {
+      "ticker": "G-PEAK",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.7200",
+      "yes_ask": "0.7600",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "257"
+    },
+    {
+      "ticker": "G-PEAK",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.7100",
+      "yes_ask": "0.7500",
+      "bid_depth": "48",
+      "ask_depth": "26",
+      "volume_contracts": "271"
+    },
+    {
+      "ticker": "G-PEAK",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.7500",
+      "yes_ask": "0.7900",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "285"
+    },
+    {
+      "ticker": "G-RAMP",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.2900",
+      "yes_ask": "0.3400",
+      "bid_depth": "3.50",
+      "ask_depth": "22",
+      "volume_contracts": "240"
+    },
+    {
+      "ticker": "G-RAMP",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.3800",
+      "yes_ask": "0.4300",
+      "bid_depth": "3.50",
+      "ask_depth": "23",
+      "volume_contracts": "254"
+    },
+    {
+      "ticker": "G-RAMP",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.3250",
+      "yes_ask": "0.3750",
+      "bid_depth": "3.50",
+      "ask_depth": "24",
+      "volume_contracts": "268"
+    },
+    {
+      "ticker": "G-RAMP",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.3600",
+      "yes_ask": "0.4100",
+      "bid_depth": "3.50",
+      "ask_depth": "25",
+      "volume_contracts": "282"
+    },
+    {
+      "ticker": "G-RAMP",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.3500",
+      "yes_ask": "0.4000",
+      "bid_depth": "3.50",
+      "ask_depth": "26",
+      "volume_contracts": "296"
+    },
+    {
+      "ticker": "G-RAMP",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.3900",
+      "yes_ask": "0.4400",
+      "bid_depth": "3.50",
+      "ask_depth": "27",
+      "volume_contracts": "310"
+    },
+    {
+      "ticker": "G-WIND",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.1400",
+      "yes_ask": "0.1900",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "265"
+    },
+    {
+      "ticker": "G-WIND",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.2300",
+      "yes_ask": "0.2800",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "279"
+    },
+    {
+      "ticker": "G-WIND",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.1750",
+      "yes_ask": "0.2250",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "293"
+    },
+    {
+      "ticker": "G-WIND",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.2100",
+      "yes_ask": "0.2600",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "307"
+    },
+    {
+      "ticker": "G-WIND",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.2400",
+      "yes_ask": "0.2900",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "335"
+    },
+    {
+      "ticker": "P-ARR",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.3800",
+      "yes_ask": "0.4600",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "290"
+    },
+    {
+      "ticker": "P-ARR",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.4700",
+      "yes_ask": "0.5500",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "304"
+    },
+    {
+      "ticker": "P-ARR",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.4150",
+      "yes_ask": "0.4950",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "318"
+    },
+    {
+      "ticker": "P-ARR",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.4500",
+      "yes_ask": "0.5300",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "332"
+    },
+    {
+      "ticker": "P-ARR",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.4400",
+      "yes_ask": "0.5200",
+      "bid_depth": "48",
+      "ask_depth": "26",
+      "volume_contracts": "346"
+    },
+    {
+      "ticker": "P-ARR",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.4800",
+      "yes_ask": "0.5600",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "360"
+    },
+    {
+      "ticker": "P-DEP",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.4600",
+      "yes_ask": "0.5400",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "315"
+    },
+    {
+      "ticker": "P-DEP",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.5500",
+      "yes_ask": "0.6300",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "329"
+    },
+    {
+      "ticker": "P-DEP",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.4950",
+      "yes_ask": "0.5750",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "343"
+    },
+    {
+      "ticker": "P-DEP",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.5300",
+      "yes_ask": "0.6100",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "357"
+    },
+    {
+      "ticker": "P-DEP",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.5200",
+      "yes_ask": "0.6000",
+      "bid_depth": "48",
+      "ask_depth": "26",
+      "volume_contracts": "371"
+    },
+    {
+      "ticker": "P-DEP",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.5600",
+      "yes_ask": "0.6400",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "385"
+    },
+    {
+      "ticker": "P-WAIT",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": "0.1700",
+      "yes_ask": "0.2000",
+      "bid_depth": "40",
+      "ask_depth": "22",
+      "volume_contracts": "340"
+    },
+    {
+      "ticker": "P-WAIT",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": "0.2600",
+      "yes_ask": "0.2900",
+      "bid_depth": "42",
+      "ask_depth": "23",
+      "volume_contracts": "354"
+    },
+    {
+      "ticker": "P-WAIT",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": "0.2050",
+      "yes_ask": "0.2350",
+      "bid_depth": "44",
+      "ask_depth": "24",
+      "volume_contracts": "368"
+    },
+    {
+      "ticker": "P-WAIT",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": "0.2400",
+      "yes_ask": "0.2700",
+      "bid_depth": "46",
+      "ask_depth": "25",
+      "volume_contracts": "382"
+    },
+    {
+      "ticker": "P-WAIT",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": "0.2300",
+      "yes_ask": "0.2600",
+      "bid_depth": "48",
+      "ask_depth": "26",
+      "volume_contracts": "396"
+    },
+    {
+      "ticker": "P-WAIT",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": "0.2700",
+      "yes_ask": "0.3000",
+      "bid_depth": "50",
+      "ask_depth": "27",
+      "volume_contracts": "410"
+    },
+    {
+      "ticker": "P-BULK",
+      "observed_at": "2026-01-15T09:00:00Z",
+      "available_at": "2026-01-15T09:00:00Z",
+      "yes_bid": null,
+      "yes_ask": null,
+      "bid_depth": "0",
+      "ask_depth": "0",
+      "volume_contracts": "365"
+    },
+    {
+      "ticker": "P-BULK",
+      "observed_at": "2026-01-15T11:30:00Z",
+      "available_at": "2026-01-15T11:30:00Z",
+      "yes_bid": null,
+      "yes_ask": null,
+      "bid_depth": "0",
+      "ask_depth": "0",
+      "volume_contracts": "379"
+    },
+    {
+      "ticker": "P-BULK",
+      "observed_at": "2026-01-15T13:15:00Z",
+      "available_at": "2026-01-15T13:15:00Z",
+      "yes_bid": null,
+      "yes_ask": null,
+      "bid_depth": "0",
+      "ask_depth": "0",
+      "volume_contracts": "393"
+    },
+    {
+      "ticker": "P-BULK",
+      "observed_at": "2026-01-15T15:00:00Z",
+      "available_at": "2026-01-15T15:00:00Z",
+      "yes_bid": null,
+      "yes_ask": null,
+      "bid_depth": "0",
+      "ask_depth": "0",
+      "volume_contracts": "407"
+    },
+    {
+      "ticker": "P-BULK",
+      "observed_at": "2026-01-15T16:50:00Z",
+      "available_at": "2026-01-15T16:50:00Z",
+      "yes_bid": null,
+      "yes_ask": null,
+      "bid_depth": "0",
+      "ask_depth": "0",
+      "volume_contracts": "421"
+    },
+    {
+      "ticker": "P-BULK",
+      "observed_at": "2026-01-15T17:45:00Z",
+      "available_at": "2026-01-15T17:45:00Z",
+      "yes_bid": null,
+      "yes_ask": null,
+      "bid_depth": "0",
+      "ask_depth": "0",
+      "volume_contracts": "435"
+    }
+  ],
+  "resolutions": [
+    {
+      "ticker": "N-COOL",
+      "outcome": "no",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic NORTH daily bulletin"
+    },
+    {
+      "ticker": "N-MILD",
+      "outcome": "yes",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic NORTH daily bulletin"
+    },
+    {
+      "ticker": "N-WARM",
+      "outcome": "no",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic NORTH daily bulletin"
+    },
+    {
+      "ticker": "G-PEAK",
+      "outcome": "yes",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic GRID daily bulletin"
+    },
+    {
+      "ticker": "G-RAMP",
+      "outcome": "yes",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic GRID daily bulletin"
+    },
+    {
+      "ticker": "G-WIND",
+      "outcome": "no",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic GRID daily bulletin"
+    },
+    {
+      "ticker": "P-ARR",
+      "outcome": "void",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic PORT daily bulletin"
+    },
+    {
+      "ticker": "P-DEP",
+      "outcome": "ambiguous",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic PORT daily bulletin"
+    },
+    {
+      "ticker": "P-BULK",
+      "outcome": "no",
+      "resolved_at": "2026-01-15T18:30:00Z",
+      "source": "Synthetic PORT daily bulletin"
+    }
+  ]
+}
