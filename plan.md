@@ -1,6 +1,6 @@
 # Nasdaq Order Book Reconstruction — Implementation Plan
 
-**Project 07 of 20 · trading-usa · Status: planned**
+**Project 07 of 20 · trading-usa · Status: implemented (offline MVP)**
 
 ## 1. Objective
 
@@ -50,41 +50,41 @@ Add the language-specific manifest/build files and a Dockerfile or Compose confi
 
 ### Phase 1 — Foundation
 
-- [ ] Pin the current ITCH 5.0 specification and framing format; create synthetic binary fixtures and Python oracle.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Pin the current ITCH 5.0 specification and framing format; create synthetic binary fixtures and Python oracle.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 2 — Core domain
 
-- [ ] Decode supported message types with explicit endian/length checks; handle system events and stock directory; skip only documented unsupported types.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Decode supported message types with explicit endian/length checks; handle system events and stock directory; skip only documented unsupported types.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 3 — Integration and behavior
 
-- [ ] Apply add, execution, cancel, delete, replace; maintain per-order remaining size and level aggregates; treat non-displayed trades separately.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Apply add, execution, cancel, delete, replace; maintain per-order remaining size and level aggregates; treat non-displayed trades separately.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 4 — Reliability and controls
 
-- [ ] Add file replay, snapshots, malformed input diagnostics, recovery rules for feed gaps and deterministic hashes.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Add file replay, snapshots, malformed input diagnostics, recovery rules for feed gaps and deterministic hashes.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ### Phase 5 — Evaluation and release
 
-- [ ] Profile parser/book separately; compare optimized implementation to oracle; write limitations for historical versus live transports.
-- [ ] Add focused tests and commit a working increment.
-- [ ] Update the README with commands, assumptions and known limitations.
+- [x] Profile parser/book separately; compare optimized implementation to oracle; write limitations for historical versus live transports.
+- [x] Add focused tests and commit a working increment.
+- [x] Update the README with commands, assumptions and known limitations.
 
 ## 6. Testing and acceptance criteria
 
-- [ ] Unit and property/regression tests for domain invariants: Golden binary fixtures, truncation fuzzing, unknown-order handling, aggregate quantity invariants and replay equality; benchmark messages/sec and latency distribution with hardware details.
-- [ ] Integration test of the complete offline workflow with reproducible expected output.
-- [ ] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
-- [ ] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
-- [ ] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
+- [x] Unit and property/regression tests for domain invariants: Golden binary fixtures, truncation fuzzing, unknown-order handling, aggregate quantity invariants and replay equality; benchmark messages/sec and latency distribution with hardware details.
+- [x] Integration test of the complete offline workflow with reproducible expected output.
+- [x] Verify failures are observable and recovery or safe rejection is documented; avoid silently substituting fabricated data.
+- [x] CI runs formatting, linting, build and automated tests on a clean checkout. External integrations are opt-in and skipped clearly without credentials.
+- [x] If performance or model quality is relevant, record baseline, test dataset, hardware/runtime, methodology and measured results; targets are hypotheses until benchmarked.
 
 ## 7. Portfolio demonstration
 
@@ -110,8 +110,8 @@ Reference links are starting points; confirm current versions and terms before i
 
 ## 10. Definition of done
 
-- [ ] Clean checkout can build and execute the offline demo with documented commands.
-- [ ] Core tests pass, including adverse/failure scenarios specific to this project.
-- [ ] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
-- [ ] No secrets, private account data or unlicensed raw datasets are committed.
-- [ ] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.
+- [x] Clean checkout can build and execute the offline demo with documented commands.
+- [x] Core tests pass, including adverse/failure scenarios specific to this project.
+- [x] README includes architecture, setup, sample outputs, limitations and benchmark/evaluation results where applicable.
+- [x] No secrets, private account data or unlicensed raw datasets are committed.
+- [x] External connections, if implemented, are explicitly restricted to the intended read-only or paper/sandbox scope.

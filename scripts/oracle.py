@@ -17,13 +17,13 @@ def replay(data):
     offset = seq = skipped = 0
     yield "itch-replay\t1"
     while True:
-        size, = struct.unpack_from(">H", data, offset)
+        (size,) = struct.unpack_from(">H", data, offset)
         offset += 2
         if not size:
             if offset != len(data):
                 raise ValueError("trailing data")
             break
-        msg = data[offset:offset + size]
+        msg = data[offset : offset + size]
         if len(msg) != size:
             raise ValueError("short payload")
         offset += size
@@ -39,11 +39,11 @@ def replay(data):
             names[loc] = body[:8].decode().rstrip()
             yield line("directory", *fields, names[loc])
         elif kind in "AFEXCDU":
-            ref, = struct.unpack_from(">Q", body)
+            (ref,) = struct.unpack_from(">Q", body)
             if kind in "AF":
                 side, shares, stock, price = struct.unpack_from(">cI8sI", body, 8)
                 assert stock.decode().rstrip() == names[loc]
-                orders[ref] = [loc, side.decode(), price, shares, body[25:].decode()]
+                orders[ref] = [loc, side.decode(), price, shares, body[25:].decode().rstrip()]
             elif kind == "U":
                 new, shares, price = struct.unpack_from(">QII", body, 8)
                 _, side, _, _, mpid = orders.pop(ref)
@@ -51,7 +51,7 @@ def replay(data):
             elif kind == "D":
                 del orders[ref]
             else:
-                shares, = struct.unpack_from(">I", body, 8)
+                (shares,) = struct.unpack_from(">I", body, 8)
                 orders[ref][3] -= shares
                 assert orders[ref][3] >= 0
                 if orders[ref][3] == 0:

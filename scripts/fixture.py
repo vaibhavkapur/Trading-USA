@@ -18,9 +18,27 @@ class Session:
         self.frames.append(struct.pack(">H", len(payload)) + payload)
 
     def directory(self, locate, symbol):
-        self.put("R", locate, struct.pack(">8sccIcc2scccccIc", symbol, b"Q", b"N",
-                                         100, b"N", b"C", b"Z ", b"T", b"N",
-                                         b"N", b"1", b"N", 0, b"N"))
+        self.put(
+            "R",
+            locate,
+            struct.pack(
+                ">8sccIcc2scccccIc",
+                symbol,
+                b"Q",
+                b"N",
+                100,
+                b"N",
+                b"C",
+                b"Z ",
+                b"T",
+                b"N",
+                b"N",
+                b"1",
+                b"N",
+                0,
+                b"N",
+            ),
+        )
 
     def add(self, locate, ref, side, qty, stock, price, mpid=b""):
         body = struct.pack(">QcI8sI", ref, side, qty, stock, price)

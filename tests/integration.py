@@ -18,7 +18,9 @@ def main(executable):
 
         def run(data, *args):
             path.write_bytes(data)
-            return subprocess.run([executable, str(path), *args], text=True, capture_output=True)
+            return subprocess.run(
+                [executable, str(path), *args], text=True, capture_output=True, check=False
+            )
 
         def reject(data, reason, *args):
             result = run(data, *args)
@@ -44,8 +46,8 @@ def main(executable):
 
         def edit(index, start, replacement):
             frame = bytearray(frames[index])
-            frame[2 + start:2 + start + len(replacement)] = replacement
-            return b"".join([*frames[:index], frame, *frames[index + 1:]]) + b"\0\0"
+            frame[2 + start : 2 + start + len(replacement)] = replacement
+            return b"".join([*frames[:index], frame, *frames[index + 1 :]]) + b"\0\0"
 
         reject(edit(5, 0, b"?"), "unknown_type")
         reject(edit(5, 5, b"\xff" * 6), "timestamp_out_of_range")
@@ -64,8 +66,12 @@ def main(executable):
         diagnostic = reject(s.binary()[:-3], "truncated_payload")
         assert diagnostic.split()[-2:] == [str(len(frames)), str(sum(map(len, frames[:-1])))]
         # A complete, missing non-displayed trade may be invisible to book invariants.
-        reject(b"".join(frames[:12] + frames[13:]) + bytes(2),
-               "file_hash_mismatch", "--expect-hash", file_hash)
+        reject(
+            b"".join(frames[:12] + frames[13:]) + bytes(2),
+            "file_hash_mismatch",
+            "--expect-hash",
+            file_hash,
+        )
 
 
 if __name__ == "__main__":
