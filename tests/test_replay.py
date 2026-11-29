@@ -1,8 +1,10 @@
 import unittest
+
+from test_feed import ROOT
+
 from earnings.domain import utc
 from earnings.feed import read_feed
 from earnings.replay import replay
-from test_feed import ROOT
 
 
 class PointInTimeTests(unittest.TestCase):

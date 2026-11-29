@@ -1,5 +1,6 @@
 """V1 contracts. Monetary values travel as decimal strings, instants as UTC."""
 
+import calendar
 import re
 from dataclasses import dataclass, fields, is_dataclass
 from datetime import date, datetime, timezone
@@ -41,8 +42,6 @@ class Quarter:
 
     @classmethod
     def ending(cls, day: date, end_month: int):
-        import calendar
-
         offset = (day.month - end_month - 1) % 12
         if offset % 3 != 2 or day.day != calendar.monthrange(day.year, day.month)[1]:
             raise DataError(f"{day} is not a fiscal quarter end")
@@ -73,6 +72,7 @@ class Citation:
     anchor: str
     context: str
     quote: str
+    filed_at: datetime
 
 
 @dataclass(frozen=True)
@@ -141,7 +141,6 @@ def encode(value):
         return format(value, "f")
     if is_dataclass(value):
         # Preserve nested types for the encoders above.
-
         return {field.name: encode(getattr(value, field.name)) for field in fields(value)}
     if isinstance(value, dict):
         return {key: encode(item) for key, item in value.items()}

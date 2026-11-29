@@ -22,19 +22,11 @@ def money(dollars):
 
 def guidance_changes(current, previous):
     results = []
+    previous_ranges = (
+        {(p.target, p.metric, p.basis): p for p in previous.guidance} if previous else {}
+    )
     for g in current.guidance:
-        prior = (
-            next(
-                (
-                    p
-                    for p in previous.guidance
-                    if (p.target, p.metric, p.basis) == (g.target, g.metric, g.basis)
-                ),
-                None,
-            )
-            if previous
-            else None
-        )
+        prior = previous_ranges.get((g.target, g.metric, g.basis))
         change = None
         direction = "no comparable prior range"
         if prior:
@@ -103,18 +95,14 @@ def report(feed, d, history, filings, estimates):
                     "sources": c.sources,
                 }
             )
+    direction = None
+    if sales.delta is not None:
+        direction = "was flat"
+        if sales.delta > 0:
+            direction = "increased"
+        elif sales.delta < 0:
+            direction = "decreased"
     for claim in d.claims:
-        direction = (
-            None
-            if sales.delta is None
-            else (
-                "increased"
-                if sales.delta > 0
-                else "decreased"
-                if sales.delta < 0
-                else "was flat"
-            )
-        )
         if claim.direction != direction:
             message = (
                 "Management's sequential revenue claim conflicts with the reported amounts."
@@ -187,6 +175,8 @@ def replay(
         "schema_version": VERSION,
         "issuer": feed.issuer,
         "ticker": feed.ticker,
+        "provenance": feed.provenance,
+        "fiscal_year_end_month": feed.year_end,
         "as_of": encode(as_of),
         "events": reports,
     }

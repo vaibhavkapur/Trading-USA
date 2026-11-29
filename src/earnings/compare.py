@@ -14,18 +14,11 @@ def fact_for(
 ) -> Optional[MetricObservation]:
     def lookup(q, duration):
         report = history.get(q)
-        return (
-            next(
-                (
-                    f
-                    for f in report.facts
-                    if (f.metric, f.basis, f.duration) == (metric, basis, duration)
-                ),
-                None,
-            )
-            if report
-            else None
-        )
+        if report:
+            for fact in report.facts:
+                if (fact.metric, fact.basis, fact.duration) == (metric, basis, duration):
+                    return fact
+        return None
 
     direct = lookup(period, "quarter")
     if direct:
@@ -59,6 +52,8 @@ def compare(
     sources = tuple(c for fact in (previous, current) if fact for c in fact.sources)
     old = previous.value if previous else None
     new = current.value if current else None
+    if metric == "diluted_eps" and current is None:
+        old = None  # No current share index to normalize the prior EPS.
     delta = percent = reason = None
     if current is None or previous is None:
         reason = "Comparable quarter unavailable"
@@ -87,29 +82,34 @@ def compare(
 def operating_bridge(revenue: Comparison, income: Comparison):
     """Identity: operating income = revenue - implied net operating costs."""
     sources = tuple(dict.fromkeys(revenue.sources + income.sources))
-    if revenue.delta is None or income.delta is None:
-        return {
-            "status": "unavailable",
-            "reason": "Comparable GAAP amounts unavailable",
-            "sources": sources,
-        }
 
     def margin(profit, sales):
-        return profit * Decimal(100) / sales if sales > 0 else None
+        if profit is None or sales is None or sales <= 0:
+            return None
+        return profit * Decimal(100) / sales
 
     before = margin(income.previous, revenue.previous)
     after = margin(income.current, revenue.current)
-    return {
-        "status": "available",
+    result = {
         "unit": "USD",
-        "opening_income": income.previous,
-        "revenue_change": revenue.delta,
-        "cost_contribution": income.delta - revenue.delta,
-        "closing_income": income.current,
         "prior_margin_percent": before,
         "margin_percent": after,
         "margin_change_pp": after - before
         if after is not None and before is not None
         else None,
         "sources": sources,
+    }
+    if revenue.delta is None or income.delta is None:
+        return {
+            **result,
+            "status": "unavailable",
+            "reason": "Comparable GAAP amounts unavailable",
+        }
+    return {
+        **result,
+        "status": "available",
+        "opening_income": income.previous,
+        "revenue_change": revenue.delta,
+        "cost_contribution": income.delta - revenue.delta,
+        "closing_income": income.current,
     }

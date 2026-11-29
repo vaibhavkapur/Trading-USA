@@ -1,11 +1,13 @@
 import unittest
 from dataclasses import replace
 from decimal import Decimal
+
+from test_feed import ROOT
+
 from earnings.compare import compare, fact_for, operating_bridge
 from earnings.consensus import Estimate, consensus
 from earnings.extract import extract
 from earnings.feed import read_feed
-from test_feed import ROOT
 
 
 class ArithmeticTests(unittest.TestCase):
@@ -75,3 +77,12 @@ class ArithmeticTests(unittest.TestCase):
             [estimate], "ALDR", e, fact_for(self.history, e.period, "revenue", "GAAP")
         )
         self.assertEqual(result["actual_minus_estimate"], 3000000)
+
+    def test_margin_survives_missing_prior_quarter(self):
+        history = {self.q: self.history[self.q]}
+        revenue = compare(history, self.q, "revenue", "GAAP", "QoQ")
+        income = replace(revenue, metric="operating_income", current=Decimal("19000000"))
+        bridge = operating_bridge(revenue, income)
+        self.assertEqual(bridge["status"], "unavailable")
+        self.assertEqual(bridge["margin_percent"], Decimal("19000000") * 100 / 132000000)
+        self.assertIsNone(bridge["margin_change_pp"])

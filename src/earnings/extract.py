@@ -57,7 +57,7 @@ def _extract(doc, feed, event):
         anchor = node.get("id", "")
         if not re.fullmatch(r"[a-z][a-z0-9-]*", anchor):
             raise DataError("missing or invalid evidence anchor")
-        return Citation(event.id, event.file, anchor, context, quote)
+        return Citation(event.id, event.file, anchor, context, quote, event.filed_at)
 
     facts, outlook, claims = [], [], []
     seen = set()

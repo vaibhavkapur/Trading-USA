@@ -1,8 +1,10 @@
 import unittest
 from decimal import Decimal
+
+from test_feed import ROOT
+
 from earnings.extract import extract
 from earnings.feed import read_feed
-from test_feed import ROOT
 
 
 class ExtractionTests(unittest.TestCase):
