@@ -10,6 +10,8 @@ use thiserror::Error;
 
 #[derive(Debug, Error)]
 pub enum Error {
+    #[error("cannot create risk store: {0}")]
+    Create(#[from] std::io::Error),
     #[error("risk store unavailable: {0}")]
     Storage(#[from] rusqlite::Error),
     #[error("invalid serialized contract: {0}")]
@@ -96,7 +98,10 @@ impl Store {
         Self::initialize(Connection::open_in_memory()?, policy, snapshot)
     }
     pub fn create(path: &Path, policy: RiskPolicy, snapshot: ExposureSnapshot) -> Result<Self> {
-        Self::initialize(Connection::open(path)?, policy, snapshot)
+        // Claim the name exclusively; replay must never append to a prior session.
+        let _new_file = std::fs::File::create_new(path)?;
+        let connection = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
+        Self::initialize(connection, policy, snapshot)
     }
     pub fn open(path: &Path) -> Result<Self> {
         let conn = Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
@@ -139,6 +144,16 @@ impl Store {
             "INSERT INTO ledger VALUES(1,1,?)",
             [serde_json::to_string(&ledger)?],
         )?;
+        // Sequence one captures the exact baseline required to explain later decisions.
+        Entry {
+            kind: "initialize".into(),
+            actor: "replay_host".into(),
+            object_id: String::new(),
+            account: String::new(),
+            input: serde_json::json!({"policy":ledger.policy,"snapshot":ledger.snapshot}),
+            result: Value::String("READY".into()),
+        }
+        .append(&tx, 0, ledger.policy.version)?;
         tx.commit()?;
         Ok(Self {
             connection: Mutex::new(conn),

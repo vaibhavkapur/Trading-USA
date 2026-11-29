@@ -13,8 +13,9 @@ fn auth_scope_revision_and_audit() {
         )
         .unwrap(),
     );
-    let token = Some("test capability");
-    let controls = Controls::new(store.clone(), token.unwrap().into()).unwrap();
+    let capability = "test capability";
+    let controls = Controls::new(store.clone(), capability.into()).unwrap();
+    let token = Some(capability);
     let halt = Control::GlobalSwitch { active: true };
     assert_eq!(
         controls.apply(None, T + 1000, &halt).unwrap(),
@@ -81,8 +82,8 @@ fn auth_scope_revision_and_audit() {
         ControlStatus::Applied
     );
     let audit = store.audit().unwrap();
-    assert_eq!(audit.len(), 7);
-    assert_eq!(audit[0].actor, "unauthenticated");
+    assert_eq!(audit.len(), 8);
+    assert_eq!(audit[1].actor, "unauthenticated");
     assert_eq!(audit.last().unwrap().policy_version, 2);
     assert!(
         !serde_json::to_string(&audit)
