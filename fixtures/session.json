@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "source": "Hand-authored fictional US-equity tape v1",
+  "seed": null,
+  "symbol": "SYNX",
+  "bucket_seconds": 60,
+  "session_close_utc": "2025-02-03T21:00:00Z",
+  "buckets": [
+    {
+      "utc": "2025-02-03T14:30:00Z",
+      "bid_mills": 99995,
+      "ask_mills": 100005,
+      "traded_mills": 0,
+      "volume": 0,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:31:00Z",
+      "bid_mills": 100000,
+      "ask_mills": 100010,
+      "traded_mills": 100005,
+      "volume": 500,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:32:00Z",
+      "bid_mills": 100005,
+      "ask_mills": 100015,
+      "traded_mills": 100010,
+      "volume": 140,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:33:00Z",
+      "bid_mills": 100020,
+      "ask_mills": 100030,
+      "traded_mills": 0,
+      "volume": 0,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:34:00Z",
+      "bid_mills": 100035,
+      "ask_mills": 100045,
+      "traded_mills": 100040,
+      "volume": 320,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:35:00Z",
+      "bid_mills": 100070,
+      "ask_mills": 100080,
+      "traded_mills": 100075,
+      "volume": 600,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:36:00Z",
+      "bid_mills": 100095,
+      "ask_mills": 100105,
+      "traded_mills": 100100,
+      "volume": 250,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:37:00Z",
+      "bid_mills": 100055,
+      "ask_mills": 100065,
+      "traded_mills": 100060,
+      "volume": 700,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    },
+    {
+      "utc": "2025-02-03T14:38:00Z",
+      "bid_mills": 100120,
+      "ask_mills": 100130,
+      "traded_mills": 100125,
+      "volume": 500,
+      "quote_age_s": 1,
+      "halted": false,
+      "kill": false
+    }
+  ]
+}
