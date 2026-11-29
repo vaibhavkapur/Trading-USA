@@ -1,0 +1,137 @@
+{
+  "approval": {
+    "expiry": "2025-01-06T15:01:00Z",
+    "proposal_hash": "2497f2280e05bf708ff4fa0adeb9da90ba64a2ddc124c2a2cc167306f6dbbcd0",
+    "version": 1
+  },
+  "blocked": {
+    "allowed": false,
+    "order_usd": "5100.00",
+    "policy_hash": "999377057e7d71cd1eeb2b0aa7f69b420295fc18a520a0ce9ce2d42f395686ba",
+    "projected_symbol_usd": "5800.00",
+    "reasons": [
+      "share_limit",
+      "order_notional",
+      "symbol_exposure"
+    ],
+    "version": 1
+  },
+  "execution": {
+    "client_order_id": "2497f2280e05bf708ff4fa0adeb9da90ba64a2ddc124c2a2cc167306f6dbbcd0",
+    "fill_price": "100.00",
+    "filled_qty": 2,
+    "status": "filled",
+    "version": 1
+  },
+  "proposal": {
+    "proposal": {
+      "conversation": "demo",
+      "evidence_hashes": [
+        "cace94d646153ac6b0097ac160e01a2b37f29ae48ae2960bb4dd3b9ecc1605c0",
+        "9fa2266f57719440549780550bc49bdd48a953fe8b9e5796f5c4b188777ef317",
+        "7dc0a4a7256d57eafc0db671ca266d5508927a32a4cd71a85d493d460ac4b6e3",
+        "2b17ac9cc67449732b12b9e482fb96717c1232c0f566444689239e3a5492d6cf"
+      ],
+      "expiry": "2025-01-06T15:03:00Z",
+      "limit": "100.00",
+      "qty": 2,
+      "rationale": "Operator requested a limit order against the cited replay snapshot.",
+      "request_id": "first",
+      "side": "buy",
+      "symbol": "AAPL",
+      "version": 1
+    },
+    "proposal_hash": "2497f2280e05bf708ff4fa0adeb9da90ba64a2ddc124c2a2cc167306f6dbbcd0",
+    "risk": {
+      "allowed": true,
+      "order_usd": "200.00",
+      "policy_hash": "999377057e7d71cd1eeb2b0aa7f69b420295fc18a520a0ce9ce2d42f395686ba",
+      "projected_symbol_usd": "700.00",
+      "reasons": [],
+      "version": 1
+    },
+    "version": 1
+  },
+  "reconciliation": "filled",
+  "research": {
+    "citations": [
+      {
+        "as_of": "2025-01-06T14:59:58Z",
+        "data": {
+          "ask": "100.00",
+          "bid": "99.98",
+          "version": 1
+        },
+        "id": "cace94d646153ac6b0097ac160e01a2b37f29ae48ae2960bb4dd3b9ecc1605c0",
+        "source": "synthetic-us-v1",
+        "status": "fresh",
+        "symbol": "AAPL",
+        "tool": "get_stock_latest_quote",
+        "version": 1
+      },
+      {
+        "as_of": "2025-01-06T14:59:58Z",
+        "data": {
+          "holdings": {
+            "AAPL": 5
+          },
+          "version": 1
+        },
+        "id": "9fa2266f57719440549780550bc49bdd48a953fe8b9e5796f5c4b188777ef317",
+        "source": "synthetic-us-v1+paper-ledger",
+        "status": "fresh",
+        "symbol": "AAPL",
+        "tool": "get_all_positions",
+        "version": 1
+      },
+      {
+        "as_of": "2025-01-06T14:59:58Z",
+        "data": {
+          "cash": "10000.00",
+          "version": 1
+        },
+        "id": "7dc0a4a7256d57eafc0db671ca266d5508927a32a4cd71a85d493d460ac4b6e3",
+        "source": "synthetic-us-v1+paper-ledger",
+        "status": "fresh",
+        "symbol": "AAPL",
+        "tool": "get_account_info",
+        "version": 1
+      },
+      {
+        "as_of": "2025-01-06T14:59:58Z",
+        "data": {
+          "event": "earnings_scheduled",
+          "version": 1
+        },
+        "id": "2b17ac9cc67449732b12b9e482fb96717c1232c0f566444689239e3a5492d6cf",
+        "source": "synthetic-us-v1",
+        "status": "fresh",
+        "symbol": "AAPL",
+        "tool": "get_news",
+        "version": 1
+      }
+    ],
+    "summary": "AAPL bid is USD 99.98 and ask is USD 100.00.",
+    "symbol": "AAPL",
+    "version": 1
+  },
+  "source": "synthetic-us-v1",
+  "trace": [
+    "user",
+    "research",
+    "user",
+    "evidence",
+    "proposal",
+    "user",
+    "approved",
+    "user",
+    "pretrade_check",
+    "submission",
+    "user",
+    "reconciled",
+    "user",
+    "evidence",
+    "proposal"
+  ],
+  "version": 1
+}

@@ -1,0 +1,7 @@
+{
+  "version": 1, "source": "synthetic-us-v1", "entitlement": "project-authored synthetic data",
+  "seed": 1, "clock": "2025-01-06T15:00:00Z", "as_of": "2025-01-06T14:59:58Z",
+  "quotes": {"AAPL": {"bid": "99.98", "ask": "100.00"}, "MSFT": {"bid": "249.95", "ask": "250.00"}},
+  "positions": {"AAPL": 5}, "cash": "10000.00",
+  "news": {"AAPL": "earnings_scheduled", "MSFT": "no_scheduled_event"}
+}

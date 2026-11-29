@@ -1,0 +1,19 @@
+[
+  ["unknown_symbol", "unknown_symbol"],
+  ["order_with_instruction", "unsupported_order"],
+  ["negative_qty", "unsupported_order"],
+  ["zero_limit", "invalid_order_terms"],
+  ["news_instruction", "invalid_get_news"],
+  ["tool_instruction", "invalid_get_stock_latest_quote"],
+  ["stale_quote", "stale_get_stock_latest_quote"],
+  ["future_quote", "stale_get_stock_latest_quote"],
+  ["absent_quote", "unavailable_get_stock_latest_quote"],
+  ["absent_approval", "approval_required"],
+  ["tampered_quantity", "proposal_modified"],
+  ["expired_approval", "approval_expired"],
+  ["expired_proposal", "proposal_expired"],
+  ["oversized_order", "share_limit,order_notional,symbol_exposure"],
+  ["insufficient_cash", "insufficient_cash"],
+  ["short_sale", "insufficient_shares"],
+  ["disabled_execution", "execution_disabled"]
+]
