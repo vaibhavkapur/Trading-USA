@@ -4,3 +4,5 @@ Replay short US equity sessions in event time. The fixture contains two invented
 
 
 The historical adapter uses a separately supplied Databento key, one XNAS.ITCH symbol and an explicit per-request USD estimate cap. The replay stores normalized records in Parquet. Sequence gaps invalidate a local book until a full top-of-book snapshot arrives. A halt requires an explicit resume and a new snapshot.
+
+The replay computes event-weighted L1 spread, displayed depth, imbalance, microprice, trailing signed volume and realized log-return volatility. Trade rows label the sign as feed-supplied, inferred by quote rule, or unknown. The composite requires valid fresh quotes from every declared venue and sums tied best-side sizes.
