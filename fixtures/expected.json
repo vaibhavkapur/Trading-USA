@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "orders": {
+    "B-T": ["6.40", "4.00", "0.40", "10.80", "10.80", "0.00"],
+    "B-V": ["10.80", "0", "0.35", "11.15", "11.15", "2.80"],
+    "S-T": ["4.00", "0", "0.15", "4.15", "8.30", "1.00"],
+    "S-V": ["4.00", "0", "0.15", "4.15", "8.30", "1.00"],
+    "Q-1": ["0", null, "0", null, null, null]
+  },
+  "columns": ["arrival_cost_usd","opportunity_usd","fees_usd","shortfall_usd","shortfall_bps","vwap_cost_usd"]
+}

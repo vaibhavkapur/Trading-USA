@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transaction-cost-analysis-engine"
+version = "1.0.0"
+description = "Offline USD equity execution cost analysis"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "polars==1.26.0", "duckdb==1.5.6", "plotly==6.3.0",
+  "fastapi==0.165.0", "uvicorn==0.54.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.2", "ruff==0.17.6", "build==1.3.0", "httpx==0.28.1"]
+
+[project.scripts]
+tca = "tca.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100

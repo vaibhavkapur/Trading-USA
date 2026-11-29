@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "dataset": "paired-schedules-v1",
+  "source": "Hand-authored synthetic USD equity replay",
+  "entitlements": "Original synthetic data, freely redistributable",
+  "seed": null,
+  "session": "2025-01-06"
+}
