@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "records": [{
+    "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000123/aapl-20240928.htm",
+    "locator": "0000320193-24-000123 / Item 8 / Consolidated Statements of Operations / Total net sales",
+    "available_at": "2024-11-01T10:01:36Z",
+    "entitlement": "Public SEC filing, transcribed numerical facts and original summary",
+    "kind": "annual-sales",
+    "facts": {"symbol": "AAPL", "fiscal_year": 2024, "sales_usd_millions": 391035, "prior_sales_usd_millions": 383285},
+    "quoted_text": "Apple reported higher total net sales in fiscal 2024 than in fiscal 2023."
+  }]
+}
