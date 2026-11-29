@@ -10,3 +10,5 @@ ctest --test-dir build --output-on-failure
 Run `build/gateway acceptor state 19876` and `build/gateway initiator state 19876` in separate terminals. Both use IPv4 loopback. Enter `PING` at the initiator for a FIX TestRequest/Heartbeat exchange. Enter `QUIT` for a clean logout. Use the same state directory on restart to resume the session. QuickFIX wire logs, events and sequence stores are in the per-role subdirectories.
 
 This product includes software developed by quickfixengine.org (http://www.quickfixengine.org/).
+
+The versioned OMS contract supports whole shares (1–1,000,000) and positive USD limit prices with up to two decimal places. Client IDs are case-sensitive ASCII letters, digits, underscores or hyphens, up to 32 characters. Each cancel or replace refers to the most recently accepted ClOrdID.
