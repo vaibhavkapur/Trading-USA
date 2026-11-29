@@ -95,11 +95,23 @@ class DatasetManifest:
     def __post_init__(self):
         if type(self.schema_version) is not int or self.schema_version != 1:
             raise DataError("unsupported manifest version")
-        if self.source not in ("synthetic", "databento") or not self.entitlement:
+        if (
+            self.source not in ("synthetic", "databento")
+            or not isinstance(self.entitlement, str)
+            or not self.entitlement.strip()
+        ):
             raise DataError("missing provenance or unsupported source")
+        if not isinstance(self.provenance, dict) or not self.provenance:
+            raise DataError("expected source provenance")
+        if self.source == "synthetic":
+            integer(self.seed, "seed")
         if self.sequence_policy not in ("contiguous", "observed"):
             raise DataError("unknown sequence policy")
-        if not self.venues or len(set(self.venues)) != len(self.venues):
+        if (
+            not isinstance(self.venues, list)
+            or not self.venues
+            or len(set(self.venues)) != len(self.venues)
+        ):
             raise DataError("expected distinct venues")
         for venue in self.venues:
             token(venue, "venue")
@@ -146,6 +158,8 @@ def decode(row):
     integer(event.ts_event, "ts_event")
     integer(event.ts_recv, "ts_recv")
     integer(event.sequence, "sequence")
+    if event.source_sequence is not None:
+        integer(event.source_sequence, "source_sequence")
     token(event.venue, "venue")
     token(event.instrument, "instrument")
     return event

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "fixture_sha256": "0532f1327e53a7c98f071684274facc2ccddf62fb6f225a4e3cb548de93f31c0",
+  "seed": 41,
+  "copies": 64,
+  "events": 12672,
+  "feature_rows": 25344,
+  "label_rows": 17920,
+  "repeats": 5,
+  "seconds": [
+    4.256485457997769,
+    4.371251707954798,
+    7.279273374995682,
+    4.108451792038977,
+    3.743569041020237
+  ],
+  "median_seconds": 4.256485457997769,
+  "median_events_per_second": 2977.10402749992,
+  "machine": "arm64",
+  "system": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.12.15"
+}

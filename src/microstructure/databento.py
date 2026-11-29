@@ -56,11 +56,6 @@ def convert(records, symbol):
         parts = []
         if flags & 4:
             parts.append(("gap", None))
-        if action == "T":
-            side = {"A": "sell", "B": "buy", "N": "unknown"}[row["side"]]
-            parts.append(
-                ("trade", {"price": int(row["price"]), "size": int(row["size"]), "side": side})
-            )
         if not flags & 4:
             bid, ask = int(row["bid_px_00"]), int(row["ask_px_00"])
             undef = 2**63 - 1
@@ -74,6 +69,12 @@ def convert(records, symbol):
                         "ask_size": int(row["ask_sz_00"]),
                     },
                 )
+            )
+        # An MBP-1 Trade does not modify the book. Its attached BBO can price this print.
+        if action == "T":
+            side = {"A": "sell", "B": "buy", "N": "unknown"}[row["side"]]
+            parts.append(
+                ("trade", {"price": int(row["price"]), "size": int(row["size"]), "side": side})
             )
         for kind, payload in parts:
             ordinal += 1
@@ -114,7 +115,9 @@ def fetch(symbol, start, end, budget, output, transport=request):
         "stype_out": "instrument_id",
     }
     with staged_directory(output) as directory:
-        estimate = Decimal(str(json.loads(transport("metadata.get_cost", params, key))))
+        estimate = Decimal(
+            str(json.loads(transport("metadata.get_cost", params, key), parse_float=Decimal))
+        )
         if not estimate.is_finite() or not 0 <= estimate <= cap:
             raise DataError(
                 f"historical cost estimate {estimate} exceeds or invalidates budget {cap}"
