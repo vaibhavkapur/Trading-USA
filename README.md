@@ -1,6 +1,6 @@
 # Trading USA
 
-Twenty projects explore US equity research, market data, order execution, and portfolio risk. Nineteen have runnable implementations with local fixtures. The Options Strategy Engine is at the design stage. Each project has its own directory, dependencies, and implementation plan.
+Trading USA contains twenty standalone projects for US capital markets and a flagship terminal that integrates them. Each project has its own directory, dependencies, and implementation plan.
 
 ## Getting started
 
@@ -16,6 +16,10 @@ python3 -m unittest discover -s tests -v
 Open `.research/dashboard.html` to inspect two allocations based on the same Apple filing and synthetic price series. On $10,000 of simulated capital, the 25% allocation earns $150.99 after fees and proceeds to human review. The 75% allocation earns $465.56, but its peak concentration of 75.96% exceeds the 40% risk limit. [Demo inputs](ai-hedge-fund-research-platform/src/research/assets/) · [Expected results](ai-hedge-fund-research-platform/fixtures/expected_demo.json)
 
 ## Projects
+
+### Integrated trading platform
+
+- [US Agentic Institutional Trading Platform](us-agentic-institutional-trading-platform/) runs a cited research proposal through approval, risk checks, simulated execution and cost analysis. Run `make offline` from the project directory to build the workers and start the local desk.
 
 ### Brokerage, execution, and risk controls
 
@@ -37,7 +41,7 @@ Open `.research/dashboard.html` to inspect two allocations based on the same App
 - [Quantitative Backtesting Platform](quantitative-backtesting-platform/) runs three equity strategies against a cost-matched benchmark and reproduces their results from archived inputs.
 - [Statistical Arbitrage Platform](statistical-arbitrage-platform/) selects a pair using historical formation data and compares two entry rules over a 400-session synthetic dataset.
 - [ETF Arbitrage Simulator](etf-arbitrage-simulator/) replays seven ETF price dislocations to show how fees and incomplete hedges change the outcome of a basket trade.
-- [Options Strategy Engine](options-strategy-engine/) is a planned pricing and scenario engine for bounded-risk US equity options strategies.
+- [Options Strategy Engine](options-strategy-engine/) prices a synthetic call vertical, computes Greeks and evaluates expiration payoffs with partial leg fills.
 - [Crypto Market Making Simulator](crypto-market-making-simulator/) compares fixed-spread and inventory-skewed quotes on identical BTC/USD events, tracking queue position, fees, and inventory.
 - [Prediction Market Analytics](prediction-market-analytics/) compares quote-implied probabilities with settled binary outcomes and reports the liquidity available at the forecast horizon.
 
@@ -49,4 +53,4 @@ Open `.research/dashboard.html` to inspect two allocations based on the same App
 - [AI Portfolio Manager](ai-portfolio-manager/) compares three allocation strategies, displays risk and fees, and lets an operator approve a specific basket of paper trades.
 - [AI Hedge Fund Research Platform](ai-hedge-fund-research-platform/) carries a filing-based hypothesis through a backtest, independent review, and a recorded decision.
 
-Each project README describes its entry point or design status. The [original implementation plan](PLAN.md) links all 20 project plans and records the suggested build order and shared engineering conventions.
+Each project README describes its entry point or design status. The [original implementation plan](PLAN.md) links all 21 project plans and records the suggested build order and shared engineering conventions.

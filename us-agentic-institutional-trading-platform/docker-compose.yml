@@ -1,0 +1,26 @@
+services:
+  terminal:
+    profiles: [offline]
+    build:
+      context: ..
+      dockerfile: us-agentic-institutional-trading-platform/Dockerfile
+    ports: ["127.0.0.1:8765:8765"]
+    volumes: [desk-data:/data]
+    environment: {TRADING_MODE: simulation, DESK_STATE: /data}
+    networks: [isolated]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8765/api/v1/health/ready', timeout=2)"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+  paper-capabilities:
+    profiles: [paper]
+    build:
+      context: ..
+      dockerfile: us-agentic-institutional-trading-platform/Dockerfile
+    command: [".venv/bin/python", "-m", "desk.cli", "paper-status"]
+    network_mode: none
+networks:
+  isolated: {internal: true}
+volumes:
+  desk-data:

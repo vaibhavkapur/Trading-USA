@@ -1,0 +1,318 @@
+[
+  {
+    "component": "agentic-trading-platform",
+    "capability": "Research copilot",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/paper-desk",
+      "--db",
+      "{out}/agent.sqlite",
+      "research",
+      "fixture",
+      "research AAPL"
+    ],
+    "required_output": "citations",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify agentic-trading-platform"
+  },
+  {
+    "component": "multi-broker-trading-engine",
+    "capability": "Broker reconciliation",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/multi-broker",
+      "demo"
+    ],
+    "required_output": "accounts",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify multi-broker-trading-engine"
+  },
+  {
+    "component": "options-strategy-engine",
+    "capability": "Options scenarios",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "spreads.py"
+    ],
+    "required_output": "scenarios",
+    "build": "Python 3 standard library",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify options-strategy-engine"
+  },
+  {
+    "component": "ai-financial-research-agent",
+    "capability": "Filing research",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/filing-research",
+      "demo",
+      "--format",
+      "json"
+    ],
+    "required_output": "sections",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify ai-financial-research-agent"
+  },
+  {
+    "component": "earnings-analysis-agent",
+    "capability": "Earnings intelligence",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "run.py",
+      "replay"
+    ],
+    "required_output": "events",
+    "build": "Python 3 standard library",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify earnings-analysis-agent"
+  },
+  {
+    "component": "market-microstructure-analytics",
+    "capability": "Microstructure features",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/microstructure",
+      "replay",
+      "--out",
+      "{out}/features"
+    ],
+    "required_output": "event",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify market-microstructure-analytics"
+  },
+  {
+    "component": "nasdaq-order-book-reconstruction",
+    "capability": "ITCH replay",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "build/itch-replay",
+      "fixtures/session.bin",
+      "--expect-hash",
+      "c2ae04681802beb5"
+    ],
+    "required_output": "checkpoint",
+    "build": "cmake -S . -B build && cmake --build build",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify nasdaq-order-book-reconstruction"
+  },
+  {
+    "component": "smart-order-routing-engine",
+    "capability": "Venue routing",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "target/release/sor",
+      "config/venues.sor",
+      "fixtures/demo.sor",
+      "cost"
+    ],
+    "required_output": "metrics",
+    "build": "cargo build --release --locked",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify smart-order-routing-engine"
+  },
+  {
+    "component": "fix-protocol-trading-gateway",
+    "capability": "FIX recovery",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "scripts/demo.py"
+    ],
+    "required_output": "transcript",
+    "build": "cmake -S . -B build && cmake --build build",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify fix-protocol-trading-gateway"
+  },
+  {
+    "component": "institutional-order-management-system",
+    "capability": "Order journal",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "scripts/demo.py",
+      "--binary",
+      "target/release/institutional-oms"
+    ],
+    "required_output": "reconciliation_breaks",
+    "build": "cargo build --release --locked",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify institutional-order-management-system"
+  },
+  {
+    "component": "execution-management-system",
+    "capability": "Execution schedules",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "scripts/replay.py",
+      "--json",
+      "--trace"
+    ],
+    "required_output": "mandate",
+    "build": "cmake -S . -B build && cmake --build build",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify execution-management-system"
+  },
+  {
+    "component": "pre-trade-risk-engine",
+    "capability": "Risk reservations",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "target/release/pre-trade-risk-engine",
+      "replay",
+      "fixtures/session.json"
+    ],
+    "required_output": "decisions",
+    "build": "cargo build --release --locked",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify pre-trade-risk-engine"
+  },
+  {
+    "component": "etf-arbitrage-simulator",
+    "capability": "ETF baskets",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "sh",
+      "scripts/demo.sh",
+      "--output",
+      "{out}/etf"
+    ],
+    "required_output": "episodes",
+    "build": "Python 3 standard library",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify etf-arbitrage-simulator"
+  },
+  {
+    "component": "statistical-arbitrage-platform",
+    "capability": "Pairs research",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/statarb",
+      "--output",
+      "{out}/experiment.json"
+    ],
+    "required_output": "folds",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify statistical-arbitrage-platform"
+  },
+  {
+    "component": "ai-portfolio-manager",
+    "capability": "Allocation optimizer",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/portfolio",
+      "--db",
+      "{out}/portfolio.sqlite",
+      "demo",
+      "--dashboard",
+      "{out}/portfolio.html"
+    ],
+    "required_output": "proposal",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify ai-portfolio-manager"
+  },
+  {
+    "component": "quantitative-backtesting-platform",
+    "capability": "Strategy comparison",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "-m",
+      "quantbt",
+      "--store",
+      "{out}/quantbt",
+      "demo"
+    ],
+    "required_output": "comparison",
+    "build": "Python 3 standard library",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify quantitative-backtesting-platform"
+  },
+  {
+    "component": "prediction-market-analytics",
+    "capability": "Event probabilities",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/market-lab",
+      "report"
+    ],
+    "required_output": "evaluation",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify prediction-market-analytics"
+  },
+  {
+    "component": "crypto-market-making-simulator",
+    "capability": "Digital asset replay",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "-m",
+      "mm.replay",
+      "--json"
+    ],
+    "required_output": "sessions",
+    "build": "cargo build --release --locked",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify crypto-market-making-simulator"
+  },
+  {
+    "component": "transaction-cost-analysis-engine",
+    "capability": "Transaction costs",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      ".venv/bin/tca",
+      "analyze",
+      "--output",
+      "{out}/tca"
+    ],
+    "required_output": "coverage",
+    "build": "scripts/bootstrap.py python",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify transaction-cost-analysis-engine"
+  },
+  {
+    "component": "ai-hedge-fund-research-platform",
+    "capability": "Research provenance",
+    "interface_version": 1,
+    "status": "integrated",
+    "entrypoint": [
+      "{python}",
+      "desk.py",
+      "--state",
+      "{out}/research",
+      "demo"
+    ],
+    "required_output": "experiments",
+    "build": "Python 3 standard library",
+    "dataset": "project synthetic fixture",
+    "smoke": "python3 -m desk.cli verify ai-hedge-fund-research-platform"
+  }
+]

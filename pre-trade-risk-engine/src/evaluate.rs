@@ -225,3 +225,16 @@ mod tests {
         );
     }
 }
+
+/// Pure decision for a host that serializes snapshot reads and reservation writes together.
+pub fn snapshot_decision(
+    ledger: &Ledger,
+    order: &OrderIntent,
+    now: u64,
+    attempts: u64,
+) -> Result<RiskDecision, &'static str> {
+    if !ledger.policy.valid() || !ledger.snapshot.valid() {
+        return Err("invalid policy or snapshot");
+    }
+    Ok(evaluate(ledger, order, now, false, attempts))
+}

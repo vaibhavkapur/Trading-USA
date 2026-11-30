@@ -1,0 +1,6 @@
+{
+  "version": 1, "max_quantity": 500, "max_order_cents": 1000000,
+  "max_gross_cents": 2500000, "max_net_cents": 2500000,
+  "collar_bps": 150, "max_age_ms": 30000, "rate_window_ms": 1000,
+  "max_orders_in_window": 20, "restricted_symbols": []
+}

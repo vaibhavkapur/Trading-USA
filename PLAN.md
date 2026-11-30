@@ -1,6 +1,6 @@
 # Trading USA implementation plan
 
-The original plan covers twenty independent portfolio projects for US capital markets, quantitative research, market microstructure, execution infrastructure and AI trading. Each top-level project folder contains its own `plan.md`. No category nesting is used.
+The repository contains twenty independent portfolio projects for US capital markets and one flagship that integrates them. Each top-level project folder contains its own `plan.md`. No category nesting is used.
 
 ## Project index
 
@@ -26,6 +26,7 @@ The original plan covers twenty independent portfolio projects for US capital ma
 | 18 | Crypto Market Making Simulator | [plan.md](crypto-market-making-simulator/plan.md) |
 | 19 | Transaction Cost Analysis Engine | [plan.md](transaction-cost-analysis-engine/plan.md) |
 | 20 | AI Hedge Fund Research Platform | [plan.md](ai-hedge-fund-research-platform/plan.md) |
+| 21 | US Agentic Institutional Trading Platform | [plan.md](us-agentic-institutional-trading-platform/plan.md) |
 
 ## Suggested implementation order
 

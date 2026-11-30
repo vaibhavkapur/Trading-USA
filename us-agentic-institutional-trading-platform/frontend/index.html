@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Northline · Institutional trading desk</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <b class="mark" aria-hidden="true"><i></i><i></i><i></i></b>
+        <div>Northline<small>Institutional desk</small></div>
+      </div>
+      <nav aria-label="Workspaces" id="nav"></nav>
+      <div class="sidefoot">
+        <span class="led"></span> Local simulator <span class="ver">v1.0</span>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <span
+          >Workspace <span class="slash">/</span>
+          <strong id="crumb">Overview</strong></span
+        >
+        <div class="toolbar">
+          <span class="mode"><i></i> Simulation</span
+          ><button id="auth">Access</button>
+        </div>
+      </header>
+      <section class="page">
+        <div class="heading">
+          <div>
+            <div class="eyebrow" id="date"></div>
+            <h1 id="title">Desk overview</h1>
+          </div>
+          <select id="view" aria-label="Session">
+            <option value="session">Interactive session</option>
+            <option value="demo">Recorded demo</option>
+          </select>
+        </div>
+        <div id="alert" role="status"></div>
+        <div id="content" aria-live="polite">Loading session…</div>
+      </section>
+    </main>
+    <dialog id="access">
+      <form method="dialog">
+        <div class="modalhead">
+          <h2>Workspace access</h2>
+          <button value="close" aria-label="Close">×</button>
+        </div>
+        <p>
+          Enter a role token from <code>make access</code> to perform its
+          actions in the interactive session.
+        </p>
+        <label
+          >Role token<input
+            id="token"
+            type="password"
+            autocomplete="off" /></label
+        ><button class="primary" value="connect">Use token</button
+        ><button value="forget">Clear access</button>
+      </form>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

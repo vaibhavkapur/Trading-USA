@@ -22,3 +22,6 @@ add_test(NAME replay COMMAND ${Python3_EXECUTABLE} -m unittest discover -s ${CMA
 set_tests_properties(replay PROPERTIES ENVIRONMENT "EMS_TEST_CORE=$<TARGET_FILE:ems_core>")
 add_executable(scheduler_benchmark src/benchmark.cpp)
 target_link_libraries(scheduler_benchmark PRIVATE ems)
+
+add_executable(ems_plan src/plan.cpp)
+target_link_libraries(ems_plan PRIVATE ems)

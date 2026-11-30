@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "architecture": "arm64",
+  "processor": "arm",
+  "python": "3.12.15",
+  "rust": "rustc 1.99.0 (b940084d7 2026-09-28)",
+  "book_fixture_bytes": 642,
+  "book_rounds": 1000,
+  "book_warmup_rounds": 10,
+  "itch": {
+    "decode": {
+      "messages": 22000,
+      "messages_per_second": 195125412,
+      "p50_ns": 0,
+      "p95_ns": 42,
+      "p99_ns": 42
+    },
+    "book": {
+      "messages": 22000,
+      "messages_per_second": 58608215,
+      "p50_ns": 41,
+      "p95_ns": 42,
+      "p99_ns": 84
+    }
+  },
+  "risk_process_including_serialization": {
+    "samples": 100,
+    "warmup": 3,
+    "p50_ns": 1670500,
+    "p95_ns": 2113666,
+    "p99_ns": 2439208,
+    "operations_per_second": 577.83
+  },
+  "risk_in_process": {
+    "p50_ns": 125,
+    "p95_ns": 167,
+    "p99_ns": 167,
+    "samples": 10000,
+    "warmup": 100
+  },
+  "concurrent_approved_parent_submissions": [
+    {
+      "workers": 1,
+      "commands": 16,
+      "warmup": 1,
+      "elapsed_ns": 66332083,
+      "orders_per_second": 241.21,
+      "rejects": 0
+    },
+    {
+      "workers": 4,
+      "commands": 16,
+      "warmup": 1,
+      "elapsed_ns": 101764042,
+      "orders_per_second": 157.23,
+      "rejects": 0
+    },
+    {
+      "workers": 8,
+      "commands": 16,
+      "warmup": 1,
+      "elapsed_ns": 262859625,
+      "orders_per_second": 60.87,
+      "rejects": 0
+    }
+  ],
+  "hardware": "Apple M5",
+  "sqlite_read_snapshot": {
+    "samples": 100,
+    "warmup": 3,
+    "p50_ns": 59292,
+    "p95_ns": 65000,
+    "p99_ns": 68750,
+    "operations_per_second": 16647.61
+  },
+  "routing_process": {
+    "samples": 50,
+    "warmup": 3,
+    "p50_ns": 1964125,
+    "p95_ns": 2179792,
+    "p99_ns": 2199625,
+    "operations_per_second": 505.73
+  },
+  "single_parent_full_lifecycle": {
+    "samples": 30,
+    "warmup": 3,
+    "p50_ns": 13890166,
+    "p95_ns": 16024416,
+    "p99_ns": 16491791,
+    "operations_per_second": 71.13
+  },
+  "errors": 0,
+  "limitations": "Single worker, warm filesystem cache, 22 ITCH messages per pass. Lifecycle includes new databases, one share, review, risk, routing, posting and reconciliation. Subprocess performance includes startup. Reservation throughput includes Rust risk and C++ scheduling subprocesses and a durable SQLite commit. The load sweep uses one account and 16 submissions per run."
+}

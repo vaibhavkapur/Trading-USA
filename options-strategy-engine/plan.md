@@ -1,6 +1,6 @@
 # Options Strategy Engine — Implementation Plan
 
-**Project 03 of 20 · trading-usa · Status: planned**
+**Project 03 of 20 · trading-usa · Status: offline call-vertical demo implemented and locally verified. See the [README](README.md) for its scope.**
 
 ## 1. Objective
 

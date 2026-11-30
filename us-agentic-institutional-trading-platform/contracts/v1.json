@@ -1,0 +1,1066 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:trading-usa:flagship:v1",
+  "$defs": {
+    "OrderIntent": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "enum": [
+            "ALFA",
+            "BRAV"
+          ]
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limit_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "algorithm": {
+          "enum": [
+            "TWAP",
+            "VWAP",
+            "POV"
+          ]
+        }
+      },
+      "required": [
+        "symbol",
+        "side",
+        "quantity",
+        "limit_cents",
+        "algorithm"
+      ],
+      "additionalProperties": false
+    },
+    "InstrumentId": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_class": {
+          "type": "string",
+          "minLength": 1
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tick_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lot": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "symbol",
+        "asset_class",
+        "currency",
+        "tick_cents",
+        "lot",
+        "venue"
+      ],
+      "additionalProperties": false
+    },
+    "MarketEvent": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bid_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ask_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "depth": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "symbol",
+        "sequence",
+        "at_ms",
+        "bid_cents",
+        "ask_cents",
+        "valid",
+        "source",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "DatasetManifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entitlements": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "first_close": {
+          "type": "string",
+          "minLength": 1
+        },
+        "last_close": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sessions": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "seed",
+        "source",
+        "entitlements",
+        "sha256",
+        "first_close",
+        "last_close",
+        "sessions"
+      ],
+      "additionalProperties": false
+    },
+    "RunManifest": {
+      "type": "object",
+      "properties": {
+        "strategy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dataset": {
+          "type": "object"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "split": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "code_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "output_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "fees_bps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "variants": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "strategy",
+        "dataset",
+        "parameters",
+        "split",
+        "code_hash",
+        "seed",
+        "output_hash",
+        "fees_bps",
+        "variants"
+      ],
+      "additionalProperties": false
+    },
+    "TradeProposal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "account": {
+          "const": "SIM-USD"
+        },
+        "mode": {
+          "const": "simulation"
+        },
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "symbol": {
+                "enum": [
+                  "ALFA",
+                  "BRAV"
+                ]
+              },
+              "side": {
+                "enum": [
+                  "buy",
+                  "sell"
+                ]
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "limit_cents": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "algorithm": {
+                "enum": [
+                  "TWAP",
+                  "VWAP",
+                  "POV"
+                ]
+              }
+            },
+            "required": [
+              "symbol",
+              "side",
+              "quantity",
+              "limit_cents",
+              "algorithm"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "proposal_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "expires_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "policy_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "schema_version",
+        "account",
+        "mode",
+        "orders",
+        "proposal_hash",
+        "expires_ms",
+        "policy_version",
+        "correlation_id"
+      ],
+      "additionalProperties": true
+    },
+    "Approval": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actor": {
+          "const": "approver"
+        },
+        "proposal_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "approved_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expires_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "account": {
+          "const": "SIM-USD"
+        },
+        "mode": {
+          "const": "simulation"
+        },
+        "used": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "proposal_hash",
+        "approved_ms",
+        "expires_ms",
+        "account",
+        "mode",
+        "used"
+      ],
+      "additionalProperties": false
+    },
+    "RiskDecision": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "allowed": {
+          "type": "boolean"
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "quote_sequence": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "schema_version",
+        "order_id",
+        "policy_version",
+        "at_ms",
+        "allowed",
+        "reason_codes",
+        "quote_sequence"
+      ],
+      "additionalProperties": true
+    },
+    "ExecutionMandate": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limit_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "algorithm": {
+          "enum": [
+            "TWAP",
+            "VWAP",
+            "POV"
+          ]
+        },
+        "expires_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "id",
+        "quantity",
+        "limit_cents",
+        "algorithm",
+        "expires_ms",
+        "targets"
+      ],
+      "additionalProperties": true
+    },
+    "RouteDecision": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "venue": {
+          "enum": [
+            "EAST",
+            "WEST"
+          ]
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "price_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote_sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "order_id",
+        "venue",
+        "quantity",
+        "price_cents",
+        "slot",
+        "quote_sequence",
+        "candidates"
+      ],
+      "additionalProperties": true
+    },
+    "OrderEvent": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "event_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "occurred_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recorded_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "account": {
+          "const": "SIM-USD"
+        },
+        "mode": {
+          "const": "simulation"
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "causation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aggregate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aggregate_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "previous_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "schema_version",
+        "event_id",
+        "event_type",
+        "occurred_ms",
+        "recorded_ms",
+        "account",
+        "mode",
+        "actor",
+        "correlation_id",
+        "causation_id",
+        "kind",
+        "aggregate_id",
+        "aggregate_version",
+        "previous_hash",
+        "payload"
+      ],
+      "additionalProperties": true
+    },
+    "Fill": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "const": "fill"
+        },
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "child_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "side": {
+          "enum": [
+            "buy",
+            "sell"
+          ]
+        },
+        "venue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "price_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fee_cents": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "order_id",
+        "child_id",
+        "symbol",
+        "side",
+        "venue",
+        "at_ms",
+        "quantity",
+        "price_cents",
+        "fee_cents"
+      ],
+      "additionalProperties": false
+    },
+    "PortfolioSnapshot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "const": "SIM-USD"
+        },
+        "cash_cents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "positions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "fees_cents": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "cash_cents",
+        "positions",
+        "fees_cents"
+      ],
+      "additionalProperties": false
+    },
+    "ExecutionCost": {
+      "type": "object",
+      "properties": {
+        "parent_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benchmark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "benchmark_at_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "filled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unfilled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fees_cents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quality": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "parent_id",
+        "benchmark",
+        "benchmark_at_ms",
+        "filled",
+        "unfilled",
+        "fees_cents",
+        "quality"
+      ],
+      "additionalProperties": true
+    },
+    "AdapterResult": {
+      "type": "object",
+      "properties": {
+        "component": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "failed"
+          ]
+        },
+        "interface_version": {
+          "const": 1
+        }
+      },
+      "required": [
+        "component",
+        "status",
+        "interface_version"
+      ],
+      "additionalProperties": true
+    },
+    "command_propose": {
+      "type": "object",
+      "properties": {
+        "orders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "symbol": {
+                "enum": [
+                  "ALFA",
+                  "BRAV"
+                ]
+              },
+              "side": {
+                "enum": [
+                  "buy",
+                  "sell"
+                ]
+              },
+              "quantity": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "limit_cents": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "algorithm": {
+                "enum": [
+                  "TWAP",
+                  "VWAP",
+                  "POV"
+                ]
+              }
+            },
+            "required": [
+              "symbol",
+              "side",
+              "quantity",
+              "limit_cents",
+              "algorithm"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "mode": {
+          "const": "simulation"
+        },
+        "account": {
+          "const": "SIM-USD"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ttl_ms": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "replaces": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "orders"
+      ],
+      "additionalProperties": false
+    },
+    "command_approve": {
+      "type": "object",
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposal_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "proposal_id",
+        "proposal_hash"
+      ],
+      "additionalProperties": false
+    },
+    "command_submit": {
+      "type": "object",
+      "properties": {
+        "approval_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposal_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mode": {
+          "const": "simulation"
+        }
+      },
+      "required": [
+        "approval_id",
+        "proposal_hash"
+      ],
+      "additionalProperties": false
+    },
+    "command_research": {
+      "type": "object",
+      "properties": {
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "command_switch": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "command_advance": {
+      "type": "object",
+      "properties": {
+        "milliseconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "milliseconds"
+      ],
+      "additionalProperties": false
+    },
+    "command_policy": {
+      "type": "object",
+      "properties": {
+        "expected_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limits": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "expected_version",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "command_market": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bid_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ask_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "depth": {
+          "type": "object",
+          "properties": {
+            "EAST": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "WEST": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "EAST",
+            "WEST"
+          ],
+          "additionalProperties": false
+        },
+        "checkpoint": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "symbol",
+        "sequence",
+        "bid_cents",
+        "ask_cents",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "command_cancel": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "additionalProperties": false
+    },
+    "command_confirm_cancel": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "additionalProperties": false
+    },
+    "command_prepare": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "additionalProperties": false
+    },
+    "command_recover": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "additionalProperties": false
+    },
+    "command_correct": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fill_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "price_cents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fee_cents": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "order_id",
+        "fill_id",
+        "expected_hash",
+        "price_cents",
+        "fee_cents"
+      ],
+      "additionalProperties": false
+    },
+    "command_deliver": {
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fault": {
+          "enum": [
+            "disconnect",
+            "reject"
+          ]
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

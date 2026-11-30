@@ -1,0 +1,59 @@
+name: US institutional simulation desk
+on:
+  workflow_dispatch:
+  push:
+    paths: ["*/src/**", "*/fixtures/**", "*/config/**", "*/scripts/**", "*/Cargo.*", "*/pyproject.toml", "*/uv.lock", "*/requirements.lock", "*/CMakeLists.txt", "options-strategy-engine/**", "us-agentic-institutional-trading-platform/**", ".github/workflows/us-agentic-institutional-trading-platform.yml"]
+  pull_request:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: us-agentic-institutional-trading-platform
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CC: clang
+      CXX: clang++
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install uv==0.13.10
+      - run: make bootstrap
+      - run: make contracts && git diff --exit-code contracts
+      - run: make test release-check
+      - run: make verify
+      - run: make demo demo-resilience demo-replay demo-assets benchmark report
+      - run: npm ci --prefix frontend --ignore-scripts && frontend/node_modules/.bin/playwright install --with-deps chromium
+      - run: node frontend/check.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flagship-offline-evidence
+          include-hidden-files: true
+          path: |
+            us-agentic-institutional-trading-platform/.state/report.json
+            us-agentic-institutional-trading-platform/.state/demo-trace.json
+            us-agentic-institutional-trading-platform/.state/demo-replay.json
+            us-agentic-institutional-trading-platform/.state/demo-resilience.json
+  image-release:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: docker compose --profile offline build terminal
+      - name: Verify components, run the demo and test the packaged desk with external networking disabled
+        run: |
+          docker run --rm --network none us-agentic-institutional-trading-platform-terminal:latest sh -ec '
+            .venv/bin/python -m desk.cli verify
+            .venv/bin/python -m desk.cli demo
+            .venv/bin/python -m unittest discover -s tests -t . -q
+          '
+      - run: make scan-image
+      - uses: actions/upload-artifact@v4
+        with:
+          name: locally-scanned-container
+          include-hidden-files: true
+          path: us-agentic-institutional-trading-platform/.state/image-scan.json

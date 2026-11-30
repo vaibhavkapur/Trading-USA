@@ -1,0 +1,128 @@
+{
+  "environment": "Local macOS arm64",
+  "base_revision": "4a29ced0e5aee3ba8273bf13f03bd809e13b42e2",
+  "command": "make verify",
+  "results": [
+    {
+      "component": "agentic-trading-platform",
+      "status": "verified",
+      "output_hash": "d39153bea98386eab4b640a5be2f7f59601f8ca237856bec073783758b894fea",
+      "interface_version": 1
+    },
+    {
+      "component": "multi-broker-trading-engine",
+      "status": "verified",
+      "output_hash": "b6e5657608353c4d5f545dae489e300cdac4bcb368183d7e6cddc2fd2b3e7828",
+      "interface_version": 1
+    },
+    {
+      "component": "options-strategy-engine",
+      "status": "verified",
+      "output_hash": "7702de0c624c32405f6218803b839f90568714734b2d2a94754560dd8a66fe86",
+      "interface_version": 1
+    },
+    {
+      "component": "ai-financial-research-agent",
+      "status": "verified",
+      "output_hash": "ebe45c4e048fe8d0f39cdb1841e6ade9f9871bb5afd505af73ab704be89b4d2f",
+      "interface_version": 1
+    },
+    {
+      "component": "earnings-analysis-agent",
+      "status": "verified",
+      "output_hash": "febc6479dab2dabd14c75dcc648047a8d4a19a90f19317517f3b6fba1aa9fe2f",
+      "interface_version": 1
+    },
+    {
+      "component": "market-microstructure-analytics",
+      "status": "verified",
+      "output_hash": "30b20119757907d32c3e65ff34306a0fc5abed44b55dde16070a26a606d07637",
+      "interface_version": 1
+    },
+    {
+      "component": "nasdaq-order-book-reconstruction",
+      "status": "verified",
+      "output_hash": "538038350c4af281a3b9acf4c94e0fbfab2b436c270cb2b4f7cb0fd5c8f12a66",
+      "interface_version": 1
+    },
+    {
+      "component": "smart-order-routing-engine",
+      "status": "verified",
+      "output_hash": "48ce33b1f2450750b0667ce14f232e8f0d5d2b6e3b98c508457f13ba43657e8c",
+      "interface_version": 1
+    },
+    {
+      "component": "fix-protocol-trading-gateway",
+      "status": "verified",
+      "output_hash": "353fd83535abb249e0d3250459ba165b73575a85abc262bb2ba2df1e6bd3b4be",
+      "interface_version": 1
+    },
+    {
+      "component": "institutional-order-management-system",
+      "status": "verified",
+      "output_hash": "b8730c31da3a835eb85e507df2b26473569ebe86bdd63756b12cb30e29885888",
+      "interface_version": 1
+    },
+    {
+      "component": "execution-management-system",
+      "status": "verified",
+      "output_hash": "302383d6b7f6feab2d320f97f0bbc9e19825464bacb01be16cbde1af32b2669a",
+      "interface_version": 1
+    },
+    {
+      "component": "pre-trade-risk-engine",
+      "status": "verified",
+      "output_hash": "3487c3008bedeb0d8f4faf1cebc86f3b32fd1493fb482bd9a83deda48ebeb7c1",
+      "interface_version": 1
+    },
+    {
+      "component": "etf-arbitrage-simulator",
+      "status": "verified",
+      "output_hash": "536e5b3b5b0be4105fceb71a8a5c74a56b9950eb37ef128c6b0f7aace2c833b0",
+      "interface_version": 1
+    },
+    {
+      "component": "statistical-arbitrage-platform",
+      "status": "verified",
+      "output_hash": "f6732d9a54cb3589a5cb15b732f9516dff89b078fd41fcd339a5ff578f3bf65b",
+      "interface_version": 1
+    },
+    {
+      "component": "ai-portfolio-manager",
+      "status": "verified",
+      "output_hash": "301e65df95dd8d10858f8f01a8c49528782b7af3969effeca3c19ced518b813e",
+      "interface_version": 1
+    },
+    {
+      "component": "quantitative-backtesting-platform",
+      "status": "verified",
+      "output_hash": "95f5de74d029104441fe5b2a00098613871f679b94546d0547d53378702fd725",
+      "interface_version": 1
+    },
+    {
+      "component": "prediction-market-analytics",
+      "status": "verified",
+      "output_hash": "eee0043ea9b3359c805545b4f43483fcbde8a17c8f419c7e1d7f974af4bf8a99",
+      "interface_version": 1
+    },
+    {
+      "component": "crypto-market-making-simulator",
+      "status": "verified",
+      "output_hash": "c926e47c993606c4ee4e898f5f360169d6fcf5a21b266c46d7eb44226ef2dd84",
+      "interface_version": 1
+    },
+    {
+      "component": "transaction-cost-analysis-engine",
+      "status": "verified",
+      "output_hash": "591ba83b09b9a67117bc39647f0554155f44f4874bbc043762a78222167562d7",
+      "interface_version": 1
+    },
+    {
+      "component": "ai-hedge-fund-research-platform",
+      "status": "verified",
+      "output_hash": "57512a07b2cdcbdac38503897f56f4fe31c178ea956b09fd67591008cd3da1dd",
+      "interface_version": 1
+    }
+  ],
+  "hash_scope": "Each SHA-256 identifies the complete output for this run. Proposal issue times and audit records can vary between runs. Domain values and expected states are verified by integrations/golden.py."
+}

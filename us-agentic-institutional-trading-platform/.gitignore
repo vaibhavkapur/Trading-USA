@@ -1,0 +1,5 @@
+.state/
+.demo/
+.local/
+__pycache__/
+.env
